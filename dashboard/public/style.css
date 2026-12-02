@@ -215,7 +215,7 @@ main {
 /* --- KPI tiles --- */
 .kpis {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
+  grid-template-columns: 1.4fr repeat(4, 1fr);
   gap: 16px;
 }
 .kpi { display: grid; gap: 2px; align-content: start; }
@@ -227,6 +227,8 @@ main {
 
 /* --- Chart --- */
 .chart-card .seg-wide { margin-bottom: 12px; }
+.range-change { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; min-height: 22px; font-size: 15px; }
+.range-change .muted { font-size: 13px; }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-2); min-height: 20px; flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }

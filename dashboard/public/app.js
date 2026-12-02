@@ -8,6 +8,7 @@ const HISTORY_REFRESH_MS = 30 * 60 * 1000;
 const BATCH_SIZE = 10; // instruments per API call (see MAX_IDS in the functions)
 
 const RANGES = [
+  { key: '1w', label: '1 v', days: 7, period: 'one_month' },
   { key: '1m', label: '1 mån', months: 1, period: 'one_month' },
   { key: '3m', label: '3 mån', months: 3, period: 'three_months' },
   { key: 'ytd', label: 'I år', period: 'this_year' },
@@ -57,6 +58,11 @@ const parseDate = date => new Date(`${date}T12:00:00`);
 function shiftMonths(date, months) {
   const d = parseDate(date);
   d.setMonth(d.getMonth() - months);
+  return d.toLocaleDateString('sv-SE');
+}
+function shiftDays(date, days) {
+  const d = parseDate(date);
+  d.setDate(d.getDate() - days);
   return d.toLocaleDateString('sv-SE');
 }
 const daysBetween = (a, b) => Math.round((parseDate(b) - parseDate(a)) / 86400000);
@@ -308,23 +314,56 @@ function valuePosition(p) {
   const fx = q && state.fx[q.currency];
   const priced = !!(q && isNum(q.price) && fx && isNum(fx.rate));
   let value = p.cost;
-  let todayChange = 0;
+  let dayChange = 0;
+  let dayBase = 0;
   if (priced) {
     value = p.qty * q.price * fx.rate;
     const prevValue = p.qtyBeforeToday * (q.prevClose ?? q.price) * (fx.prevClose ?? fx.rate);
-    todayChange = value - prevValue - p.flowToday;
+    dayChange = value - prevValue - p.flowToday;
+    dayBase = prevValue + Math.max(0, p.flowToday);
   }
   return {
     ...p,
     quote: q,
     stale: !priced && p.qty > 0,
     value,
-    today: todayChange,
+    // The day the price is from: today for a stock that has traded, often yesterday for a fund
+    // (its NAV comes the day after). `today` is set by assignDay once all prices are known.
+    priceDate: priced && q.time ? tsToDate(q.time) : null,
+    dayChange,
+    dayBase,
+    today: 0,
+    todayBase: 0,
     profit: value - p.cost + p.realized + p.dividends
   };
 }
 
-const SUM_FIELDS = ['qty', 'cost', 'costLocal', 'invested', 'realized', 'dividends', 'dividendsThisYear', 'value', 'today', 'profit'];
+const SUM_FIELDS = ['qty', 'cost', 'costLocal', 'invested', 'realized', 'dividends', 'dividendsThisYear', 'value', 'today', 'todayBase', 'dayChange', 'profit'];
+
+// "Idag" only adds up prices from the same day. Stocks trade today while a fund's price
+// (NAV) is from yesterday until the evening, so mixing them would add yesterday's fund move
+// to today's stock move. The headline day is today if anything has a price from today,
+// otherwise the latest day there is (a weekend shows Friday). Prices from other days are
+// kept apart in `others`, so nothing is lost.
+function assignDay(valued) {
+  const todayStr = today();
+  const held = valued.filter(p => p.priceDate && (p.qty > 0 || p.flowToday !== 0));
+  const dates = [...new Set(held.map(p => p.priceDate))].sort();
+  const day = dates.includes(todayStr) ? todayStr : dates.at(-1) || todayStr;
+  const others = new Map();
+  for (const p of valued) {
+    if (p.priceDate === day) {
+      p.today = p.dayChange;
+      p.todayBase = p.dayBase;
+    } else if (p.priceDate && Math.abs(p.dayChange) >= 0.5) {
+      const o = others.get(p.priceDate) || { date: p.priceDate, change: 0, kinds: new Set() };
+      o.change += p.dayChange;
+      o.kinds.add(state.data.instruments[p.instrumentId]?.kind);
+      others.set(p.priceDate, o);
+    }
+  }
+  return { day, others: [...others.values()].sort((a, b) => b.date.localeCompare(a.date)) };
+}
 
 function aggregate(positions, keyFn) {
   const groups = new Map();
@@ -339,15 +378,16 @@ function aggregate(positions, keyFn) {
     g.stale ||= p.stale;
   }
   for (const g of groups.values()) {
-    const base = g.value - g.today;
-    g.todayPct = base > 0 ? g.today / base : null;
+    g.todayPct = g.todayBase > 0 ? g.today / g.todayBase : null;
     g.profitPct = g.invested > 0 ? g.profit / g.invested : null;
+    // What today's holdings are up on what they cost (the platforms' "utveckling")
+    g.unrealizedPct = g.cost > 0 ? (g.value - g.cost) / g.cost : null;
   }
   return [...groups.values()];
 }
 
 function emptyTotal() {
-  return { positions: [], stale: false, todayPct: null, profitPct: null, ...Object.fromEntries(SUM_FIELDS.map(f => [f, 0])) };
+  return { positions: [], stale: false, todayPct: null, profitPct: null, unrealizedPct: null, ...Object.fromEntries(SUM_FIELDS.map(f => [f, 0])) };
 }
 
 // --- Prices ---
@@ -413,7 +453,8 @@ function periodCovering(days) {
 
 function rangeInfo() {
   const todayStr = today();
-  const range = RANGES.find(r => r.key === state.range) || RANGES[3];
+  const range = RANGES.find(r => r.key === state.range) || RANGES.find(r => r.key === '1y');
+  if (range.days) return { start: shiftDays(todayStr, range.days), period: range.period };
   if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'this_year' };
   if (range.months) return { start: shiftMonths(todayStr, range.months), period: range.period };
   if (state.mode === 'current') return { start: '0000-00-00', period: 'five_years' };
@@ -421,8 +462,8 @@ function rangeInfo() {
   return { start: first, period: periodCovering(daysBetween(first, todayStr)) };
 }
 
-function chartInstruments() {
-  if (state.mode === 'current') {
+function chartInstruments(mode = state.mode) {
+  if (mode === 'current') {
     return [...new Set(computePositions().filter(p => p.qty > 0).map(p => p.instrumentId))];
   }
   return [...new Set(state.data.transactions.filter(t => t.type !== 'dividend').map(t => t.instrumentId))];
@@ -449,18 +490,27 @@ async function ensureHistory(period, ids, currencies) {
   missingFx.forEach(c => { h.fx[c] ||= []; });
 }
 
+function historyNeeds(mode) {
+  const ids = [...new Set(chartInstruments(mode).map(priceSourceId).filter(Boolean))];
+  const currencies = [...new Set(ids.map(id => state.data.instruments[id]?.currency).filter(c => c && c !== 'SEK'))];
+  return { ids, currencies };
+}
+
 async function loadChart() {
   const { period } = rangeInfo();
-  const ids = [...new Set(chartInstruments().map(priceSourceId).filter(Boolean))];
-  const currencies = [...new Set(ids.map(id => state.data.instruments[id]?.currency).filter(c => c && c !== 'SEK'))];
+  const needs = historyNeeds(state.mode);
+  const year = historyNeeds('actual');
   $('chart').classList.add('loading');
   try {
-    await ensureHistory(period, ids, currencies);
+    // The "I år" tile always needs this year's prices for everything traded
+    await ensureHistory('this_year', year.ids, year.currencies);
+    await ensureHistory(period, needs.ids, needs.currencies);
   } catch (err) {
     if (err.status !== 401) showBanner(`Kunde inte hämta kurshistorik: ${err.message}`);
   } finally {
     $('chart').classList.remove('loading');
   }
+  renderKpis(state.total, cashTotal());
   renderChart();
 }
 
@@ -485,18 +535,26 @@ function priceSeries(id, h) {
   return (h.series[id] || []).map(([ts, close]) => [tsToDate(ts), close]).sort(byDate);
 }
 
-// [{ date, value, invested }] for the graph. "actual" replays the transactions, so the line
-// shows what the portfolio was worth each day; "current" prices today's holdings back in time.
+// [{ date, value, invested, holdings, flow, dividends }] for the graph. "actual" replays the
+// transactions, so the line shows what the portfolio was worth each day; "current" prices
+// today's holdings back in time. `holdings` is the value without cash, `flow` the money
+// put into (bought) or taken out of (sold) holdings since the point before, and `dividends`
+// what was paid out since then, so periodReturn can tell gains from deposits.
 function buildChartSeries() {
-  const { start, period } = rangeInfo();
+  return buildSeries({ ...rangeInfo(), mode: state.mode });
+}
+
+function buildSeries({ start, period, mode }) {
   const h = state.history[period];
-  const ids = chartInstruments();
+  const ids = chartInstruments(mode);
   const todayStr = today();
   if (!h || !ids.length || !state.total) return [];
 
-  const trades = sortedTransactions(state.data.transactions).filter(t => t.type !== 'dividend');
+  const sorted = sortedTransactions(state.data.transactions);
+  const trades = sorted.filter(t => t.type !== 'dividend');
+  const dividends = sorted.filter(t => t.type === 'dividend');
   let from = start;
-  if (state.mode === 'actual') {
+  if (mode === 'actual') {
     if (!trades.length) return [];
     if (trades[0].date > from) from = trades[0].date;
   }
@@ -516,20 +574,26 @@ function buildChartSeries() {
       currency
     };
   }
-  if (state.mode === 'actual' && from < todayStr) dates.add(from);
+  if (mode === 'actual' && from < todayStr) dates.add(from);
 
   const currentQty = {};
   computePositions().forEach(p => { currentQty[p.instrumentId] = (currentQty[p.instrumentId] || 0) + p.qty; });
 
-  const cashAt = state.mode === 'actual' ? cashLookup() : () => 0;
+  const cashAt = mode === 'actual' ? cashLookup() : () => 0;
   const book = new Map();
   const qtyById = {};
   let next = 0;
+  let nextDividend = 0;
   const series = [];
-  for (const date of [...dates].sort()) {
-    if (state.mode === 'actual') {
+  // Money moved since the previous point; the first point is the starting value, so what
+  // happened up to it doesn't count
+  const takeFlows = date => {
+    let flow = 0;
+    let paid = 0;
+    if (mode === 'actual') {
       while (next < trades.length && trades[next].date <= date) {
         const t = trades[next++];
+        flow += t.type === 'buy' ? cashAmount(t) : -cashAmount(t);
         const key = `${t.instrumentId}|${t.platform}`;
         if (!book.has(key)) book.set(key, newPosition(t.instrumentId, t.platform));
         const position = book.get(key);
@@ -537,29 +601,57 @@ function buildChartSeries() {
         applyTransaction(position, t, todayStr);
         qtyById[t.instrumentId] = (qtyById[t.instrumentId] || 0) + position.qty - before;
       }
+      while (nextDividend < dividends.length && dividends[nextDividend].date <= date) paid += dividends[nextDividend++].amount;
     }
+    return series.length ? { flow, dividends: paid } : { flow: 0, dividends: 0 };
+  };
+  for (const date of [...dates].sort()) {
+    const flows = takeFlows(date);
     let value = 0;
     for (const id of ids) {
-      const qty = state.mode === 'actual' ? qtyById[id] : currentQty[id];
+      const qty = mode === 'actual' ? qtyById[id] : currentQty[id];
       const L = lookups[id];
       const close = L.price(date) ?? L.firstPrice;
       const rate = L.currency === 'SEK' ? 1 : (L.fx(date) ?? L.firstFx);
       if (qty > 1e-9 && isNum(close) && isNum(rate)) value += qty * close * rate;
     }
     const cash = cashAt(date);
-    const invested = state.mode === 'actual' ? [...book.values()].reduce((sum, p) => sum + p.cost, 0) + cash : null;
-    series.push({ date, value: value + cash, invested });
+    const invested = mode === 'actual' ? [...book.values()].reduce((sum, p) => sum + p.cost, 0) + cash : null;
+    series.push({ date, value: value + cash, invested, holdings: value, ...flows });
   }
   // Today's point matches "Totalt värde": holdings plus cash
-  const cash = state.mode === 'actual' ? cashTotal() : 0;
-  series.push({ date: todayStr, value: state.total.value + cash, invested: state.mode === 'actual' ? state.total.cost + cash : null });
+  const flows = takeFlows(todayStr);
+  const holdings = state.total.value;
+  const cash = mode === 'actual' ? cashTotal() : 0;
+  series.push({ date: todayStr, value: holdings + cash, invested: mode === 'actual' ? state.total.cost + cash : null, holdings, ...flows });
   return series;
+}
+
+// Gain in kronor and percent between the first and last point. Cash is left out (it doesn't
+// grow), and so are deposits: each day's gain is the change in value less what was bought
+// plus what was sold and paid out. The percent chains the days together (time-weighted),
+// so money added along the way doesn't count as return.
+function periodReturn(points) {
+  if (points.length < 2) return null;
+  let gain = 0;
+  let growth = 1;
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1].holdings;
+    const p = points[i];
+    const dayGain = p.holdings - prev - p.flow + p.dividends;
+    gain += dayGain;
+    // Money bought in counts from the start of the day, so a first buy isn't a 100 % gain
+    const base = prev + Math.max(0, p.flow);
+    if (base > 0) growth *= 1 + dayGain / base;
+  }
+  return { gain, pct: growth - 1, from: points[0].date };
 }
 
 // --- Rendering ---
 
 function render() {
   const valued = computePositions().map(valuePosition);
+  state.day = assignDay(valued);
   const total = aggregate(valued, () => 'total')[0] || emptyTotal();
   state.total = total;
   state.valued = valued;
@@ -596,8 +688,38 @@ function kpiTile({ label, value, valueClass = '', delta, deltaClass = '', sub, h
   );
 }
 
+const shortDate = date => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' });
+
+function dayTile(total) {
+  const { day, others } = state.day || { day: today(), others: [] };
+  const isToday = day === today();
+  const sub = others.map(o => {
+    const what = o.kinds.size === 1 && o.kinds.has('fund') ? 'fonder' : 'kurser';
+    return `${what} ${shortDate(o.date)} ${signedKr(o.change)}`;
+  });
+  return kpiTile({
+    label: isToday ? 'Idag' : `Senast (${shortDate(day)})`,
+    value: `${dirGlyph(total.today)}${signedKr(total.today)}`,
+    valueClass: dirClass(total.today),
+    delta: pct(total.todayPct),
+    deltaClass: dirClass(total.today),
+    sub: sub.length ? `ej med: ${sub.join(' · ')}` : null
+  });
+}
+
+function returnTile(label, r) {
+  return kpiTile({
+    label,
+    value: r ? `${dirGlyph(r.gain)}${signedKr(r.gain)}` : '…',
+    valueClass: r ? dirClass(r.gain) : '',
+    delta: r ? pct(r.pct) : null,
+    deltaClass: r ? dirClass(r.gain) : ''
+  });
+}
+
 function renderKpis(total, cash) {
-  const profitParts = [`varav utdelningar ${kr(total.dividends)}`];
+  if (!total) return;
+  const profitParts = [`utdelningar ${kr(total.dividends)}`];
   if (Math.abs(total.realized) >= 1) profitParts.push(`sålt ${signedKr(total.realized)}`);
   $('kpis').replaceChildren(
     kpiTile({
@@ -610,20 +732,15 @@ function renderKpis(total, cash) {
       ].filter(Boolean).join(' · '),
       hero: true
     }),
-    kpiTile({
-      label: 'Idag',
-      value: `${dirGlyph(total.today)}${signedKr(total.today)}`,
-      valueClass: dirClass(total.today),
-      delta: pct(total.todayPct),
-      deltaClass: dirClass(total.today)
-    }),
+    dayTile(total),
+    returnTile('I år', periodReturn(buildSeries({ start: `${today().slice(0, 4)}-01-01`, period: 'this_year', mode: 'actual' }))),
     kpiTile({
       label: 'Vinst sedan köp',
       value: `${dirGlyph(total.profit)}${signedKr(total.profit)}`,
       valueClass: dirClass(total.profit),
-      delta: pct(total.profitPct),
-      deltaClass: dirClass(total.profit),
-      sub: profitParts.join(' · ')
+      delta: isNum(total.unrealizedPct) ? `${pct(total.unrealizedPct)} på innehavet` : null,
+      deltaClass: dirClass(total.unrealizedPct),
+      sub: [`orealiserat ${signedKr(total.value - total.cost)}`, ...profitParts].join(' · ')
     }),
     kpiTile({
       label: 'Utdelningar i år',
@@ -867,7 +984,7 @@ function holdingRows(g, totalValue) {
     ),
     el('td', { class: 'num' },
       kr(g.value),
-      closed ? null : el('span', { class: `cell-sub ${dirClass(g.today)}` }, signedKr(g.today))
+      closed ? null : el('span', { class: `cell-sub ${dirClass(g.dayChange)}` }, signedKr(g.dayChange))
     ),
     el('td', { class: `num ${dirClass(g.profit)}` },
       signedKr(g.profit),
@@ -1573,6 +1690,7 @@ function renderChart() {
   $('legend').replaceChildren(...series.map(s => el('span', {}, el('i', { style: `background:${s.color}` }), s.label)));
 
   const points = buildChartSeries();
+  renderRangeChange(points);
   const hint = $('chart-hint');
   hint.hidden = true;
   container.replaceChildren();
@@ -1626,15 +1744,20 @@ function renderChart() {
   const spanDays = (t1 - t0) / 86400000;
   const labelFormat = spanDays > 400 ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
   const labelCount = Math.max(2, Math.min(6, Math.floor(plotW / 90)));
+  let lastLabel = '';
   for (let i = 0; i < labelCount; i++) {
     const t = t0 + ((t1 - t0) * i) / (labelCount - 1);
+    // A week has fewer days than labels: show each date once
+    const text = new Date(t).toLocaleDateString('sv-SE', labelFormat);
+    if (text === lastLabel) continue;
+    lastLabel = text;
     const label = svgEl('text', {
       x: pad.left + (plotW * i) / (labelCount - 1),
       y: height - 6,
       'text-anchor': i === 0 ? 'start' : i === labelCount - 1 ? 'end' : 'middle',
       class: 'tick'
     });
-    label.textContent = new Date(t).toLocaleDateString('sv-SE', labelFormat);
+    label.textContent = text;
     svg.append(label);
   }
 
@@ -1705,6 +1828,22 @@ function renderChart() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(active - step); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(active + step); }
   });
+}
+
+// What the chosen period gave, in kronor and percent, above the graph
+function renderRangeChange(points) {
+  const r = periodReturn(points);
+  const box = $('range-change');
+  if (!r) {
+    box.replaceChildren();
+    return;
+  }
+  const range = RANGES.find(x => x.key === state.range);
+  box.replaceChildren(
+    el('strong', { class: dirClass(r.gain) }, `${dirGlyph(r.gain)}${signedKr(r.gain)}`),
+    el('strong', { class: dirClass(r.gain) }, pct(r.pct)),
+    el('span', { class: 'muted' }, `${range?.label || ''} · sedan ${formatDate(r.from)}${state.mode === 'actual' ? ' · köp, sälj och kontanter räknas bort' : ''}`)
+  );
 }
 
 function renderChartTable(points, series) {
