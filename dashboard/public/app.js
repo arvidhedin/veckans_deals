@@ -53,7 +53,10 @@ const numInput = v => (isNum(v) ? String(v).replace('.', ',') : '');
 // --- Dates (YYYY-MM-DD strings, Swedish time) ---
 
 const today = () => new Date().toLocaleDateString('sv-SE');
-const tsToDate = ts => new Date(ts).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+// One formatter for all calls: toLocaleDateString builds a new one each time, which made
+// the graph take seconds to redraw with tens of thousands of price points
+const stockholmDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' });
+const tsToDate = ts => stockholmDate.format(ts);
 const parseDate = date => new Date(`${date}T12:00:00`);
 function shiftMonths(date, months) {
   const d = parseDate(date);
@@ -476,12 +479,54 @@ function chartInstruments(mode = state.mode) {
   return [...new Set(state.data.transactions.filter(t => t.type !== 'dividend').map(t => t.instrumentId))];
 }
 
-async function ensureHistory(period, ids, currencies) {
-  let h = state.history[period];
-  if (!h || Date.now() - h.at > HISTORY_REFRESH_MS) h = state.history[period] = { series: {}, fx: {}, at: Date.now() };
+const freshHistory = period => {
+  const h = state.history[period];
+  return h && Date.now() - h.at <= HISTORY_REFRESH_MS ? h : null;
+};
+
+// The earliest date a period's prices reach back to, counted short so a range it is said to
+// cover really is covered. "infinity" comes in weekly closes, so it never stands in for another.
+function periodStart(period) {
+  const todayStr = today();
+  if (period === 'this_year') return `${todayStr.slice(0, 4)}-01-01`;
+  const days = { one_month: 28, three_months: 88, one_year: 360, three_years: 3 * 360, five_years: 5 * 360 }[period];
+  return days ? shiftDays(todayStr, days) : null;
+}
+
+function hasHistory(period, { ids, currencies }) {
+  const h = freshHistory(period);
+  return !!h && ids.every(id => id in h.series) && currencies.every(c => c in h.fx);
+}
+
+// The period the graph reads: the range's own if loaded, otherwise the shortest daily period
+// already loaded that reaches back to the range's start, so switching range needs no fetch.
+function chartPeriod(start, period, needs) {
+  if (hasHistory(period, needs)) return period;
+  const loaded = Object.keys(state.history)
+    .filter(p => p !== 'infinity' && periodStart(p) && periodStart(p) <= start && hasHistory(p, needs))
+    .sort((a, b) => periodStart(b).localeCompare(periodStart(a)));
+  return loaded[0] || period;
+}
+
+function chartRange() {
+  const info = rangeInfo();
+  return { ...info, period: chartPeriod(info.start, info.period, historyNeeds(state.mode)) };
+}
+
+// Calls for the same period wait for each other, so the tiles, the graph and the background
+// fetch never ask for the same prices twice
+function ensureHistory(period, ids, currencies) {
+  let h = freshHistory(period);
+  if (!h) h = state.history[period] = { series: {}, fx: {}, at: Date.now() };
+  const run = (h.pending || Promise.resolve()).catch(() => {}).then(() => fetchHistory(h, period, ids, currencies));
+  h.pending = run;
+  return run;
+}
+
+async function fetchHistory(h, period, ids, currencies) {
   const missingIds = ids.filter(id => !(id in h.series));
   const missingFx = currencies.filter(c => !(c in h.fx));
-  if (!missingIds.length && !missingFx.length) return;
+  if (!missingIds.length && !missingFx.length) return false;
 
   const batches = missingIds.length ? chunk(missingIds, BATCH_SIZE) : [[]];
   const results = await Promise.all(batches.map((batch, i) => {
@@ -495,6 +540,7 @@ async function ensureHistory(period, ids, currencies) {
   // Remember what failed as empty, so every render doesn't ask again
   missingIds.forEach(id => { h.series[id] ||= []; });
   missingFx.forEach(c => { h.fx[c] ||= []; });
+  return true;
 }
 
 function historyNeeds(mode) {
@@ -504,22 +550,54 @@ function historyNeeds(mode) {
 }
 
 async function loadChart() {
-  const { period } = rangeInfo();
+  const { period } = chartRange();
   const needs = historyNeeds(state.mode);
   const year = historyNeeds('actual');
-  $('chart').classList.add('loading');
+  let fetched = false;
+  const loading = setTimeout(() => $('chart').classList.add('loading'), 150);
   try {
     // The "I år" and "Vinst sedan köp" tiles always need prices for everything traded
-    await ensureHistory('this_year', year.ids, year.currencies);
-    await ensureHistory(sinceStartInfo().period, year.ids, year.currencies);
-    await ensureHistory(period, needs.ids, needs.currencies);
+    const loaded = await Promise.all([
+      ensureHistory('this_year', year.ids, year.currencies),
+      ensureHistory(sinceStartInfo().period, year.ids, year.currencies),
+      ensureHistory(period, needs.ids, needs.currencies)
+    ]);
+    fetched = loaded.some(Boolean);
   } catch (err) {
     if (err.status !== 401) showBanner(`Kunde inte hämta kurshistorik: ${err.message}`);
   } finally {
+    clearTimeout(loading);
     $('chart').classList.remove('loading');
   }
-  renderKpis(state.total, cashTotal());
+  // The tiles don't depend on the range, so a switch between loaded ranges only redraws the graph
+  if (fetched || !state.kpisDrawn) {
+    renderKpis(state.total, cashTotal());
+    state.kpisDrawn = true;
+  }
   renderChart();
+  prefetchRanges();
+}
+
+// Once the graph is up, fetch in the background what the other ranges need, longest first,
+// since a longer daily period also covers the shorter ranges
+let prefetching = false;
+async function prefetchRanges() {
+  if (prefetching) return;
+  prefetching = true;
+  try {
+    const all = historyNeeds('actual');
+    const todayStr = today();
+    const ranges = RANGES.filter(r => r.period).map(r => ({
+      period: r.period,
+      start: r.days ? shiftDays(todayStr, r.days) : r.months ? shiftMonths(todayStr, r.months) : `${todayStr.slice(0, 4)}-01-01`
+    })).sort((a, b) => a.start.localeCompare(b.start));
+    for (const r of ranges) {
+      if (hasHistory(chartPeriod(r.start, r.period, all), all)) continue;
+      await ensureHistory(r.period, all.ids, all.currencies);
+    }
+  } catch { /* the range fetches it itself when chosen */ } finally {
+    prefetching = false;
+  }
 }
 
 // Lookup in a date-sorted [[date, value]] list that returns the latest value on or before
@@ -534,13 +612,24 @@ function stepper(points) {
 
 const byDate = (a, b) => a[0].localeCompare(b[0]);
 
+// [[timestamp, value]] from the API as date-sorted [[date, value]], worked out once per list
+const datedCache = new WeakMap();
+function dated(points = []) {
+  let result = datedCache.get(points);
+  if (!result) {
+    result = points.map(([ts, value]) => [tsToDate(ts), value]).sort(byDate);
+    datedCache.set(points, result);
+  }
+  return result;
+}
+
 function priceSeries(id, h) {
   const instrument = state.data.instruments[id];
   if (instrument?.track) {
-    return (h.series[instrument.track.id] || []).map(([ts, close]) => [tsToDate(ts), close * instrument.track.factor]).sort(byDate);
+    return dated(h.series[instrument.track.id]).map(([date, close]) => [date, close * instrument.track.factor]);
   }
   if (instrument?.kind === 'manual') return (instrument.prices || []).map(p => [p.date, p.price]).sort(byDate);
-  return (h.series[id] || []).map(([ts, close]) => [tsToDate(ts), close]).sort(byDate);
+  return dated(h.series[id]);
 }
 
 // [{ date, value, invested, holdings, flow, dividends }] for the graph. "actual" replays the
@@ -549,7 +638,7 @@ function priceSeries(id, h) {
 // put into (bought) or taken out of (sold) holdings since the point before, and `dividends`
 // what was paid out since then, so periodReturn can tell gains from deposits.
 function buildChartSeries() {
-  return buildSeries({ ...rangeInfo(), mode: state.mode });
+  return buildSeries({ ...chartRange(), mode: state.mode });
 }
 
 function buildSeries({ start, period, mode }) {
@@ -573,7 +662,7 @@ function buildSeries({ start, period, mode }) {
     const points = priceSeries(id, h);
     points.forEach(([date]) => { if (date >= from && date < todayStr) dates.add(date); });
     const currency = state.data.instruments[id]?.currency || 'SEK';
-    const fxPoints = currency === 'SEK' ? [] : (h.fx[currency] || []).map(([ts, rate]) => [tsToDate(ts), rate]).sort(byDate);
+    const fxPoints = currency === 'SEK' ? [] : dated(h.fx[currency]);
     lookups[id] = {
       price: stepper(points),
       firstPrice: points[0]?.[1],
