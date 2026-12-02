@@ -462,6 +462,13 @@ function rangeInfo() {
   return { start: first, period: periodCovering(daysBetween(first, todayStr)) };
 }
 
+// Everything since the first trade, as the "Allt" range shows it in the "Portföljen" mode
+function sinceStartInfo() {
+  const todayStr = today();
+  const first = firstTradeDate() || todayStr;
+  return { start: first, period: periodCovering(daysBetween(first, todayStr)), mode: 'actual' };
+}
+
 function chartInstruments(mode = state.mode) {
   if (mode === 'current') {
     return [...new Set(computePositions().filter(p => p.qty > 0).map(p => p.instrumentId))];
@@ -502,8 +509,9 @@ async function loadChart() {
   const year = historyNeeds('actual');
   $('chart').classList.add('loading');
   try {
-    // The "I år" tile always needs this year's prices for everything traded
+    // The "I år" and "Vinst sedan köp" tiles always need prices for everything traded
     await ensureHistory('this_year', year.ids, year.currencies);
+    await ensureHistory(sinceStartInfo().period, year.ids, year.currencies);
     await ensureHistory(period, needs.ids, needs.currencies);
   } catch (err) {
     if (err.status !== 401) showBanner(`Kunde inte hämta kurshistorik: ${err.message}`);
@@ -720,6 +728,7 @@ function returnTile(label, r) {
 function renderKpis(total, cash) {
   if (!total) return;
   const profitParts = [`utdelningar ${kr(total.dividends)}`];
+  const sinceStart = periodReturn(buildSeries(sinceStartInfo()));
   if (Math.abs(total.realized) >= 1) profitParts.push(`sålt ${signedKr(total.realized)}`);
   $('kpis').replaceChildren(
     kpiTile({
@@ -738,9 +747,15 @@ function renderKpis(total, cash) {
       label: 'Vinst sedan köp',
       value: `${dirGlyph(total.profit)}${signedKr(total.profit)}`,
       valueClass: dirClass(total.profit),
-      delta: isNum(total.unrealizedPct) ? `${pct(total.unrealizedPct)} på innehavet` : null,
-      deltaClass: dirClass(total.unrealizedPct),
-      sub: [`orealiserat ${signedKr(total.value - total.cost)}`, ...profitParts].join(' · ')
+      // Time-weighted since the first trade: each day's change chained together, with buys,
+      // sells and cash left out, the same figure the "Allt" range shows above the graph
+      delta: sinceStart ? pct(sinceStart.pct) : null,
+      deltaClass: sinceStart ? dirClass(sinceStart.pct) : '',
+      sub: [
+        sinceStart ? `tidsviktat sedan ${formatDate(sinceStart.from)}` : null,
+        `orealiserat ${signedKr(total.value - total.cost)} (${pct(total.unrealizedPct)})`,
+        ...profitParts
+      ].filter(Boolean).join(' · ')
     }),
     kpiTile({
       label: 'Utdelningar i år',
