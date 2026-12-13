@@ -5,7 +5,7 @@
 const DEFAULT_PLATFORMS = ['Avanza', 'Montrose'];
 const QUOTE_REFRESH_MS = 60 * 1000;
 const HISTORY_REFRESH_MS = 30 * 60 * 1000;
-const BATCH_SIZE = 10; // instruments per API call (see MAX_IDS in the functions)
+const BATCH_SIZE = 6; // instruments per API call (see MAX_IDS in the functions); a stock costs up to 6 subrequests of the Worker's 50
 
 const RANGES = [
   { key: '1w', label: '1 v', days: 7, period: 'one_month' },

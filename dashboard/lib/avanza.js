@@ -106,8 +106,25 @@ export async function quote(id) {
       realTime: false
     };
   }
-  const data = await getJson(kind === 'etf' ? `market-etf/${orderbookId}` : `market-guide/stock/${orderbookId}`, 30);
-  return stockLikeQuote(data);
+  if (kind === 'etf') return stockLikeQuote(await getJson(`market-etf/${orderbookId}`, 30));
+  // Stocks: Avanza split the old market-guide/stock answer into stock-guide/<id> (name,
+  // listing) and stock-guide/<id>/quote (price; `closing` is the previous close)
+  const [info, q] = await Promise.all([stockInfo(orderbookId), getJson(`stock-guide/${orderbookId}/quote`, 30)]);
+  return {
+    name: info.name,
+    ticker: info.listing?.tickerSymbol || '',
+    currency: info.listing?.currency || 'SEK',
+    price: q.last ?? q.closing ?? null,
+    prevClose: q.closing ?? (q.last != null && q.change != null ? q.last - q.change : q.last ?? null),
+    time: q.timeOfLast || q.updated || null,
+    realTime: !!q.isRealTime,
+    leverage: null
+  };
+}
+
+// Name, ISIN and listing hardly ever change: cache them for a day
+function stockInfo(orderbookId) {
+  return getJson(`stock-guide/${orderbookId}`, 86400);
 }
 
 async function fxOrderbook(currency) {
@@ -237,7 +254,8 @@ export async function details(id) {
     };
   }
 
-  const data = await getJson(`market-guide/stock/${orderbookId}`, DETAILS_TTL);
+  const [info, more] = await Promise.all([stockInfo(orderbookId), getJson(`stock-guide/${orderbookId}/details`, DETAILS_TTL)]);
+  const data = { ...info, sectors: more.sectors };
   // The ISIN says where the company is registered, which beats the listing for foreign
   // shares on Swedish exchanges
   const code = /^[A-Z]{2}/.test(data.isin || '') ? data.isin.slice(0, 2) : data.listing?.countryCode || null;
