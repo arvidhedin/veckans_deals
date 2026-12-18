@@ -218,6 +218,30 @@ function sortedTransactions(transactions) {
 
 const tradeAmount = t => t.quantity * t.price * (t.fxRate || 1);
 
+// Transactions for history and return: a move between platforms is booked as a sell on one and
+// a buy on the other at the average cost, often a day or more apart. Left as they are, the
+// holding is gone in between and its value less its cost shows as a loss that comes back when
+// it arrives. Here the two legs of each move share the earlier date, so a move never counts.
+function historyTransactions() {
+  const moved = new Map(); // transaction id -> the date it is counted on
+  const legs = state.data.transactions.filter(t => t.transfer && (t.type === 'buy' || t.type === 'sell'));
+  const buys = legs.filter(t => t.type === 'buy');
+  const used = new Set();
+  for (const sell of legs.filter(t => t.type === 'sell')) {
+    const match = buys
+      .filter(b => !used.has(b.id) && b.instrumentId === sell.instrumentId && b.platform !== sell.platform &&
+        Math.abs(b.quantity - sell.quantity) <= 1e-6 * Math.max(1, sell.quantity) &&
+        Math.abs(daysBetween(sell.date, b.date)) <= 31)
+      .sort((a, b) => Math.abs(daysBetween(sell.date, a.date)) - Math.abs(daysBetween(sell.date, b.date)))[0];
+    if (!match) continue;
+    used.add(match.id);
+    const date = sell.date < match.date ? sell.date : match.date;
+    moved.set(sell.id, date);
+    moved.set(match.id, date);
+  }
+  return sortedTransactions(state.data.transactions.map(t => (moved.has(t.id) && moved.get(t.id) !== t.date ? { ...t, date: moved.get(t.id) } : t)));
+}
+
 // What a transaction moved in kronor: paid for a buy, received for a sell or dividend
 function cashAmount(t) {
   if (t.type === 'buy') return tradeAmount(t) + (t.fee || 0);
@@ -649,7 +673,7 @@ function buildSeries({ start, period }) {
   const todayStr = today();
   if (!h || !ids.length || !state.total) return [];
 
-  const sorted = sortedTransactions(state.data.transactions);
+  const sorted = historyTransactions();
   const trades = sorted.filter(t => t.type !== 'dividend');
   const dividends = sorted.filter(t => t.type === 'dividend');
   if (!trades.length) return [];
@@ -2070,7 +2094,7 @@ function gainSince(id, start, startPrice) {
   let qty = 0;
   let bought = 0;
   let received = 0;
-  for (const t of sortedTransactions(state.data.transactions)) {
+  for (const t of historyTransactions()) {
     if (t.instrumentId !== id) continue;
     if (t.date <= start) {
       if (t.type === 'buy') qty += t.quantity;
