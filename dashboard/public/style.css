@@ -269,6 +269,7 @@ main {
 
 /* --- Ranked lists: funds' latest day and the top 10 --- */
 #top-range { margin-bottom: 10px; }
+.top-no-funds { margin-left: auto; }
 .list-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
 .rank-list { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
 .rank-row {

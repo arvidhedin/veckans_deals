@@ -161,6 +161,7 @@ const state = {
   mode: pref('chartMode', 'return') === 'actual' ? 'actual' : 'return',
   topRange: pref('topRange', '1m'),
   topSort: pref('topSort', 'pct') === 'kr' ? 'kr' : 'pct',
+  topNoFunds: pref('topNoFunds', '0') === '1',
   tab: 'holdings',
   view: pref('view', 'overview'),
   countryMode: pref('countryMode', 'lookthrough'),
@@ -2113,6 +2114,7 @@ function renderTopControls() {
     onclick: () => { state.topRange = r.key; savePref('topRange', r.key); renderTopControls(); renderTop(); }
   }, r.label)));
   document.querySelectorAll('#top-sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.topSort)));
+  $('top-no-funds').checked = state.topNoFunds;
 }
 
 function renderTop() {
@@ -2132,7 +2134,8 @@ function renderTop() {
   }
   const byKr = state.topSort === 'kr';
   const key = byKr ? 'gain' : 'change';
-  const top = rows.filter(r => isNum(r[key])).sort((a, b) => b[key] - a[key]).slice(0, 10);
+  const shown = state.topNoFunds ? rows.filter(r => state.data.instruments[r.id]?.kind !== 'fund') : rows;
+  const top = shown.filter(r => isNum(r[key])).sort((a, b) => b[key] - a[key]).slice(0, 10);
   if (!top.length) {
     container.replaceChildren(el('p', { class: 'muted' }, 'Inga kurser för perioden.'));
     return;
@@ -2142,8 +2145,9 @@ function renderTop() {
     el('p', { class: 'list-note' }, [
       'Din avkastning, med dina köp och sälj',
       start ? `sedan ${formatDate(start)}` : 'senaste dagen',
-      'även sålda innehav'
-    ].join(' · ')),
+      'även sålda innehav',
+      state.topNoFunds ? 'utan fonder' : null
+    ].filter(Boolean).join(' · ')),
     el('ol', { class: 'rank-list numbered' }, top.map(r => {
       const changeCell = el(byKr ? 'span' : 'strong', { class: `num ${dirClass(r.change * 100)}` }, pct(r.change));
       const gainCell = el(byKr ? 'strong' : 'span', { class: `num rank-kr ${dirClass(r.gain)}` }, isNum(r.gain) && Math.abs(r.gain) >= 0.5 ? signedKr(r.gain) : '–');
@@ -2529,6 +2533,11 @@ function wireEvents() {
   $('new-tx').addEventListener('click', () => openTxDialog());
   $('refresh').addEventListener('click', () => { state.details = {}; refreshQuotes(); state.history = {}; loadChart(); });
   document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('top-no-funds').addEventListener('change', e => {
+    state.topNoFunds = e.target.checked;
+    savePref('topNoFunds', e.target.checked ? '1' : '0');
+    renderTop();
+  });
   document.querySelectorAll('#top-sort button').forEach(b => b.addEventListener('click', () => {
     state.topSort = b.dataset.sort;
     savePref('topSort', b.dataset.sort);
