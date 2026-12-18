@@ -2061,57 +2061,49 @@ function priceAt(id, h, date) {
   return isNum(rate) ? close * rate : null;
 }
 
-function priceNow(id, h) {
-  const q = quoteFor(id);
-  const fx = q && state.fx[q.currency];
-  if (q && isNum(q.price) && fx && isNum(fx.rate)) return q.price * fx.rate;
-  return priceAt(id, h, today());
-}
-
-// What you made on one instrument after `start`: its value now, less its value at the start
-// and what you bought since, plus what you sold and got paid out since
+// What you made on one instrument after `start`, and the money it was made on. The gain is its
+// value now, less its value at the start and what you bought since, plus what you sold and got
+// paid out since. The base is the value at the start plus what you bought since, so buying for
+// 1 000 kr and selling for 1 100 kr is 100 kr and 10 %, however the price moved in between.
 function gainSince(id, start, startPrice) {
   let qty = 0;
-  let flow = 0;
+  let bought = 0;
+  let received = 0;
   for (const t of sortedTransactions(state.data.transactions)) {
     if (t.instrumentId !== id) continue;
     if (t.date <= start) {
       if (t.type === 'buy') qty += t.quantity;
       if (t.type === 'sell') qty = Math.max(0, qty - t.quantity);
-    } else if (t.type === 'buy') flow -= cashAmount(t);
-    else flow += cashAmount(t); // a sell or a dividend
+    } else if (t.type === 'buy') bought += cashAmount(t);
+    else received += cashAmount(t); // a sell or a dividend
   }
-  if (qty > 1e-9 && !isNum(startPrice)) return null;
+  const owned = qty > 1e-9;
+  if (owned && !isNum(startPrice)) return null;
+  const startValue = owned ? qty * startPrice : 0;
   const valueNow = state.valued.filter(p => p.instrumentId === id).reduce((sum, p) => sum + p.value, 0);
-  return valueNow - (qty > 1e-9 ? qty * startPrice : 0) + flow;
+  return { gain: valueNow - startValue - bought + received, base: startValue + bought };
 }
 
-// One row per instrument ever traded, with its own move and your gain over the range
+// One row per instrument you owned at some point in the range, sold ones included, with your
+// gain in kronor and in percent of the money it was made on
 function topRows(range) {
-  const ids = chartInstruments();
   const held = new Set(state.valued.filter(p => p.qty > 0).map(p => p.instrumentId));
-  const row = (id, change, gain) => ({ id, change, gain, held: held.has(id) });
+  const row = (id, r) => (r && r.base > 0 ? { id, gain: r.gain, change: r.gain / r.base, held: held.has(id) } : null);
   if (range.key === '1d') {
-    const h = topHistory(shiftDays(today(), 7), 'one_month');
-    return ids.map(id => {
-      const q = quoteFor(id);
-      let change = quoteChange(q);
-      // Not owned today, so no live price: the last two closes
-      if (change === null && h) {
-        const points = priceSeries(id, h);
-        if (points.length >= 2) change = priceChange(points.at(-2)[1], points.at(-1)[1]);
-      }
-      const gain = state.valued.filter(p => p.instrumentId === id).reduce((sum, p) => sum + p.dayChange, 0);
-      return row(id, change, gain);
-    });
+    // Today's change of each position against what it was worth at the previous close plus
+    // what was bought today, the same as "Idag"
+    return chartInstruments().map(id => {
+      const positions = state.valued.filter(p => p.instrumentId === id);
+      return row(id, {
+        gain: positions.reduce((sum, p) => sum + p.dayChange, 0),
+        base: positions.reduce((sum, p) => sum + p.dayBase, 0)
+      });
+    }).filter(Boolean);
   }
   const { start, period } = topRangeInfo(range);
   const h = topHistory(start, period);
   if (!h) return null;
-  return ids.map(id => {
-    const startPrice = priceAt(id, h, start);
-    return row(id, priceChange(startPrice, priceNow(id, h)), gainSince(id, start, startPrice));
-  });
+  return chartInstruments().map(id => row(id, gainSince(id, start, priceAt(id, h, start)))).filter(Boolean);
 }
 
 function renderTopControls() {
@@ -2148,7 +2140,7 @@ function renderTop() {
   const { start } = range.key === '1d' ? {} : topRangeInfo(range);
   container.replaceChildren(
     el('p', { class: 'list-note' }, [
-      byKr ? 'Det du har tjänat' : 'Kursutveckling i kronor',
+      'Din avkastning, med dina köp och sälj',
       start ? `sedan ${formatDate(start)}` : 'senaste dagen',
       'även sålda innehav'
     ].join(' · ')),
