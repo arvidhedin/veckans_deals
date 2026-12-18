@@ -2024,7 +2024,8 @@ function renderFundsDay(groups) {
     .filter(g => g.qty > 0 && state.data.instruments[g.key]?.kind === 'fund')
     .map(g => {
       const p = g.positions.find(x => x.quote) || g.positions[0];
-      return { id: g.key, change: quoteChange(p.quote), kr: g.dayChange, date: p.priceDate };
+      const base = g.positions.reduce((sum, x) => sum + x.dayBase, 0);
+      return { id: g.key, change: quoteChange(p.quote), kr: g.dayChange, base, date: p.priceDate };
     })
     .sort((a, b) => (b.change ?? -Infinity) - (a.change ?? -Infinity));
   const container = $('funds-day');
@@ -2034,6 +2035,10 @@ function renderFundsDay(groups) {
   }
   // Funds get one price a day; say which day, once if they share it
   const dates = [...new Set(funds.map(f => f.date).filter(Boolean))];
+  // All funds together: their change in kronor over what they were worth before it
+  const totalKr = funds.reduce((sum, f) => sum + f.kr, 0);
+  const totalBase = funds.reduce((sum, f) => sum + f.base, 0);
+  const totalPct = totalBase > 0 ? totalKr / totalBase : null;
   container.replaceChildren(
     el('p', { class: 'list-note' }, dates.length === 1 ? `Kurs från ${shortDate(dates[0])}` : 'Fonder får en kurs per dag'),
     el('ol', { class: 'rank-list' }, funds.map(f => el('li', { class: 'rank-row' },
@@ -2041,7 +2046,13 @@ function renderFundsDay(groups) {
         dates.length > 1 && f.date ? el('span', { class: 'sub' }, shortDate(f.date)) : null),
       el('strong', { class: `num ${dirClass(f.change * 100)}` }, pct(f.change)),
       el('span', { class: `num rank-kr ${dirClass(f.kr)}` }, signedKr(f.kr))
-    )))
+    ))),
+    el('div', { class: 'rank-row rank-total' },
+      el('span', { class: 'rank-name' }, 'Totalt',
+        dates.length > 1 ? el('span', { class: 'sub' }, 'kurser från olika dagar') : null),
+      el('strong', { class: `num ${dirClass((totalPct ?? 0) * 100)}` }, pct(totalPct)),
+      el('strong', { class: `num ${dirClass(totalKr)}` }, signedKr(totalKr))
+    )
   );
 }
 

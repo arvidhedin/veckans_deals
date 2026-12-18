@@ -288,6 +288,8 @@ main {
 .rank-name .sub { display: block; font-size: 12px; color: var(--muted); }
 .rank-row .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rank-row span.num { font-size: 13px; }
+.rank-total { border-top: 2px solid var(--border); font-weight: 600; }
+.rank-total strong.num:last-child { font-size: 13px; }
 
 /* --- Platforms --- */
 .platform { padding: 10px 0; border-top: 1px solid var(--grid); }
