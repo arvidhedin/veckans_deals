@@ -82,9 +82,12 @@ kod till mejlen, och sedan en tom portfölj. Lägg in ditt första innehav med *
 - **Utdelning:** beloppet du fick, i kronor.
 - **Eget innehav:** finns något inte på Avanza (t.ex. en pensionsfond) väljer du *Lägg till … som
   eget innehav* i sökningen och uppdaterar kursen själv under raden.
-- **Graf:** *Portföljen* visar vad portföljen var värd varje dag utifrån dina affärer. *Dagens
-  innehav* visar hur det du äger nu har gått bakåt i tiden, vilket är användbart så länge allt
-  är inlagt som startläge.
+- **Graf:** *Avkastning* visar vad alla innehav, även sålda, har gett sedan periodens start, med
+  köp, sälj och kontanter borträknade. *Portföljvärde* visar vad portföljen var värd varje dag
+  utifrån dina affärer.
+- **Fonder, senaste dagen:** varje fond du äger, med senaste kursens förändring i % och kronor.
+- **Topp 10:** de värdepapper som gått bäst under vald period (1 dag till sedan din första
+  affär), även sådant du har sålt. Sortera på kursutveckling i % eller på vad du tjänat i kronor.
 - **Analys:** fliken högst upp visar fördelning per tillgångsslag, fondtyp, land och sektor, dina
   största bolag genom alla fonder, överlapp mellan fonderna, vad fondavgifterna kostar per år,
   valutaexponering, fondernas viktade risknivå och utdelningar per år, månad och innehav.

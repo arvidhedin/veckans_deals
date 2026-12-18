@@ -267,6 +267,27 @@ main {
 .chart-table { margin-top: 12px; font-size: 13px; }
 .chart-table summary { cursor: pointer; color: var(--text-2); }
 
+/* --- Ranked lists: funds' latest day and the top 10 --- */
+#top-range { margin-bottom: 10px; }
+.list-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.rank-list { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(72px, auto);
+  gap: 0 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--grid);
+  font-size: 14px;
+}
+.rank-row:first-child { border-top: 0; }
+.numbered .rank-row { grid-template-columns: 1.6em minmax(0, 1fr) auto minmax(72px, auto); }
+.numbered .rank-row::before { counter-increment: rank; content: counter(rank); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-name { overflow-wrap: anywhere; }
+.rank-name .sub { display: block; font-size: 12px; color: var(--muted); }
+.rank-row .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank-row span.num { font-size: 13px; }
+
 /* --- Platforms --- */
 .platform { padding: 10px 0; border-top: 1px solid var(--grid); }
 .platform:first-child { border-top: 0; padding-top: 0; }

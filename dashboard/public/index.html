@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
   <title>Portfölj</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2026-12-02">
-  <script type="module" src="app.js?v=2026-12-13"></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-18">
+  <script type="module" src="app.js?v=2026-12-18"></script>
 </head>
 <body>
   <header class="topbar">
@@ -38,10 +38,10 @@
     <div class="layout">
       <section class="card chart-card" aria-labelledby="chart-title">
         <div class="card-head">
-          <h2 id="chart-title">Värdeutveckling</h2>
+          <h2 id="chart-title">Avkastning</h2>
           <div class="seg" id="mode" role="group" aria-label="Vad grafen visar">
-            <button type="button" data-mode="actual">Portföljen</button>
-            <button type="button" data-mode="current">Dagens innehav</button>
+            <button type="button" data-mode="return">Avkastning</button>
+            <button type="button" data-mode="actual">Portföljvärde</button>
           </div>
         </div>
         <div class="seg seg-wide" id="range" role="group" aria-label="Tidsperiod"></div>
@@ -53,6 +53,25 @@
           <summary>Visa som tabell</summary>
           <div id="chart-table"></div>
         </details>
+      </section>
+
+      <section class="card" aria-labelledby="funds-day-title">
+        <div class="card-head"><h2 id="funds-day-title">Fonder, senaste dagen</h2></div>
+        <div id="funds-day"></div>
+      </section>
+    </div>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="top-title">
+        <div class="card-head">
+          <h2 id="top-title">Topp 10</h2>
+          <div class="seg" id="top-sort" role="group" aria-label="Sortera på">
+            <button type="button" data-sort="pct">%</button>
+            <button type="button" data-sort="kr">Kronor</button>
+          </div>
+        </div>
+        <div class="seg seg-wide" id="top-range" role="group" aria-label="Period"></div>
+        <div id="top"></div>
       </section>
 
       <section class="card" aria-labelledby="platforms-title">

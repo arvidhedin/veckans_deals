@@ -157,7 +157,10 @@ const state = {
   history: {}, // period -> { series: { id: [[ts, close]] }, fx: { USD: [[ts, rate]] }, at }
   total: null,
   range: pref('range', '1y'),
-  mode: pref('mode', 'actual'),
+  // The graph: "return" is the gain on everything ever owned, "actual" the portfolio's value
+  mode: pref('chartMode', 'return') === 'actual' ? 'actual' : 'return',
+  topRange: pref('topRange', '1m'),
+  topSort: pref('topSort', 'pct') === 'kr' ? 'kr' : 'pct',
   tab: 'holdings',
   view: pref('view', 'overview'),
   countryMode: pref('countryMode', 'lookthrough'),
@@ -460,7 +463,6 @@ function rangeInfo() {
   if (range.days) return { start: shiftDays(todayStr, range.days), period: range.period };
   if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'this_year' };
   if (range.months) return { start: shiftMonths(todayStr, range.months), period: range.period };
-  if (state.mode === 'current') return { start: '0000-00-00', period: 'five_years' };
   const first = firstTradeDate() || todayStr;
   return { start: first, period: periodCovering(daysBetween(first, todayStr)) };
 }
@@ -469,13 +471,11 @@ function rangeInfo() {
 function sinceStartInfo() {
   const todayStr = today();
   const first = firstTradeDate() || todayStr;
-  return { start: first, period: periodCovering(daysBetween(first, todayStr)), mode: 'actual' };
+  return { start: first, period: periodCovering(daysBetween(first, todayStr)) };
 }
 
-function chartInstruments(mode = state.mode) {
-  if (mode === 'current') {
-    return [...new Set(computePositions().filter(p => p.qty > 0).map(p => p.instrumentId))];
-  }
+// Everything ever bought or sold, so sold holdings count too
+function chartInstruments() {
   return [...new Set(state.data.transactions.filter(t => t.type !== 'dividend').map(t => t.instrumentId))];
 }
 
@@ -510,7 +510,7 @@ function chartPeriod(start, period, needs) {
 
 function chartRange() {
   const info = rangeInfo();
-  return { ...info, period: chartPeriod(info.start, info.period, historyNeeds(state.mode)) };
+  return { ...info, period: chartPeriod(info.start, info.period, historyNeeds()) };
 }
 
 // Calls for the same period wait for each other, so the tiles, the graph and the background
@@ -543,16 +543,16 @@ async function fetchHistory(h, period, ids, currencies) {
   return true;
 }
 
-function historyNeeds(mode) {
-  const ids = [...new Set(chartInstruments(mode).map(priceSourceId).filter(Boolean))];
+function historyNeeds() {
+  const ids = [...new Set(chartInstruments().map(priceSourceId).filter(Boolean))];
   const currencies = [...new Set(ids.map(id => state.data.instruments[id]?.currency).filter(c => c && c !== 'SEK'))];
   return { ids, currencies };
 }
 
 async function loadChart() {
   const { period } = chartRange();
-  const needs = historyNeeds(state.mode);
-  const year = historyNeeds('actual');
+  const needs = historyNeeds();
+  const year = needs;
   let fetched = false;
   const loading = setTimeout(() => $('chart').classList.add('loading'), 150);
   try {
@@ -575,6 +575,7 @@ async function loadChart() {
     state.kpisDrawn = true;
   }
   renderChart();
+  renderTop();
   prefetchRanges();
 }
 
@@ -585,7 +586,7 @@ async function prefetchRanges() {
   if (prefetching) return;
   prefetching = true;
   try {
-    const all = historyNeeds('actual');
+    const all = historyNeeds();
     const todayStr = today();
     const ranges = RANGES.filter(r => r.period).map(r => ({
       period: r.period,
@@ -594,6 +595,7 @@ async function prefetchRanges() {
     for (const r of ranges) {
       if (hasHistory(chartPeriod(r.start, r.period, all), all)) continue;
       await ensureHistory(r.period, all.ids, all.currencies);
+      renderTop();
     }
   } catch { /* the range fetches it itself when chosen */ } finally {
     prefetching = false;
@@ -632,29 +634,25 @@ function priceSeries(id, h) {
   return dated(h.series[id]);
 }
 
-// [{ date, value, invested, holdings, flow, dividends }] for the graph. "actual" replays the
-// transactions, so the line shows what the portfolio was worth each day; "current" prices
-// today's holdings back in time. `holdings` is the value without cash, `flow` the money
+// [{ date, value, invested, holdings, flow, dividends }] for the graph. It replays the
+// transactions, so the line shows what the portfolio was worth each day. `holdings` is the value without cash, `flow` the money
 // put into (bought) or taken out of (sold) holdings since the point before, and `dividends`
 // what was paid out since then, so periodReturn can tell gains from deposits.
 function buildChartSeries() {
-  return buildSeries({ ...chartRange(), mode: state.mode });
+  return buildSeries(chartRange());
 }
 
-function buildSeries({ start, period, mode }) {
+function buildSeries({ start, period }) {
   const h = state.history[period];
-  const ids = chartInstruments(mode);
+  const ids = chartInstruments();
   const todayStr = today();
   if (!h || !ids.length || !state.total) return [];
 
   const sorted = sortedTransactions(state.data.transactions);
   const trades = sorted.filter(t => t.type !== 'dividend');
   const dividends = sorted.filter(t => t.type === 'dividend');
-  let from = start;
-  if (mode === 'actual') {
-    if (!trades.length) return [];
-    if (trades[0].date > from) from = trades[0].date;
-  }
+  if (!trades.length) return [];
+  const from = trades[0].date > start ? trades[0].date : start;
 
   const dates = new Set();
   const lookups = {};
@@ -671,12 +669,9 @@ function buildSeries({ start, period, mode }) {
       currency
     };
   }
-  if (mode === 'actual' && from < todayStr) dates.add(from);
+  if (from < todayStr) dates.add(from);
 
-  const currentQty = {};
-  computePositions().forEach(p => { currentQty[p.instrumentId] = (currentQty[p.instrumentId] || 0) + p.qty; });
-
-  const cashAt = mode === 'actual' ? cashLookup() : () => 0;
+  const cashAt = cashLookup();
   const book = new Map();
   const qtyById = {};
   let next = 0;
@@ -687,40 +682,38 @@ function buildSeries({ start, period, mode }) {
   const takeFlows = date => {
     let flow = 0;
     let paid = 0;
-    if (mode === 'actual') {
-      while (next < trades.length && trades[next].date <= date) {
-        const t = trades[next++];
-        flow += t.type === 'buy' ? cashAmount(t) : -cashAmount(t);
-        const key = `${t.instrumentId}|${t.platform}`;
-        if (!book.has(key)) book.set(key, newPosition(t.instrumentId, t.platform));
-        const position = book.get(key);
-        const before = position.qty;
-        applyTransaction(position, t, todayStr);
-        qtyById[t.instrumentId] = (qtyById[t.instrumentId] || 0) + position.qty - before;
-      }
-      while (nextDividend < dividends.length && dividends[nextDividend].date <= date) paid += dividends[nextDividend++].amount;
+    while (next < trades.length && trades[next].date <= date) {
+      const t = trades[next++];
+      flow += t.type === 'buy' ? cashAmount(t) : -cashAmount(t);
+      const key = `${t.instrumentId}|${t.platform}`;
+      if (!book.has(key)) book.set(key, newPosition(t.instrumentId, t.platform));
+      const position = book.get(key);
+      const before = position.qty;
+      applyTransaction(position, t, todayStr);
+      qtyById[t.instrumentId] = (qtyById[t.instrumentId] || 0) + position.qty - before;
     }
+    while (nextDividend < dividends.length && dividends[nextDividend].date <= date) paid += dividends[nextDividend++].amount;
     return series.length ? { flow, dividends: paid } : { flow: 0, dividends: 0 };
   };
   for (const date of [...dates].sort()) {
     const flows = takeFlows(date);
     let value = 0;
     for (const id of ids) {
-      const qty = mode === 'actual' ? qtyById[id] : currentQty[id];
+      const qty = qtyById[id];
       const L = lookups[id];
       const close = L.price(date) ?? L.firstPrice;
       const rate = L.currency === 'SEK' ? 1 : (L.fx(date) ?? L.firstFx);
       if (qty > 1e-9 && isNum(close) && isNum(rate)) value += qty * close * rate;
     }
     const cash = cashAt(date);
-    const invested = mode === 'actual' ? [...book.values()].reduce((sum, p) => sum + p.cost, 0) + cash : null;
+    const invested = [...book.values()].reduce((sum, p) => sum + p.cost, 0) + cash;
     series.push({ date, value: value + cash, invested, holdings: value, ...flows });
   }
   // Today's point matches "Totalt värde": holdings plus cash
   const flows = takeFlows(todayStr);
   const holdings = state.total.value;
-  const cash = mode === 'actual' ? cashTotal() : 0;
-  series.push({ date: todayStr, value: holdings + cash, invested: mode === 'actual' ? state.total.cost + cash : null, holdings, ...flows });
+  const cash = cashTotal();
+  series.push({ date: todayStr, value: holdings + cash, invested: state.total.cost + cash, holdings, ...flows });
   return series;
 }
 
@@ -730,8 +723,16 @@ function buildSeries({ start, period, mode }) {
 // so money added along the way doesn't count as return.
 function periodReturn(points) {
   if (points.length < 2) return null;
+  const cumulative = returnSeries(points);
+  const last = cumulative.at(-1);
+  return { gain: last.gain, pct: last.pct, from: points[0].date };
+}
+
+// The gain so far at every point of the series, in kronor and time-weighted percent
+function returnSeries(points) {
   let gain = 0;
   let growth = 1;
+  const out = points.length ? [{ date: points[0].date, gain: 0, pct: 0 }] : [];
   for (let i = 1; i < points.length; i++) {
     const prev = points[i - 1].holdings;
     const p = points[i];
@@ -740,8 +741,9 @@ function periodReturn(points) {
     // Money bought in counts from the start of the day, so a first buy isn't a 100 % gain
     const base = prev + Math.max(0, p.flow);
     if (base > 0) growth *= 1 + dayGain / base;
+    out.push({ date: p.date, gain, pct: growth - 1 });
   }
-  return { gain, pct: growth - 1, from: points[0].date };
+  return out;
 }
 
 // --- Rendering ---
@@ -760,7 +762,9 @@ function render() {
   renderHoldings(aggregate(valued, p => p.instrumentId), total.value + cash);
   renderTransactions();
   renderResults(aggregate(valued, p => p.instrumentId));
+  renderFundsDay(aggregate(valued, p => p.instrumentId));
   renderChart();
+  renderTop();
   if (state.view === 'analysis') {
     renderAnalysis();
     ensureDetails();
@@ -831,7 +835,7 @@ function renderKpis(total, cash) {
       hero: true
     }),
     dayTile(total),
-    returnTile('I år', periodReturn(buildSeries({ start: `${today().slice(0, 4)}-01-01`, period: 'this_year', mode: 'actual' }))),
+    returnTile('I år', periodReturn(buildSeries({ start: `${today().slice(0, 4)}-01-01`, period: 'this_year' }))),
     kpiTile({
       label: 'Vinst sedan köp',
       value: `${dirGlyph(total.profit)}${signedKr(total.profit)}`,
@@ -1762,9 +1766,9 @@ function renderRangeControls() {
 
 function setMode(mode) {
   state.mode = mode;
-  savePref('mode', mode);
+  savePref('chartMode', mode);
   renderRangeControls();
-  loadChart();
+  renderChart();
 }
 
 function niceTicks(min, max, count) {
@@ -1788,13 +1792,17 @@ function renderChart() {
   const container = $('chart');
   // Hidden behind the analysis tab it has no size; setView draws it when it's shown again
   if (!container.clientWidth) return;
-  const series = state.mode === 'actual'
-    ? [{ key: 'value', label: 'Värde', color: 'var(--series-1)' }, { key: 'invested', label: 'Anskaffningsvärde + kontanter', color: 'var(--series-2)' }]
-    : [{ key: 'value', label: 'Dagens innehav, värderat bakåt i tiden', color: 'var(--series-1)' }];
+  const isReturn = state.mode === 'return';
+  $('chart-title').textContent = isReturn ? 'Avkastning' : 'Portföljvärde';
+  const series = isReturn
+    ? [{ key: 'gain', label: 'Avkastning på alla innehav, även sålda', color: 'var(--series-1)' }]
+    : [{ key: 'value', label: 'Värde', color: 'var(--series-1)' }, { key: 'invested', label: 'Anskaffningsvärde + kontanter', color: 'var(--series-2)' }];
   $('legend').replaceChildren(...series.map(s => el('span', {}, el('i', { style: `background:${s.color}` }), s.label)));
 
-  const points = buildChartSeries();
-  renderRangeChange(points);
+  const portfolio = buildChartSeries();
+  renderRangeChange(portfolio);
+  // The return line starts at 0 and adds up each day's gain, with buys, sells and cash left out
+  const points = isReturn ? returnSeries(portfolio) : portfolio;
   const hint = $('chart-hint');
   hint.hidden = true;
   container.replaceChildren();
@@ -1809,11 +1817,8 @@ function renderChart() {
     text.textContent = message;
     svg.append(text);
     container.append(svg);
-    if (state.mode === 'actual' && state.data.transactions.length) {
-      hint.replaceChildren(
-        `Grafen visar portföljens värde från din första affär (${formatDate(firstTradeDate() || today())}). `,
-        el('button', { type: 'button', class: 'btn small', onclick: () => setMode('current') }, 'Visa hur dagens innehav har gått')
-      );
+    if (state.data.transactions.length) {
+      hint.textContent = `Grafen börjar vid din första affär (${formatDate(firstTradeDate() || today())}).`;
       hint.hidden = false;
     }
     return;
@@ -1821,6 +1826,7 @@ function renderChart() {
 
   const pad = { top: 10, right: 10, bottom: 26, left: 48 };
   const values = points.flatMap(p => series.map(s => p[s.key])).filter(isNum);
+  if (isReturn) values.push(0);
   const ticks = niceTicks(Math.min(...values), Math.max(...values), 4);
   const y0 = ticks[0];
   const y1 = ticks.at(-1);
@@ -1865,16 +1871,23 @@ function renderChart() {
     svg.append(label);
   }
 
+  const main = series[0].key;
   const linePath = key => points.map((p, i) => `${i ? 'L' : 'M'}${xs[i].toFixed(1)},${y(p[key]).toFixed(1)}`).join('');
-  const valuePath = linePath('value');
+  const mainPath = linePath(main);
+  // The value fills down to the axis, the return to zero
+  const floor = y(isReturn ? 0 : y0).toFixed(1);
+  if (isReturn && y0 < 0) {
+    const zy = Math.round(y(0)) + 0.5;
+    svg.append(svgEl('line', { class: 'baseline', x1: pad.left, x2: width - pad.right, y1: zy, y2: zy }));
+  }
   svg.append(svgEl('path', {
-    d: `${valuePath}L${xs.at(-1).toFixed(1)},${y(y0).toFixed(1)}L${xs[0].toFixed(1)},${y(y0).toFixed(1)}Z`,
+    d: `${mainPath}L${xs.at(-1).toFixed(1)},${floor}L${xs[0].toFixed(1)},${floor}Z`,
     fill: 'var(--series-1)',
     'fill-opacity': 0.1
   }));
-  // Draw the reference line first, so the value line sits on top
+  // Draw the reference line first, so the main line sits on top
   for (const s of [...series].reverse()) {
-    svg.append(svgEl('path', { class: 'line', d: s.key === 'value' ? valuePath : linePath(s.key), stroke: s.color }));
+    svg.append(svgEl('path', { class: 'line', d: s.key === main ? mainPath : linePath(s.key), stroke: s.color }));
   }
 
   // Hover / keyboard layer
@@ -1900,8 +1913,10 @@ function renderChart() {
       dots[i].setAttribute('cy', y(p[s.key]));
       dots[i].setAttribute('visibility', 'visible');
     });
-    const rows = series.map(s => el('div', { class: 'tt-row' }, el('i', { style: `background:${s.color}` }), el('strong', {}, kr(p[s.key])), el('span', {}, s.key === 'value' ? 'Värde' : s.label)));
-    if (state.mode === 'actual') {
+    const rows = isReturn
+      ? [el('div', { class: 'tt-row' }, el('i', { style: `background:${series[0].color}` }), el('strong', { class: dirClass(p.gain) }, signedKr(p.gain)), el('span', { class: dirClass(p.gain) }, pct(p.pct)))]
+      : series.map(s => el('div', { class: 'tt-row' }, el('i', { style: `background:${s.color}` }), el('strong', {}, kr(p[s.key])), el('span', {}, s.key === 'value' ? 'Värde' : s.label)));
+    if (!isReturn) {
       const gain = p.value - p.invested;
       rows.push(el('div', { class: 'tt-row' }, el('i', {}), el('strong', { class: dirClass(gain) }, signedKr(gain)), el('span', {}, 'Orealiserat')));
     }
@@ -1946,7 +1961,7 @@ function renderRangeChange(points) {
   box.replaceChildren(
     el('strong', { class: dirClass(r.gain) }, `${dirGlyph(r.gain)}${signedKr(r.gain)}`),
     el('strong', { class: dirClass(r.gain) }, pct(r.pct)),
-    el('span', { class: 'muted' }, `${range?.label || ''} · sedan ${formatDate(r.from)}${state.mode === 'actual' ? ' · köp, sälj och kontanter räknas bort' : ''}`)
+    el('span', { class: 'muted' }, `${range?.label || ''} · sedan ${formatDate(r.from)} · köp, sälj och kontanter räknas bort`)
   );
 }
 
@@ -1958,10 +1973,195 @@ function renderChartTable(points, series) {
   // About 24 evenly spread rows, always including the first and the latest
   const step = Math.max(1, Math.ceil(points.length / 24));
   const rows = points.filter((_, i) => i % step === 0 || i === points.length - 1);
+  const columns = state.mode === 'return'
+    ? [{ label: 'Avkastning', cell: p => signedKr(p.gain) }, { label: '%', cell: p => pct(p.pct) }]
+    : series.map(s => ({ label: s.key === 'value' ? 'Värde' : s.label, cell: p => kr(p[s.key]) }));
   $('chart-table').replaceChildren(el('div', { class: 'table-wrap' }, el('table', {},
-    el('thead', {}, el('tr', {}, el('th', {}, 'Datum'), ...series.map(s => el('th', {}, s.key === 'value' ? 'Värde' : s.label)))),
-    el('tbody', {}, rows.map(p => el('tr', {}, el('td', { class: 'num' }, p.date), ...series.map(s => el('td', { class: 'num' }, kr(p[s.key]))))))
+    el('thead', {}, el('tr', {}, el('th', {}, 'Datum'), ...columns.map(c => el('th', {}, c.label)))),
+    el('tbody', {}, rows.map(p => el('tr', {}, el('td', { class: 'num' }, p.date), ...columns.map(c => el('td', { class: 'num' }, c.cell(p))))))
   )));
+}
+
+// --- Funds' latest day and the top 10 ---
+
+// An instrument's own move between two prices, in kronor (so currency moves count)
+const priceChange = (from, to) => (isNum(from) && isNum(to) && from > 0 ? to / from - 1 : null);
+
+// Today's move of a price from Avanza: price against the previous close, both in kronor
+function quoteChange(q) {
+  const fx = q && state.fx[q.currency];
+  if (!q || !isNum(q.price) || !fx) return null;
+  return priceChange((q.prevClose ?? q.price) * (fx.prevClose ?? fx.rate), q.price * fx.rate);
+}
+
+function renderFundsDay(groups) {
+  const funds = groups
+    .filter(g => g.qty > 0 && state.data.instruments[g.key]?.kind === 'fund')
+    .map(g => {
+      const p = g.positions.find(x => x.quote) || g.positions[0];
+      return { id: g.key, change: quoteChange(p.quote), kr: g.dayChange, date: p.priceDate };
+    })
+    .sort((a, b) => (b.change ?? -Infinity) - (a.change ?? -Infinity));
+  const container = $('funds-day');
+  if (!funds.length) {
+    container.replaceChildren(el('p', { class: 'muted' }, 'Du äger inga fonder just nu.'));
+    return;
+  }
+  // Funds get one price a day; say which day, once if they share it
+  const dates = [...new Set(funds.map(f => f.date).filter(Boolean))];
+  container.replaceChildren(
+    el('p', { class: 'list-note' }, dates.length === 1 ? `Kurs från ${shortDate(dates[0])}` : 'Fonder får en kurs per dag'),
+    el('ol', { class: 'rank-list' }, funds.map(f => el('li', { class: 'rank-row' },
+      el('span', { class: 'rank-name' }, instrumentName(f.id),
+        dates.length > 1 && f.date ? el('span', { class: 'sub' }, shortDate(f.date)) : null),
+      el('strong', { class: `num ${dirClass(f.change * 100)}` }, pct(f.change)),
+      el('span', { class: `num rank-kr ${dirClass(f.kr)}` }, signedKr(f.kr))
+    )))
+  );
+}
+
+const TOP_RANGES = [
+  { key: '1d', label: '1 dag' },
+  { key: '1w', label: '1 v', days: 7, period: 'one_month' },
+  { key: '1m', label: '1 mån', months: 1, period: 'one_month' },
+  { key: 'ytd', label: 'I år', period: 'this_year' },
+  { key: '1y', label: '1 år', months: 12, period: 'one_year' },
+  { key: 'all', label: 'Sedan start' }
+];
+
+function topRangeInfo(range) {
+  const todayStr = today();
+  if (range.days) return { start: shiftDays(todayStr, range.days), period: range.period };
+  if (range.months) return { start: shiftMonths(todayStr, range.months), period: range.period };
+  if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'this_year' };
+  return sinceStartInfo();
+}
+
+// Loaded prices that reach back before `start`, so there is a price from the start date itself;
+// the range's own period if nothing longer is loaded
+function topHistory(start, period) {
+  const needs = historyNeeds();
+  const longer = Object.keys(state.history)
+    .filter(p => p !== 'infinity' && periodStart(p) && periodStart(p) < start && hasHistory(p, needs))
+    .sort((a, b) => periodStart(b).localeCompare(periodStart(a)));
+  if (longer.length) return state.history[longer[0]];
+  return hasHistory(period, needs) ? state.history[period] : null;
+}
+
+// An instrument's price in kronor on a date (the latest close on or before it, or its first
+// price if it started trading later), and now
+function priceAt(id, h, date) {
+  const points = priceSeries(id, h);
+  if (!points.length) return null;
+  const close = stepper(points)(date) ?? points[0][1];
+  const currency = instrumentCurrency(id);
+  if (currency === 'SEK') return close;
+  const fxPoints = dated(h.fx[currency]);
+  const rate = stepper(fxPoints)(date) ?? fxPoints[0]?.[1] ?? state.fx[currency]?.rate;
+  return isNum(rate) ? close * rate : null;
+}
+
+function priceNow(id, h) {
+  const q = quoteFor(id);
+  const fx = q && state.fx[q.currency];
+  if (q && isNum(q.price) && fx && isNum(fx.rate)) return q.price * fx.rate;
+  return priceAt(id, h, today());
+}
+
+// What you made on one instrument after `start`: its value now, less its value at the start
+// and what you bought since, plus what you sold and got paid out since
+function gainSince(id, start, startPrice) {
+  let qty = 0;
+  let flow = 0;
+  for (const t of sortedTransactions(state.data.transactions)) {
+    if (t.instrumentId !== id) continue;
+    if (t.date <= start) {
+      if (t.type === 'buy') qty += t.quantity;
+      if (t.type === 'sell') qty = Math.max(0, qty - t.quantity);
+    } else if (t.type === 'buy') flow -= cashAmount(t);
+    else flow += cashAmount(t); // a sell or a dividend
+  }
+  if (qty > 1e-9 && !isNum(startPrice)) return null;
+  const valueNow = state.valued.filter(p => p.instrumentId === id).reduce((sum, p) => sum + p.value, 0);
+  return valueNow - (qty > 1e-9 ? qty * startPrice : 0) + flow;
+}
+
+// One row per instrument ever traded, with its own move and your gain over the range
+function topRows(range) {
+  const ids = chartInstruments();
+  const held = new Set(state.valued.filter(p => p.qty > 0).map(p => p.instrumentId));
+  const row = (id, change, gain) => ({ id, change, gain, held: held.has(id) });
+  if (range.key === '1d') {
+    const h = topHistory(shiftDays(today(), 7), 'one_month');
+    return ids.map(id => {
+      const q = quoteFor(id);
+      let change = quoteChange(q);
+      // Not owned today, so no live price: the last two closes
+      if (change === null && h) {
+        const points = priceSeries(id, h);
+        if (points.length >= 2) change = priceChange(points.at(-2)[1], points.at(-1)[1]);
+      }
+      const gain = state.valued.filter(p => p.instrumentId === id).reduce((sum, p) => sum + p.dayChange, 0);
+      return row(id, change, gain);
+    });
+  }
+  const { start, period } = topRangeInfo(range);
+  const h = topHistory(start, period);
+  if (!h) return null;
+  return ids.map(id => {
+    const startPrice = priceAt(id, h, start);
+    return row(id, priceChange(startPrice, priceNow(id, h)), gainSince(id, start, startPrice));
+  });
+}
+
+function renderTopControls() {
+  $('top-range').replaceChildren(...TOP_RANGES.map(r => el('button', {
+    type: 'button',
+    'aria-pressed': String(r.key === state.topRange),
+    onclick: () => { state.topRange = r.key; savePref('topRange', r.key); renderTopControls(); renderTop(); }
+  }, r.label)));
+  document.querySelectorAll('#top-sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.topSort)));
+}
+
+function renderTop() {
+  const container = $('top');
+  if (!state.data.transactions.length) {
+    container.replaceChildren(el('p', { class: 'muted' }, 'Inga affärer ännu.'));
+    return;
+  }
+  const range = TOP_RANGES.find(r => r.key === state.topRange) || TOP_RANGES[2];
+  const rows = topRows(range);
+  if (!rows) {
+    container.replaceChildren(el('p', { class: 'muted' }, 'Hämtar kurser…'));
+    const { period } = topRangeInfo(range);
+    const needs = historyNeeds();
+    ensureHistory(period, needs.ids, needs.currencies).then(renderTop, () => {});
+    return;
+  }
+  const byKr = state.topSort === 'kr';
+  const key = byKr ? 'gain' : 'change';
+  const top = rows.filter(r => isNum(r[key])).sort((a, b) => b[key] - a[key]).slice(0, 10);
+  if (!top.length) {
+    container.replaceChildren(el('p', { class: 'muted' }, 'Inga kurser för perioden.'));
+    return;
+  }
+  const { start } = range.key === '1d' ? {} : topRangeInfo(range);
+  container.replaceChildren(
+    el('p', { class: 'list-note' }, [
+      byKr ? 'Det du har tjänat' : 'Kursutveckling i kronor',
+      start ? `sedan ${formatDate(start)}` : 'senaste dagen',
+      'även sålda innehav'
+    ].join(' · ')),
+    el('ol', { class: 'rank-list numbered' }, top.map(r => {
+      const changeCell = el(byKr ? 'span' : 'strong', { class: `num ${dirClass(r.change * 100)}` }, pct(r.change));
+      const gainCell = el(byKr ? 'strong' : 'span', { class: `num rank-kr ${dirClass(r.gain)}` }, isNum(r.gain) && Math.abs(r.gain) >= 0.5 ? signedKr(r.gain) : '–');
+      return el('li', { class: 'rank-row' },
+        el('span', { class: 'rank-name' }, instrumentName(r.id),
+          el('span', { class: 'sub' }, [KIND_LABEL[state.data.instruments[r.id]?.kind], r.held ? null : 'såld'].filter(Boolean).join(' · '))),
+        ...(byKr ? [gainCell, changeCell] : [changeCell, gainCell])
+      );
+    }))
+  );
 }
 
 // --- Transaction dialog ---
@@ -2337,6 +2537,12 @@ function wireEvents() {
   $('new-tx').addEventListener('click', () => openTxDialog());
   $('refresh').addEventListener('click', () => { state.details = {}; refreshQuotes(); state.history = {}; loadChart(); });
   document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('#top-sort button').forEach(b => b.addEventListener('click', () => {
+    state.topSort = b.dataset.sort;
+    savePref('topSort', b.dataset.sort);
+    renderTopControls();
+    renderTop();
+  }));
   document.querySelectorAll('#view-tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
   document.querySelectorAll('#list-tabs button').forEach(b => b.addEventListener('click', () => {
     state.tab = b.dataset.tab;
@@ -2386,6 +2592,7 @@ function wireEvents() {
 async function init() {
   wireEvents();
   renderRangeControls();
+  renderTopControls();
   setView(state.view);
   try {
     const { data, version, email } = await api('/api/portfolio');
