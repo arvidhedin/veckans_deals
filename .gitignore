@@ -11,3 +11,6 @@ public/mida/config.js
 .wrangler/
 node_modules/
 ica-bokmarke.html
+# Cloudflare's CLI cache (account id and e-mail) and Avanza exports: the repo is public
+.cloudflare/
+transaktioner_*.csv

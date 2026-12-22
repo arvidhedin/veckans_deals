@@ -229,11 +229,21 @@ function updateMobileFilterBadge() {
 }
 
 // --- Helpers for Price & Weight Parsing ---
-function extractPerUnitDealPriceJS(priceStr) {
-  if (!priceStr) return { pricePerUnit: 0, isExplicitPerKg: false };
+// bundleQty is how many the price is for ("3 för 100" -> 3). originalPrice is only needed for
+// "Köp 3 betala för 2", which has no price of its own (pricePerUnit is 0 when it's unknown).
+function extractPerUnitDealPriceJS(priceStr, originalPrice = '') {
+  if (!priceStr) return { pricePerUnit: 0, isExplicitPerKg: false, bundleQty: 1 };
 
   const s = String(priceStr).toLowerCase().replace(/\s+/g, ' ').trim();
   const isExplicitPerKg = s.includes('/kg') || s.includes('kr/kg');
+
+  // "Köp 3 betala för 2": the numbers are items, not kronor
+  const payFor = s.match(/köp\s*(\d+)\D*betala\D*(\d+)/);
+  if (payFor) {
+    const bundleQty = parseInt(payFor[1], 10) || 1;
+    const pricePerUnit = parsePriceNumeric(originalPrice) * parseInt(payFor[2], 10) / bundleQty;
+    return { pricePerUnit, isExplicitPerKg, bundleQty };
+  }
 
   // Match "X för Y" or "X st för Y" (fixing typo 'fölr')
   const xForY = s.match(/(\d+)\s*(?:st)?\s*f[öo]r\s*(\d+(?:[.,]\d+)?)/i);
@@ -241,7 +251,7 @@ function extractPerUnitDealPriceJS(priceStr) {
     const qty = parseFloat(xForY[1]);
     const total = parseFloat(xForY[2].replace(',', '.'));
     if (qty > 0 && total > 0) {
-      return { pricePerUnit: total / qty, isExplicitPerKg };
+      return { pricePerUnit: total / qty, isExplicitPerKg, bundleQty: qty };
     }
   }
 
@@ -249,7 +259,7 @@ function extractPerUnitDealPriceJS(priceStr) {
   const match = cleanStr.match(/(\d+(?:[.,]\d+)?)/);
   const val = match ? parseFloat(match[1].replace(',', '.')) : 0;
 
-  return { pricePerUnit: val, isExplicitPerKg };
+  return { pricePerUnit: val, isExplicitPerKg, bundleQty: 1 };
 }
 
 function extractPackageWeightInKgJS(text) {
@@ -318,11 +328,28 @@ const CART_STORAGE_KEY = 'veckans_deals_cart_v1';
 function loadCartFromStorage() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    return raw ? JSON.parse(raw).map(updateSavedCartItem) : [];
   } catch (e) {
     console.error('Failed to load cart from localStorage', e);
     return [];
   }
+}
+
+// The price per item, how many the offer is for and the ordinary price per item. Without a known
+// ordinary price it equals the deal price, so the item never counts as a saving.
+function getCartPricing(price, originalPrice) {
+  const { pricePerUnit, bundleQty } = extractPerUnitDealPriceJS(price, originalPrice);
+  return { pricePerUnit, bundleQty, baseRegularPrice: Math.max(parsePriceNumeric(originalPrice), pricePerUnit) };
+}
+
+// Items saved before multi-buys were added as whole bundles have no bundleQty
+function updateSavedCartItem(item) {
+  if (item.bundleQty) return item;
+  const pricing = getCartPricing(item.price, item.origPrice);
+  const { bundleQty } = pricing;
+  const maxQty = item.maxQty && item.maxQty < 99 ? item.maxQty * bundleQty : Math.floor(99 / bundleQty) * bundleQty;
+  const qty = Math.min(Math.ceil((item.qty || 1) / bundleQty) * bundleQty, maxQty);
+  return { ...item, ...pricing, maxQty, qty };
 }
 
 function saveCartToStorage() {
@@ -333,17 +360,20 @@ function saveCartToStorage() {
   }
 }
 
+// The most items that can be added. "Max 1 köp" on "3 för 100" is one purchase, so 3 items
 function getMaxAllowedQty(offer) {
-  if (!offer || !offer.restriction) return 99;
+  const { bundleQty } = extractPerUnitDealPriceJS(offer?.price);
+  const unlimited = Math.max(1, Math.floor(99 / bundleQty)) * bundleQty;
+  if (!offer || !offer.restriction) return unlimited;
   const r = String(offer.restriction).toLowerCase();
   const m = r.match(/max\s*(\d+)/i);
   if (m) {
     const limit = parseInt(m[1], 10);
     if (!isNaN(limit) && limit > 0) {
-      return limit;
+      return limit * bundleQty;
     }
   }
-  return 99;
+  return unlimited;
 }
 
 function generateCartItemId(offer) {
@@ -359,8 +389,11 @@ function getOfferCartQty(offer) {
   return item ? item.qty : 0;
 }
 
-function addToCart(offer, qtyDelta = 1, autoOpenDrawer = false) {
+// Adds (or removes) whole purchases: one of "3 för 100" is 3 items
+function addToCart(offer, purchases = 1, autoOpenDrawer = false) {
   const id = generateCartItemId(offer);
+  const pricing = getCartPricing(offer.price, offer.original_price);
+  const qtyDelta = purchases * pricing.bundleQty;
   const existing = state.cart.find(item => item.id === id);
   const maxQty = existing ? (existing.maxQty || getMaxAllowedQty(offer)) : getMaxAllowedQty(offer);
   const currentQty = existing ? existing.qty : 0;
@@ -377,12 +410,6 @@ function addToCart(offer, qtyDelta = 1, autoOpenDrawer = false) {
       return;
     }
   } else if (qtyDelta > 0) {
-    const { pricePerUnit } = extractPerUnitDealPriceJS(offer.price);
-    const origPriceVal = parsePriceNumeric(offer.original_price);
-    
-    // Estimate regular baseline price (fallback to 1.35x deal price if original_price is missing)
-    const baseRegularPrice = origPriceVal > pricePerUnit ? origPriceVal : (pricePerUnit > 0 ? Math.round(pricePerUnit * 1.35 * 100) / 100 : pricePerUnit);
-
     state.cart.push({
       id: id,
       store: offer.store || 'Butik',
@@ -390,9 +417,8 @@ function addToCart(offer, qtyDelta = 1, autoOpenDrawer = false) {
       brand: offer.brand || '',
       description: offer.description || '',
       price: offer.price || '',
-      pricePerUnit: pricePerUnit,
+      ...pricing,
       origPrice: offer.original_price || '',
-      baseRegularPrice: baseRegularPrice,
       image_url: offer.image_url || DEFAULT_IMG,
       qty: qtyDelta,
       maxQty: maxQty,
@@ -414,10 +440,11 @@ function removeFromCart(cartItemId) {
   updateCartUI();
 }
 
-function updateCartItemQty(cartItemId, delta) {
+function updateCartItemQty(cartItemId, purchases) {
   const item = state.cart.find(i => i.id === cartItemId);
   if (!item) return;
 
+  const delta = purchases * (item.bundleQty || 1);
   const maxQty = item.maxQty || 99;
   if (delta > 0 && item.qty + delta > maxQty) {
     showCopyToast(`Max ${maxQty} st per hushåll för denna vara.`);
@@ -456,7 +483,7 @@ function calculateCartTotals() {
   state.cart.forEach(item => {
     const q = item.qty || 1;
     totalItems += q;
-    const dealPrice = item.pricePerUnit || parsePriceNumeric(item.price);
+    const dealPrice = item.pricePerUnit || 0;
     const regPrice = item.baseRegularPrice || dealPrice;
 
     totalDealCost += dealPrice * q;
@@ -777,7 +804,7 @@ function getPricePerKg(offer) {
     return { min: offer.price_per_kg, max: offer.price_per_kg_max ?? offer.price_per_kg };
   }
 
-  const { pricePerUnit, isExplicitPerKg } = extractPerUnitDealPriceJS(offer.price);
+  const { pricePerUnit, isExplicitPerKg } = extractPerUnitDealPriceJS(offer.price, offer.original_price);
   if (pricePerUnit <= 0) return null;
   if (isExplicitPerKg) return { min: pricePerUnit, max: pricePerUnit };
 
@@ -1615,10 +1642,10 @@ function sortOffers(offers, sortBy) {
       return perKgA === perKgB ? 0 : perKgA - perKgB;
     }
     if (sortBy === 'price-asc') {
-      return extractPerUnitDealPriceJS(a.price).pricePerUnit - extractPerUnitDealPriceJS(b.price).pricePerUnit;
+      return extractPerUnitDealPriceJS(a.price, a.original_price).pricePerUnit - extractPerUnitDealPriceJS(b.price, b.original_price).pricePerUnit;
     }
     if (sortBy === 'price-desc') {
-      return extractPerUnitDealPriceJS(b.price).pricePerUnit - extractPerUnitDealPriceJS(a.price).pricePerUnit;
+      return extractPerUnitDealPriceJS(b.price, b.original_price).pricePerUnit - extractPerUnitDealPriceJS(a.price, a.original_price).pricePerUnit;
     }
     if (sortBy === 'name-asc') {
       return (a.product || '').localeCompare(b.product || '', 'sv');
@@ -2451,8 +2478,8 @@ function openProductModal(offer) {
   const savingsEl = document.getElementById('modal-savings-amount');
 
   // Per item for "3 för 99" offers, per kg for kilo prices
-  const { pricePerUnit: parsedDealPrice, isExplicitPerKg } = extractPerUnitDealPriceJS(priceText);
-  const isMultiBuy = /\d+\s*(?:st)?\s*f[öo]r/i.test(priceText);
+  const { pricePerUnit: parsedDealPrice, isExplicitPerKg, bundleQty } = extractPerUnitDealPriceJS(priceText, origPriceText);
+  const isMultiBuy = bundleQty > 1;
   const parsedOrigPrice = parsePriceNumeric(origPriceText);
   let savingsSek = 0;
 
@@ -2791,12 +2818,12 @@ function getOfferCost(ingredient, offer) {
   const perKg = getPricePerKg(offer);
   if (ingredient.kg && perKg) costs.push(ingredient.kg * perKg.min);
   if (ingredient.kg && !perKg) {
-    const { pricePerUnit } = extractPerUnitDealPriceJS(offer.price);
+    const { pricePerUnit } = extractPerUnitDealPriceJS(offer.price, offer.original_price);
     const litres = extractPackageVolumeInLitresJS(`${offer.description || ''} ${offer.product || ''}`);
     if (pricePerUnit > 0 && litres > 0) costs.push(ingredient.kg * pricePerUnit / litres);
   }
   if (ingredient.pack && ingredient.st) {
-    const { pricePerUnit, isExplicitPerKg } = extractPerUnitDealPriceJS(offer.price);
+    const { pricePerUnit, isExplicitPerKg } = extractPerUnitDealPriceJS(offer.price, offer.original_price);
     if (pricePerUnit > 0 && !isExplicitPerKg) costs.push(ingredient.st * pricePerUnit);
   }
   return costs.length > 0 ? Math.min(...costs) : null;

@@ -72,7 +72,16 @@ def _parse_offer(offer: dict, store_name: str) -> dict:
     unit = str(mechanics.get("value4") or "").strip()
     deal = parse_number(f"{value2},{value3}" if value3 else value2)
 
-    if value2:
+    # "Köp 3 betala för 2" kommer som value1 = "Köp 3", value2 = "betala", value3 = "för 2":
+    # tvåan är ett antal varor, inte ett pris
+    mechanics_text = " ".join(str(mechanics.get(k) or "") for k in ("value1", "value2", "value3"))
+    pay_for = re.search(r"köp\s*(\d+)\D*betala\D*(\d+)", mechanics_text, re.IGNORECASE)
+    if pay_for:
+        deal = None
+
+    if pay_for:
+        price_str = f"Köp {pay_for.group(1)} betala för {pay_for.group(2)}"
+    elif value2:
         amount = f"{value2},{value3}" if value3 else f"{value2}{mechanics.get('unitSign') or ''}"
         price_str = f"{mechanics.get('value1') or ''} {amount}".strip()
         if "pant" in unit:
@@ -102,6 +111,8 @@ def _parse_offer(offer: dict, store_name: str) -> dict:
             deal_per_unit = deal / quantity if deal and quantity > 1 else deal
             if orig and deal_per_unit and deal_per_unit < orig:
                 discount_percentage = round((1 - deal_per_unit / orig) * 100)
+    if pay_for and 0 < int(pay_for.group(2)) < int(pay_for.group(1)):
+        discount_percentage = round((1 - int(pay_for.group(2)) / int(pay_for.group(1))) * 100)
 
     # Bild-URL
     image_url = ""
