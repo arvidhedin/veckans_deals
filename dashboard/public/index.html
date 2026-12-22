@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
   <title>Portfölj</title>
   <script>
     // Before the first paint, so a chosen theme doesn't flash the other one
@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-22b">
-  <script type="module" src="app.js?v=2026-12-22b"></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-22d">
+  <script type="module" src="app.js?v=2026-12-22d"></script>
 </head>
 <body>
   <header class="topbar">
@@ -105,8 +105,9 @@
     </div>
 
     <div class="view" id="view-holdings" hidden>
-      <section>
+      <section class="holdings-panes">
         <div class="card-head">
+          <h2 class="wide-only">Innehav</h2>
           <div class="tabs" id="list-tabs" role="tablist" aria-label="Innehav">
             <button type="button" role="tab" data-tab="holdings" aria-selected="true">Innehav</button>
             <button type="button" role="tab" data-tab="results" aria-selected="false">Resultat</button>
@@ -114,6 +115,7 @@
           <label class="toggle" id="closed-toggle"><input type="checkbox" id="show-closed"> Visa sålda</label>
         </div>
         <div id="holdings"></div>
+        <h2 class="wide-only results-title">Resultat</h2>
         <div id="results" hidden></div>
       </section>
     </div>

@@ -27,7 +27,9 @@ const BENCHMARKS = [
   { key: 'omxs30', label: 'OMXS30 GI', id: 'avanza:stock:1002994', note: 'De 30 mest omsatta på Stockholmsbörsen, med utdelningar' },
   { key: 'usa', label: 'USA', id: 'avanza:fund:1025150', note: 'Avanza USA, en indexfond för ca 500 amerikanska bolag, i kronor' }
 ];
-const OVERVIEW_ROWS = 5; // holdings shown per group on the overview before "Visa alla"
+// Holdings shown per group on the overview before "Visa alla"; more where the screen has room
+const OVERVIEW_ROWS = 5;
+const OVERVIEW_ROWS_WIDE = 8;
 const MOVE_ROWS = 8; // of which up to MOVE_ROWS_DOWN fell, so the short list shows both directions
 const MOVE_ROWS_DOWN = 3;
 const VIEWS = ['overview', 'holdings', 'transactions', 'analysis'];
@@ -1150,7 +1152,8 @@ function renderOverviewHoldings(groups, totalValue) {
     const value = rows.reduce((acc, g) => acc + g.value, 0);
     const change = rows.reduce((acc, g) => acc + g.dayChange, 0);
     const dates = [...new Set(rows.flatMap(g => g.positions.map(p => p.priceDate)).filter(Boolean))];
-    const shown = state.showAll[key] ? rows : rows.slice(0, OVERVIEW_ROWS);
+    const limit = wide.matches ? OVERVIEW_ROWS_WIDE : OVERVIEW_ROWS;
+    const shown = state.showAll[key] ? rows : rows.slice(0, limit);
     return el('section', { 'aria-label': title },
       el('div', { class: 'group-head' },
         el('h2', {}, title, ' ', el('span', { class: 'muted num' }, kr(value))),
@@ -1160,7 +1163,7 @@ function renderOverviewHoldings(groups, totalValue) {
         el('thead', {}, el('tr', {}, el('th', {}, 'Innehav'), el('th', {}, 'Senaste dagen'), el('th', { class: 'col-opt' }, 'Vinst'), el('th', {}, 'Värde'))),
         el('tbody', {}, shown.flatMap(g => overviewRows(g, totalValue)))
       )),
-      rows.length > OVERVIEW_ROWS ? moreButton(key, `Visa alla ${rows.length} ${noun}`) : null
+      rows.length > limit ? moreButton(key, `Visa alla ${rows.length} ${noun}`) : null
     );
   };
   const funds = open.filter(g => isFundLike(g.key));
@@ -1185,8 +1188,9 @@ function expandable(id, className) {
   };
 }
 
-// Same width as in style.css, where the overview's profit column is hidden
+// Same widths as in style.css: the overview's profit column is hidden, and the large-screen layout
 const narrow = matchMedia('(max-width: 680px)');
+const wide = matchMedia('(min-width: 1600px)');
 
 function overviewRows(g, totalValue) {
   const id = g.key;
@@ -2710,7 +2714,7 @@ function wireEvents() {
   $('theme').addEventListener('click', toggleTheme);
   systemDark.addEventListener('change', renderTheme);
   renderTheme();
-  narrow.addEventListener('change', () => { if (state.total) render(); });
+  [narrow, wide].forEach(m => m.addEventListener('change', () => { if (state.total) render(); }));
   $('cash-edit').addEventListener('click', () => { state.editingCash = !state.editingCash; state.addingCash = false; renderCash(true); });
   $('top-no-funds').addEventListener('change', e => {
     state.topNoFunds = e.target.checked;

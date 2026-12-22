@@ -1,85 +1,90 @@
+/* Neutral greys and a single green; red only for losses */
 :root {
   color-scheme: light;
   --page: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f3f6f4;
-  --text: #14201b;
-  --text-2: #3f4d47;
-  --muted: #56655e;
-  --grid: #dfe6e2;
-  --axis: #aebbb4;
-  --border: #dfe6e2;
-  --series-1: #0b6b4d;
-  --series-2: #6f7f77;
-  --share-1: #0b6b4d;
-  --share-2: #5fa98c;
-  --share-3: #14402f;
-  --share-4: #93c7b1;
-  --share-cash: #c3d3cb;
-  --up: #0b6b4d;
-  --down: #a93a28;
-  --accent: #0b6b4d;
+  --surface-2: #f5f6f7;
+  --text: #111315;
+  --text-2: #3c4147;
+  --muted: #5e646b;
+  --grid: #e8eaec;
+  --axis: #b4b9be;
+  --border: #e0e3e6;
+  --series-1: #0a7d4b;
+  --series-2: #868d95;
+  --share-1: #0a7d4b;
+  --share-2: #5cbd90;
+  --share-3: #0b3d28;
+  --share-4: #9aa3ab;
+  --share-cash: #d3d7db;
+  --up: #0a7d4b;
+  --down: #c2362b;
+  --accent: #0a7d4b;
   --accent-text: #ffffff;
-  --accent-soft: #e3efe9;
-  --danger: #a93a28;
+  --accent-soft: #eef0f2;
+  --accent-soft-text: #111315;
+  --danger: #c2362b;
   --banner: #fff4e0;
   --radius: 12px;
+  --content: 1168px; /* how wide the page gets; more on a large screen, see the end */
   --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0f1513;
-    --surface: #0f1513;
-    --surface-2: #1a2320;
-    --text: #e8efec;
-    --text-2: #b9c6c0;
-    --muted: #95a59d;
-    --grid: #26302c;
-    --axis: #4a5852;
-    --border: #2c3833;
-    --series-1: #4fc296;
-    --series-2: #95a59d;
-    --share-1: #4fc296;
-    --share-2: #2e8765;
-    --share-3: #8adbbb;
-    --share-4: #1f5a44;
-    --share-cash: #4a5852;
-    --up: #4fc296;
-    --down: #f28b76;
-    --accent: #4fc296;
-    --accent-text: #0a1712;
-    --accent-soft: #1b3229;
-    --danger: #f28b76;
+    --page: #0e0f11;
+    --surface: #0e0f11;
+    --surface-2: #17191c;
+    --text: #f4f5f6;
+    --text-2: #c9cdd2;
+    --muted: #9ba1a8;
+    --grid: #22252a;
+    --axis: #454a51;
+    --border: #2a2e33;
+    --series-1: #3ecf8e;
+    --series-2: #a9afb7;
+    --share-1: #3ecf8e;
+    --share-2: #1f8a5b;
+    --share-3: #b4efd3;
+    --share-4: #7d858e;
+    --share-cash: #454a51;
+    --up: #3ecf8e;
+    --down: #ff7b72;
+    --accent: #3ecf8e;
+    --accent-text: #06170f;
+    --accent-soft: #26292e;
+    --accent-soft-text: #f4f5f6;
+    --danger: #ff7b72;
     --banner: #3a2c12;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0f1513;
-  --surface: #0f1513;
-  --surface-2: #1a2320;
-  --text: #e8efec;
-  --text-2: #b9c6c0;
-  --muted: #95a59d;
-  --grid: #26302c;
-  --axis: #4a5852;
-  --border: #2c3833;
-  --series-1: #4fc296;
-  --series-2: #95a59d;
-  --share-1: #4fc296;
-  --share-2: #2e8765;
-  --share-3: #8adbbb;
-  --share-4: #1f5a44;
-  --share-cash: #4a5852;
-  --up: #4fc296;
-  --down: #f28b76;
-  --accent: #4fc296;
-  --accent-text: #0a1712;
-  --accent-soft: #1b3229;
-  --danger: #f28b76;
+  --page: #0e0f11;
+  --surface: #0e0f11;
+  --surface-2: #17191c;
+  --text: #f4f5f6;
+  --text-2: #c9cdd2;
+  --muted: #9ba1a8;
+  --grid: #22252a;
+  --axis: #454a51;
+  --border: #2a2e33;
+  --series-1: #3ecf8e;
+  --series-2: #a9afb7;
+  --share-1: #3ecf8e;
+  --share-2: #1f8a5b;
+  --share-3: #b4efd3;
+  --share-4: #7d858e;
+  --share-cash: #454a51;
+  --up: #3ecf8e;
+  --down: #ff7b72;
+  --accent: #3ecf8e;
+  --accent-text: #06170f;
+  --accent-soft: #26292e;
+  --accent-soft-text: #f4f5f6;
+  --danger: #ff7b72;
   --banner: #3a2c12;
 }
 
@@ -104,7 +109,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .strong { font-weight: 600; }
-.narrow-only { display: none !important; }
+.narrow-only, .wide-only { display: none !important; }
 
 .muted { color: var(--muted); }
 .up { color: var(--up); }
@@ -116,7 +121,7 @@ button, input, select { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 12px 28px;
-  max-width: 1168px;
+  max-width: var(--content);
   margin: 0 auto;
   padding: 14px 0;
   width: calc(100% - 2 * var(--gutter));
@@ -136,7 +141,7 @@ button, input, select { font: inherit; color: inherit; }
 #new-tx { order: 3; min-height: 44px; padding: 0 20px; border-radius: 10px; }
 
 main {
-  max-width: 1168px;
+  max-width: var(--content);
   width: calc(100% - 2 * var(--gutter));
   margin: 0 auto;
   padding: 36px 0 16px;
@@ -190,7 +195,7 @@ main {
   cursor: pointer;
 }
 .seg button:hover { color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-soft-text); font-weight: 600; }
 .seg-wide { display: flex; }
 .seg-wide button { flex: 1; }
 
@@ -212,7 +217,7 @@ main {
 
 /* --- Banner --- */
 .banner {
-  max-width: 1168px;
+  max-width: var(--content);
   margin: 12px auto 0;
   padding: 10px 16px;
   display: flex;
@@ -293,6 +298,15 @@ select {
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
+}
+/* Safari draws its own box unless told not to, so the arrow is drawn here */
+select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position: right 15px center, right 10px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
 select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .chart { position: relative; height: 300px; touch-action: pan-y; }
@@ -609,3 +623,55 @@ input.invalid { border-color: var(--danger); }
 }
 
 tfoot tr.total-row td { border-top: 2px solid var(--border); font-weight: 600; }
+
+/* --- Large screens: funds and shares side by side, and the right column up beside the graph --- */
+@media (min-width: 1600px) {
+  :root { --content: 2400px; }
+  main { padding-top: 12px; gap: 24px; }
+  #view-overview {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 24px 56px;
+    align-items: start;
+  }
+  #view-overview > .hero { grid-column: 1 / -1; }
+  #view-overview > .chart-card, #view-overview > .kpis { grid-column: 1; }
+  .layout, #overview-holdings { display: contents; }
+  .layout > .stack:first-child { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .layout > .stack:first-child > .top-section { grid-column: 1 / -1; }
+  .layout > aside { grid-column: 2; grid-row: 2 / span 3; gap: 28px; }
+  .kpis { padding: 16px 0; }
+  /* Packed in columns, as the cards differ a lot in height */
+  .analysis-grid { display: block; columns: 3; column-gap: 16px; }
+  .analysis-grid > * { break-inside: avoid; margin-bottom: 16px; }
+  .analysis-grid > .wide { column-span: all; }
+  /* Rows stay readable: the figures shouldn't end up a metre from the name */
+  #view-transactions { max-width: 1500px; }
+}
+
+@media (min-width: 2100px) {
+  .chart { height: 280px; }
+  /* Total value, key figures and the latest day share the first row */
+  #view-overview { grid-template-columns: auto minmax(0, 1fr) 420px; grid-template-rows: auto auto 1fr; }
+  #view-overview > .hero { display: contents; }
+  .hero > div, #view-overview > .kpis, .hero > .hero-day { grid-row: 1; align-self: end; }
+  .hero > div { grid-column: 1; }
+  .hero > .hero-day { grid-column: 3; }
+  #view-overview > .kpis { grid-column: 2; padding: 0; border: 0; align-self: stretch; align-content: end; }
+  #view-overview > .chart-card, .layout > .stack:first-child { grid-column: 1 / span 2; }
+  #view-overview > .chart-card { grid-row: 2; }
+  .layout > aside { grid-column: 3; grid-row: 2 / span 2; }
+  .layout > .stack:first-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px 56px; }
+  .layout > .stack:first-child > .top-section { grid-column: auto; }
+
+  /* Holdings and results next to each other instead of behind tabs */
+  .holdings-panes { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 72px; align-items: start; }
+  .holdings-panes .wide-only { display: block !important; }
+  .holdings-panes .tabs { display: none; }
+  .holdings-panes > .card-head, .holdings-panes > #holdings { grid-column: 1; }
+  .holdings-panes > .results-title, .holdings-panes > #results { grid-column: 2; }
+  .holdings-panes > .card-head, .holdings-panes > .results-title { grid-row: 1; }
+  .holdings-panes > #holdings, .holdings-panes > #results { grid-row: 2; }
+  .holdings-panes > #holdings[hidden], .holdings-panes > #results[hidden] { display: block !important; }
+  #closed-toggle { visibility: visible !important; } /* hidden by the results tab otherwise */
+}
