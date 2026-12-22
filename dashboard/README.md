@@ -82,13 +82,22 @@ kod till mejlen, och sedan en tom portfölj. Lägg in ditt första innehav med *
 - **Utdelning:** beloppet du fick, i kronor.
 - **Eget innehav:** finns något inte på Avanza (t.ex. en pensionsfond) väljer du *Lägg till … som
   eget innehav* i sökningen och uppdaterar kursen själv under raden.
-- **Graf:** *Avkastning* visar vad alla innehav, även sålda, har gett sedan periodens start, med
-  köp, sälj och kontanter borträknade. *Portföljvärde* visar vad portföljen var värd varje dag
-  utifrån dina affärer.
-- **Fonder, senaste dagen:** varje fond du äger, med senaste kursens förändring i % och kronor.
-- **Topp 10:** de värdepapper som gått bäst under vald period (1 dag till sedan din första
-  affär), även sådant du har sålt. Sortera på kursutveckling i % eller på vad du tjänat i kronor.
-- **Analys:** fliken högst upp visar fördelning per tillgångsslag, fondtyp, land och sektor, dina
+- **Översikt:** totalt värde, senaste dagens rörelse för fonder och aktier var för sig (en fonds
+  kurs är oftast från i går, en akties från i dag), graf, nyckeltal och de största innehaven.
+- **Graf:** *Avkastning* visar i procent vad alla innehav, även sålda, har gett sedan periodens
+  start, med köp, sälj och kontanter borträknade (tidsviktat). Den kan jämföras med världen
+  (fonden Avanza Global), OMXSGI, OMXS30 GI eller USA (fonden Avanza USA), alla med utdelningar.
+  *Värde i kronor* visar vad portföljen var värd varje dag utifrån dina affärer.
+- **Vinst och avkastning sedan start:** kronorna är din faktiska vinst. Procenten är tidsviktad
+  och påverkas inte av när du satt in pengar, så de två går inte att räkna om till varandra.
+- **Vad som rörde portföljen:** varje innehavs bidrag i kronor och procent med senaste kursen.
+- **Topp 10:** de värdepapper som gett dig mest under samma period som grafen, även sådant du
+  har sålt. Sortera på procent eller kronor.
+- **Innehav:** hela tabellen med antal, GAV och kurs, sålda innehav, och fliken *Resultat*.
+- **Ljust eller mörkt läge:** följer systemet tills du väljer själv med knappen (måne/sol) högst upp.
+  Valet sparas i webbläsaren.
+- **Kontanter:** tryck *Ändra* för att uppdatera saldon eller lägga till konton.
+- **Analys:** visar fördelning per tillgångsslag, fondtyp, land och sektor, dina
   största bolag genom alla fonder, överlapp mellan fonderna, vad fondavgifterna kostar per år,
   valutaexponering, fondernas viktade risknivå och utdelningar per år, månad och innehav.
   Land, sektor, största innehav, kategori och avgift hämtas från Avanzas fonddata

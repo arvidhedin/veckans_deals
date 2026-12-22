@@ -7,15 +7,30 @@ const QUOTE_REFRESH_MS = 60 * 1000;
 const HISTORY_REFRESH_MS = 30 * 60 * 1000;
 const BATCH_SIZE = 6; // instruments per API call (see MAX_IDS in the functions); a stock costs up to 6 subrequests of the Worker's 50
 
+// `period` is the price series to fetch. It has to begin before the range does: Avanza's month
+// begins on the first trading day inside it, which loses that day's move after a weekend.
 const RANGES = [
   { key: '1w', label: '1 v', days: 7, period: 'one_month' },
-  { key: '1m', label: '1 mån', months: 1, period: 'one_month' },
-  { key: '3m', label: '3 mån', months: 3, period: 'three_months' },
-  { key: 'ytd', label: 'I år', period: 'this_year' },
+  { key: '1m', label: '1 mån', months: 1, period: 'three_months' },
+  { key: '3m', label: '3 mån', months: 3, period: 'one_year' },
+  { key: 'ytd', label: 'I år', period: 'one_year' },
   { key: '1y', label: '1 år', months: 12, period: 'one_year' },
   { key: '3y', label: '3 år', months: 36, period: 'three_years' },
   { key: 'all', label: 'Allt' }
 ];
+
+// What the graph can be compared with, dividends included in all of them. The two funds are index
+// funds in kronor, so currency moves count the same way as for your own holdings.
+const BENCHMARKS = [
+  { key: 'world', label: 'Världen', id: 'avanza:fund:878733', note: 'Avanza Global, en indexfond för världens börser, i kronor' },
+  { key: 'omxsgi', label: 'OMXSGI', id: 'avanza:stock:633079', note: 'Hela Stockholmsbörsen, med utdelningar' },
+  { key: 'omxs30', label: 'OMXS30 GI', id: 'avanza:stock:1002994', note: 'De 30 mest omsatta på Stockholmsbörsen, med utdelningar' },
+  { key: 'usa', label: 'USA', id: 'avanza:fund:1025150', note: 'Avanza USA, en indexfond för ca 500 amerikanska bolag, i kronor' }
+];
+const OVERVIEW_ROWS = 5; // holdings shown per group on the overview before "Visa alla"
+const MOVE_ROWS = 8; // of which up to MOVE_ROWS_DOWN fell, so the short list shows both directions
+const MOVE_ROWS_DOWN = 3;
+const VIEWS = ['overview', 'holdings', 'transactions', 'analysis'];
 
 const KIND_LABEL = { stock: 'Aktie', etf: 'ETF', fund: 'Fond', manual: 'Eget innehav' };
 const TYPE_LABEL = { buy: 'Köp', sell: 'Sälj', dividend: 'Utdelning' };
@@ -33,15 +48,14 @@ function fmt(value, minDigits = 0, maxDigits = minDigits, extra = {}) {
 }
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 const round = (v, digits) => Math.round(v * 10 ** digits) / 10 ** digits;
-const kr = (v, digits = 0) => (isNum(v) ? `${fmt(v, digits)} kr` : '–');
-const signedKr = v => (isNum(v) ? `${v > 0.5 ? '+' : ''}${fmt(v)} kr` : '–');
-const pct = v => (isNum(v) ? `${v > 0.00005 ? '+' : ''}${fmt(v * 100, Math.abs(v) < 0.01 ? 2 : 1)} %` : '–');
-const share = v => (isNum(v) ? `${fmt(v * 100, 1)} %` : '–');
+const kr = (v, digits = 0) => (isNum(v) ? `${fmt(v, digits)}\u00a0kr` : '–');
+const signedKr = v => (isNum(v) ? `${v > 0.5 ? '+' : ''}${fmt(v)}\u00a0kr` : '–');
+const pct = v => (isNum(v) ? `${v > 0.00005 ? '+' : ''}${fmt(v * 100, Math.abs(v) < 0.01 ? 2 : 1)}\u00a0%` : '–');
+const share = v => (isNum(v) ? `${fmt(v * 100, 1)}\u00a0%` : '–');
 const quantity = v => (isNum(v) ? fmt(v, 0, 4) : '–');
 const price = v => (isNum(v) ? fmt(v, 2, Math.abs(v) < 10 ? 4 : 2) : '–');
 const compact = v => fmt(v, 0, 1, { notation: 'compact' });
 const dirClass = v => (isNum(v) && Math.abs(v) > 0.005 ? (v > 0 ? 'up' : 'down') : '');
-const dirGlyph = v => (isNum(v) && Math.abs(v) > 0.005 ? (v > 0 ? '▲ ' : '▼ ') : '');
 
 // Accepts "1 234,5", "1234.5" and Unicode minus
 function parseNum(text) {
@@ -111,6 +125,28 @@ function savePref(key, value) {
   try { localStorage.setItem(`portfolio.${key}`, value); } catch { /* private mode */ }
 }
 
+// --- Theme: follows the system until you choose one with the button ---
+
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (document.documentElement.dataset.theme || (systemDark.matches ? 'dark' : 'light')) === 'dark';
+
+function renderTheme() {
+  const label = isDark() ? 'Byt till ljust läge' : 'Byt till mörkt läge';
+  $('theme').dataset.next = isDark() ? 'light' : 'dark';
+  $('theme').title = label;
+  $('theme').setAttribute('aria-label', label);
+  // The browser's own bar follows the page, not the system
+  const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = page; });
+}
+
+function toggleTheme() {
+  const theme = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  savePref('theme', theme);
+  renderTheme();
+}
+
 // --- API ---
 
 class ApiError extends Error {
@@ -159,7 +195,7 @@ const state = {
   range: pref('range', '1y'),
   // The graph: "return" is the gain on everything ever owned, "actual" the portfolio's value
   mode: pref('chartMode', 'return') === 'actual' ? 'actual' : 'return',
-  topRange: pref('topRange', '1m'),
+  bench: pref('bench', 'world'), // a BENCHMARKS key, or 'none'
   topSort: pref('topSort', 'pct') === 'kr' ? 'kr' : 'pct',
   topNoFunds: pref('topNoFunds', '0') === '1',
   tab: 'holdings',
@@ -172,6 +208,8 @@ const state = {
   expanded: new Set(),
   showClosed: false,
   sort: { key: pref('sortKey', 'value'), dir: pref('sortDir', 'desc') },
+  showAll: { funds: false, stocks: false, moves: false },
+  editingCash: false,
   addingCash: false,
   refreshing: false
 };
@@ -359,41 +397,41 @@ function valuePosition(p) {
     stale: !priced && p.qty > 0,
     value,
     // The day the price is from: today for a stock that has traded, often yesterday for a fund
-    // (its NAV comes the day after). `today` is set by assignDay once all prices are known.
+    // (its NAV comes the day after), so dayChange is always shown with this date.
     priceDate: priced && q.time ? tsToDate(q.time) : null,
     dayChange,
     dayBase,
-    today: 0,
-    todayBase: 0,
     profit: value - p.cost + p.realized + p.dividends
   };
 }
 
-const SUM_FIELDS = ['qty', 'cost', 'costLocal', 'invested', 'realized', 'dividends', 'dividendsThisYear', 'value', 'today', 'todayBase', 'dayChange', 'profit'];
+const SUM_FIELDS = ['qty', 'cost', 'costLocal', 'invested', 'realized', 'dividends', 'dividendsThisYear', 'value', 'dayChange', 'dayBase', 'profit'];
 
-// "Idag" only adds up prices from the same day. Stocks trade today while a fund's price
-// (NAV) is from yesterday until the evening, so mixing them would add yesterday's fund move
-// to today's stock move. The headline day is today if anything has a price from today,
-// otherwise the latest day there is (a weekend shows Friday). Prices from other days are
-// kept apart in `others`, so nothing is lost.
-function assignDay(valued) {
-  const todayStr = today();
-  const held = valued.filter(p => p.priceDate && (p.qty > 0 || p.flowToday !== 0));
-  const dates = [...new Set(held.map(p => p.priceDate))].sort();
-  const day = dates.includes(todayStr) ? todayStr : dates.at(-1) || todayStr;
-  const others = new Map();
-  for (const p of valued) {
-    if (p.priceDate === day) {
-      p.today = p.dayChange;
-      p.todayBase = p.dayBase;
-    } else if (p.priceDate && Math.abs(p.dayChange) >= 0.5) {
-      const o = others.get(p.priceDate) || { date: p.priceDate, change: 0, kinds: new Set() };
-      o.change += p.dayChange;
-      o.kinds.add(state.data.instruments[p.instrumentId]?.kind);
-      others.set(p.priceDate, o);
-    }
-  }
-  return { day, others: [...others.values()].sort((a, b) => b.date.localeCompare(a.date)) };
+// Funds, and own holdings that follow one, get one price a day; the rest trade during the day
+function isFundLike(id) {
+  const instrument = state.data.instruments[id];
+  return instrument?.kind === 'fund' || (instrument?.kind === 'manual' && !!instrument.track?.id?.startsWith('avanza:fund:'));
+}
+
+// The latest day's change for funds and for shares, split by the day the prices are from: a
+// fund's price is usually yesterday's while a share's is today's, so each sum says which day
+// it is. [{ label, change, base, days: [{ date, change }] }]
+function latestDay(valued) {
+  return [
+    { label: 'Fonder', positions: valued.filter(p => isFundLike(p.instrumentId)) },
+    { label: 'Aktier', positions: valued.filter(p => !isFundLike(p.instrumentId)) }
+  ].map(({ label, positions }) => {
+    const days = new Map();
+    for (const p of positions) if (p.priceDate && Math.abs(p.dayChange) >= 0.5) days.set(p.priceDate, (days.get(p.priceDate) || 0) + p.dayChange);
+    const sum = f => positions.reduce((acc, p) => acc + p[f], 0);
+    return {
+      label,
+      held: positions.some(p => p.qty > 0),
+      change: sum('dayChange'),
+      base: sum('dayBase'),
+      days: [...days].map(([date, change]) => ({ date, change })).sort((a, b) => b.date.localeCompare(a.date))
+    };
+  }).filter(g => g.held || g.days.length);
 }
 
 function aggregate(positions, keyFn) {
@@ -409,7 +447,7 @@ function aggregate(positions, keyFn) {
     g.stale ||= p.stale;
   }
   for (const g of groups.values()) {
-    g.todayPct = g.todayBase > 0 ? g.today / g.todayBase : null;
+    g.dayPct = g.dayBase > 0 ? g.dayChange / g.dayBase : null;
     g.profitPct = g.invested > 0 ? g.profit / g.invested : null;
     // What today's holdings are up on what they cost (the platforms' "utveckling")
     g.unrealizedPct = g.cost > 0 ? (g.value - g.cost) / g.cost : null;
@@ -418,7 +456,7 @@ function aggregate(positions, keyFn) {
 }
 
 function emptyTotal() {
-  return { positions: [], stale: false, todayPct: null, profitPct: null, unrealizedPct: null, ...Object.fromEntries(SUM_FIELDS.map(f => [f, 0])) };
+  return { positions: [], stale: false, dayPct: null, profitPct: null, unrealizedPct: null, ...Object.fromEntries(SUM_FIELDS.map(f => [f, 0])) };
 }
 
 // --- Prices ---
@@ -486,7 +524,7 @@ function rangeInfo() {
   const todayStr = today();
   const range = RANGES.find(r => r.key === state.range) || RANGES.find(r => r.key === '1y');
   if (range.days) return { start: shiftDays(todayStr, range.days), period: range.period };
-  if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'this_year' };
+  if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'one_year' };
   if (range.months) return { start: shiftMonths(todayStr, range.months), period: range.period };
   const first = firstTradeDate() || todayStr;
   return { start: first, period: periodCovering(daysBetween(first, todayStr)) };
@@ -513,22 +551,22 @@ const freshHistory = period => {
 // cover really is covered. "infinity" comes in weekly closes, so it never stands in for another.
 function periodStart(period) {
   const todayStr = today();
-  if (period === 'this_year') return `${todayStr.slice(0, 4)}-01-01`;
   const days = { one_month: 28, three_months: 88, one_year: 360, three_years: 3 * 360, five_years: 5 * 360 }[period];
   return days ? shiftDays(todayStr, days) : null;
 }
 
-function hasHistory(period, { ids, currencies }) {
-  const h = freshHistory(period);
-  return !!h && ids.every(id => id in h.series) && currencies.every(c => c in h.fx);
-}
+const isComplete = (h, { ids, currencies }) => !!h && ids.every(id => id in h.series) && currencies.every(c => c in h.fx);
+const hasHistory = (period, needs) => isComplete(freshHistory(period), needs);
+
+// With a week to spare, so there is a price from before the start even after a long holiday
+const reachesBefore = (period, start) => period !== 'infinity' && !!periodStart(period) && periodStart(period) <= shiftDays(start, 7);
 
 // The period the graph reads: the range's own if loaded, otherwise the shortest daily period
 // already loaded that reaches back to the range's start, so switching range needs no fetch.
 function chartPeriod(start, period, needs) {
   if (hasHistory(period, needs)) return period;
   const loaded = Object.keys(state.history)
-    .filter(p => p !== 'infinity' && periodStart(p) && periodStart(p) <= start && hasHistory(p, needs))
+    .filter(p => reachesBefore(p, start) && hasHistory(p, needs))
     .sort((a, b) => periodStart(b).localeCompare(periodStart(a)));
   return loaded[0] || period;
 }
@@ -581,9 +619,9 @@ async function loadChart() {
   let fetched = false;
   const loading = setTimeout(() => $('chart').classList.add('loading'), 150);
   try {
-    // The "I år" and "Vinst sedan köp" tiles always need prices for everything traded
+    // The "I år" and "sedan start" tiles always need prices for everything traded
     const loaded = await Promise.all([
-      ensureHistory('this_year', year.ids, year.currencies),
+      ensureHistory('one_year', year.ids, year.currencies),
       ensureHistory(sinceStartInfo().period, year.ids, year.currencies),
       ensureHistory(period, needs.ids, needs.currencies)
     ]);
@@ -596,7 +634,7 @@ async function loadChart() {
   }
   // The tiles don't depend on the range, so a switch between loaded ranges only redraws the graph
   if (fetched || !state.kpisDrawn) {
-    renderKpis(state.total, cashTotal());
+    renderKpis(state.total);
     state.kpisDrawn = true;
   }
   renderChart();
@@ -663,15 +701,12 @@ function priceSeries(id, h) {
 // transactions, so the line shows what the portfolio was worth each day. `holdings` is the value without cash, `flow` the money
 // put into (bought) or taken out of (sold) holdings since the point before, and `dividends`
 // what was paid out since then, so periodReturn can tell gains from deposits.
-function buildChartSeries() {
-  return buildSeries(chartRange());
-}
-
 function buildSeries({ start, period }) {
   const h = state.history[period];
   const ids = chartInstruments();
   const todayStr = today();
-  if (!h || !ids.length || !state.total) return [];
+  // Half-loaded prices would count what is missing as worth nothing
+  if (!ids.length || !state.total || !isComplete(h, historyNeeds())) return [];
 
   const sorted = historyTransactions();
   const trades = sorted.filter(t => t.type !== 'dividend');
@@ -775,19 +810,22 @@ function returnSeries(points) {
 
 function render() {
   const valued = computePositions().map(valuePosition);
-  state.day = assignDay(valued);
   const total = aggregate(valued, () => 'total')[0] || emptyTotal();
   state.total = total;
   state.valued = valued;
   const cash = cashTotal();
   renderStatus();
-  renderKpis(total, cash);
+  const byInstrument = aggregate(valued, p => p.instrumentId);
+  renderHero(total, cash);
+  renderKpis(total);
+  renderMoves(byInstrument);
+  renderAllocation(byInstrument, cash);
   renderPlatforms(aggregate(valued.filter(p => p.qty > 0), p => p.platform), total.value + cash);
   renderCash();
-  renderHoldings(aggregate(valued, p => p.instrumentId), total.value + cash);
+  renderOverviewHoldings(byInstrument, total.value + cash);
+  renderHoldings(byInstrument, total.value + cash);
   renderTransactions();
-  renderResults(aggregate(valued, p => p.instrumentId));
-  renderFundsDay(aggregate(valued, p => p.instrumentId));
+  renderResults(byInstrument);
   renderChart();
   renderTop();
   if (state.view === 'analysis') {
@@ -795,6 +833,9 @@ function render() {
     ensureDetails();
   }
 }
+
+// Redrawing a field while you type in it would throw away what you typed
+const isTyping = container => container.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
 
 function renderStatus() {
   const parts = [];
@@ -805,75 +846,78 @@ function renderStatus() {
   $('whoami').textContent = state.email ? `Inloggad som ${state.email}` : '';
 }
 
-function kpiTile({ label, value, valueClass = '', delta, deltaClass = '', sub, hero = false }) {
-  return el('div', { class: `kpi${hero ? ' kpi-hero' : ''}` },
+function kpiTile({ label, value, valueClass = '', sub }) {
+  return el('div', { class: 'kpi' },
     el('span', { class: 'kpi-label' }, label),
     el('span', { class: `kpi-value ${valueClass}` }, value),
-    delta ? el('span', { class: `kpi-delta ${deltaClass}` }, delta) : null,
     sub ? el('span', { class: 'kpi-sub' }, sub) : null
   );
 }
 
 const shortDate = date => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' });
 
-function dayTile(total) {
-  const { day, others } = state.day || { day: today(), others: [] };
-  const isToday = day === today();
-  const sub = others.map(o => {
-    const what = o.kinds.size === 1 && o.kinds.has('fund') ? 'fonder' : 'kurser';
-    return `${what} ${shortDate(o.date)} ${signedKr(o.change)}`;
-  });
-  return kpiTile({
-    label: isToday ? 'Idag' : `Senast (${shortDate(day)})`,
-    value: `${dirGlyph(total.today)}${signedKr(total.today)}`,
-    valueClass: dirClass(total.today),
-    delta: pct(total.todayPct),
-    deltaClass: dirClass(total.today),
-    sub: sub.length ? `ej med: ${sub.join(' · ')}` : null
-  });
+// "i dag", "i går" or the date, for the day a price is from
+function dayName(date) {
+  if (date === today()) return 'i dag';
+  if (date === shiftDays(today(), 1)) return 'i går';
+  return shortDate(date);
 }
 
-function returnTile(label, r) {
-  return kpiTile({
-    label,
-    value: r ? `${dirGlyph(r.gain)}${signedKr(r.gain)}` : '…',
-    valueClass: r ? dirClass(r.gain) : '',
-    delta: r ? pct(r.pct) : null,
-    deltaClass: r ? dirClass(r.gain) : ''
-  });
-}
-
-function renderKpis(total, cash) {
-  if (!total) return;
-  const profitParts = [`utdelningar ${kr(total.dividends)}`];
-  const sinceStart = periodReturn(buildSeries(sinceStartInfo()));
-  if (Math.abs(total.realized) >= 1) profitParts.push(`sålt ${signedKr(total.realized)}`);
-  $('kpis').replaceChildren(
-    kpiTile({
-      label: 'Totalt värde',
-      value: kr(total.value + cash),
-      sub: [
+function renderHero(total, cash) {
+  const groups = latestDay(state.valued);
+  $('hero').replaceChildren(
+    el('div', {},
+      el('span', { class: 'hero-label' }, 'Totalt värde'),
+      el('span', { class: 'hero-value num' }, kr(total.value + cash)),
+      el('span', { class: 'muted' }, [
         `Anskaffningsvärde ${kr(total.cost)}`,
         cash ? `kontanter ${kr(cash)}` : null,
         total.stale ? 'vissa kurser saknas' : null
-      ].filter(Boolean).join(' · '),
-      hero: true
-    }),
-    dayTile(total),
-    returnTile('I år', periodReturn(buildSeries({ start: `${today().slice(0, 4)}-01-01`, period: 'this_year' }))),
+      ].filter(Boolean).join(' · '))
+    ),
+    el('dl', { class: 'hero-day' }, groups.map(g => {
+      const groupPct = g.base > 0 ? g.change / g.base : null;
+      return el('div', {},
+        el('dt', {}, g.days.length === 1 ? `${g.label} ${dayName(g.days[0].date)}` : g.label),
+        el('dd', {},
+          el('strong', { class: `num ${dirClass(g.change)}` }, signedKr(g.change)),
+          el('span', { class: 'num muted' }, pct(groupPct)),
+          // Prices from more than one day: say what each day gave
+          g.days.length > 1 ? el('span', { class: 'muted hero-days' }, g.days.map(d => `${dayName(d.date)} ${signedKr(d.change)}`).join(' · ')) : null
+        )
+      );
+    }))
+  );
+}
+
+function renderKpis(total) {
+  if (!total) return;
+  const year = periodReturn(buildSeries({ start: `${today().slice(0, 4)}-01-01`, period: 'one_year' }));
+  const sinceStart = periodReturn(buildSeries(sinceStartInfo()));
+  $('kpis').replaceChildren(
     kpiTile({
-      label: 'Vinst sedan köp',
-      value: `${dirGlyph(total.profit)}${signedKr(total.profit)}`,
+      label: 'I år',
+      value: year ? signedKr(year.gain) : '…',
+      valueClass: year ? dirClass(year.gain) : '',
+      sub: year ? `${pct(year.pct)} avkastning` : null
+    }),
+    kpiTile({
+      label: 'Vinst i kronor sedan start',
+      value: signedKr(total.profit),
       valueClass: dirClass(total.profit),
-      // Time-weighted since the first trade: each day's change chained together, with buys,
-      // sells and cash left out, the same figure the "Allt" range shows above the graph
-      delta: sinceStart ? pct(sinceStart.pct) : null,
-      deltaClass: sinceStart ? dirClass(sinceStart.pct) : '',
       sub: [
-        sinceStart ? `tidsviktat sedan ${formatDate(sinceStart.from)}` : null,
-        `orealiserat ${signedKr(total.value - total.cost)} (${pct(total.unrealizedPct)})`,
-        ...profitParts
+        `innehav ${signedKr(total.value - total.cost)}`,
+        Math.abs(total.realized) >= 1 ? `sålt ${signedKr(total.realized)}` : null,
+        `utdelningar ${signedKr(total.dividends)}`
       ].filter(Boolean).join(' · ')
+    }),
+    // Time-weighted: each day's change chained together, with buys, sells and cash left out.
+    // Kept apart from the kronor, since most of the money came in after the start.
+    kpiTile({
+      label: 'Avkastning i procent sedan start',
+      value: sinceStart ? pct(sinceStart.pct) : '…',
+      valueClass: sinceStart ? dirClass(sinceStart.pct) : '',
+      sub: sinceStart ? `Vad en krona från ${formatDate(sinceStart.from, { month: 'short', year: 'numeric' })} har växt. Påverkas inte av när du satt in pengar.` : null
     }),
     kpiTile({
       label: 'Utdelningar i år',
@@ -883,36 +927,90 @@ function renderKpis(total, cash) {
   );
 }
 
+// What each holding added to or took from the portfolio with its latest price
+function renderMoves(groups) {
+  const rows = groups.filter(g => Math.abs(g.dayChange) >= 0.5).sort((a, b) => Math.abs(b.dayChange) - Math.abs(a.dayChange));
+  const container = $('moves');
+  const sum = rows.reduce((acc, g) => acc + g.dayChange, 0);
+  $('moves-total').textContent = rows.length ? signedKr(sum) : '';
+  $('moves-total').className = `num ${dirClass(sum)}`;
+  if (!rows.length) {
+    container.replaceChildren(el('p', { class: 'muted' }, 'Inga kursändringar ännu.'));
+    return;
+  }
+  const all = state.showAll.moves || rows.length <= MOVE_ROWS + 1;
+  const fell = rows.filter(g => g.dayChange < 0);
+  const rose = rows.filter(g => g.dayChange > 0);
+  const downRows = Math.max(Math.min(fell.length, MOVE_ROWS_DOWN), MOVE_ROWS - rose.length);
+  const shown = (all ? [...rows] : [...rose.slice(0, MOVE_ROWS - downRows), ...fell.slice(0, downRows)]).sort((a, b) => b.dayChange - a.dayChange);
+  const rest = rows.filter(g => !shown.includes(g));
+  const up = Math.max(0, ...shown.map(g => g.dayChange));
+  const down = Math.max(0, ...shown.map(g => -g.dayChange));
+  const zero = (down / (up + down)) * 100;
+  container.replaceChildren(
+    el('p', { class: 'list-note' }, latestDay(state.valued).filter(g => g.days.length)
+      .map(g => `${g.label} ${signedKr(g.change)}, ${g.days.length === 1 ? `kurs ${dayName(g.days[0].date)}` : 'kurser från olika dagar'}`).join(' · ')),
+    el('ul', { class: 'moves' }, shown.map(g => {
+      const width = (Math.abs(g.dayChange) / (up + down)) * 100;
+      return el('li', {},
+        el('span', { class: 'move-name', title: instrumentName(g.key) }, instrumentName(g.key)),
+        el('span', { class: 'move-track', 'aria-hidden': 'true' },
+          el('i', { class: g.dayChange > 0 ? 'pos' : 'neg', style: `width:${width.toFixed(1)}%;left:${(g.dayChange > 0 ? zero : zero - width).toFixed(1)}%` })),
+        el('span', { class: `num ${dirClass(g.dayChange)}` }, signedKr(g.dayChange)),
+        el('span', { class: 'num muted' }, pct(g.dayPct))
+      );
+    })),
+    rest.length ? el('p', { class: 'list-note' }, `Övriga ${rest.length}: ${signedKr(rest.reduce((acc, g) => acc + g.dayChange, 0))}`) : null,
+    rows.length > MOVE_ROWS + 1 ? moreButton('moves', `Visa alla ${rows.length}`) : null
+  );
+}
+
+function moreButton(key, label) {
+  return el('button', {
+    type: 'button', class: 'btn small more', 'aria-expanded': String(state.showAll[key]),
+    onclick: () => { state.showAll[key] = !state.showAll[key]; render(); }
+  }, state.showAll[key] ? 'Visa färre' : label);
+}
+
+function renderAllocation(groups, cash) {
+  const sums = new Map();
+  for (const g of groups) {
+    if (!(g.qty > 0)) continue;
+    const kind = state.data.instruments[g.key]?.kind;
+    const label = isFundLike(g.key) ? 'Fonder' : ASSET_CLASSES[kind] || 'Övrigt';
+    sums.set(label, (sums.get(label) || 0) + g.value);
+  }
+  if (cash > 0) sums.set('Kontanter', cash);
+  const rows = [...sums].filter(([, value]) => value > 0).sort((a, b) => (a[0] === 'Kontanter') - (b[0] === 'Kontanter') || b[1] - a[1]);
+  const total = rows.reduce((acc, [, value]) => acc + value, 0);
+  const color = (label, i) => (label === 'Kontanter' ? 'var(--share-cash)' : `var(--share-${Math.min(i, 3) + 1})`);
+  $('allocation').replaceChildren(
+    el('div', { class: 'share-bar', 'aria-hidden': 'true' }, rows.map(([label, value], i) => el('i', { style: `flex:${value};background:${color(label, i)}` }))),
+    el('ul', { class: 'lines' }, rows.map(([label, value], i) => el('li', {},
+      el('span', {}, el('i', { class: 'key', 'aria-hidden': 'true', style: `background:${color(label, i)}` }), label),
+      el('span', { class: 'num muted' }, kr(value)),
+      el('span', { class: 'num' }, share(value / total))
+    )))
+  );
+}
+
 // Holdings plus cash per platform
 function renderPlatforms(groups, totalValue) {
-  const container = $('platforms');
-  const byName = new Map(groups.map(g => [g.key, { key: g.key, value: g.value, today: g.today, cash: 0 }]));
+  const byName = new Map(groups.map(g => [g.key, { key: g.key, value: g.value, dayChange: g.dayChange, cash: 0 }]));
   for (const c of state.data.cash) {
-    if (!byName.has(c.platform)) byName.set(c.platform, { key: c.platform, value: 0, today: 0, cash: 0 });
+    if (!byName.has(c.platform)) byName.set(c.platform, { key: c.platform, value: 0, dayChange: 0, cash: 0 });
     const p = byName.get(c.platform);
     p.cash += c.amount;
     p.value += c.amount;
   }
-  const platforms = [...byName.values()];
-  if (!platforms.length) {
-    container.replaceChildren(el('p', { class: 'muted' }, 'Inga innehav ännu.'));
-    return;
-  }
-  platforms.sort((a, b) => b.value - a.value);
-  const max = Math.max(...platforms.map(p => p.value), 1);
-  container.replaceChildren(...platforms.map(p => el('div', { class: 'platform' },
-    el('div', { class: 'platform-row' },
-      el('span', { class: 'platform-name' }, p.key),
-      el('span', { class: 'num' }, kr(p.value))
-    ),
-    el('div', { class: 'bar-track', 'aria-hidden': 'true' },
-      el('div', { class: 'bar', style: `width:${Math.max(0, (p.value / max) * 100).toFixed(1)}%` })
-    ),
-    el('div', { class: 'platform-meta' },
-      el('span', {}, `${share(totalValue > 0 ? p.value / totalValue : null)} av portföljen${p.cash ? ` · ${kr(p.cash)} kontant` : ''}`),
-      el('span', { class: `num ${dirClass(p.today)}` }, `Idag ${signedKr(p.today)}`)
-    )
-  )));
+  const platforms = [...byName.values()].sort((a, b) => b.value - a.value);
+  $('platforms').replaceChildren(platforms.length
+    ? el('ul', { class: 'lines' }, platforms.map(p => el('li', {},
+      el('span', {}, p.key, el('span', { class: 'sub' }, `senaste dagen ${signedKr(p.dayChange)}`)),
+      el('span', { class: 'num muted' }, kr(p.value)),
+      el('span', { class: 'num' }, share(totalValue > 0 ? p.value / totalValue : null))
+    )))
+    : el('p', { class: 'muted' }, 'Inga innehav ännu.'));
 }
 
 // --- Cash (savings accounts and uninvested money): counts in the total, not in profit ---
@@ -952,7 +1050,22 @@ async function saveCash(change) {
   }
 }
 
-function renderCash() {
+// Shown as plain lines until you press "Ändra". `force` redraws even while a field is in use.
+function renderCash(force = false) {
+  const container = $('cash');
+  const halfFilled = state.addingCash && [...container.querySelectorAll('.cash-add input')].some(i => i.value);
+  if (!force && (isTyping(container) || halfFilled)) return;
+  $('cash-edit').textContent = state.editingCash ? 'Klar' : 'Ändra';
+  $('cash-edit').setAttribute('aria-expanded', String(state.editingCash));
+  if (!state.editingCash) {
+    container.replaceChildren(state.data.cash.length
+      ? el('ul', { class: 'lines' }, state.data.cash.map(c => el('li', {},
+        el('span', {}, c.name, el('span', { class: 'sub' }, c.platform)),
+        el('span', { class: 'num' }, kr(c.amount))
+      )))
+      : el('p', { class: 'muted' }, 'Pengar på sparkonton och likvida medel räknas in i totalen.'));
+    return;
+  }
   const rows = state.data.cash.map(c => {
     const input = el('input', {
       type: 'text', inputmode: 'decimal', value: numInput(c.amount), 'aria-label': `Saldo på ${c.name}, ${c.platform}`,
@@ -989,6 +1102,7 @@ function renderCash() {
       amount.classList.toggle('invalid', !isNum(value));
       if (!name.value.trim() || !platform.value.trim() || !isNum(value)) return;
       state.addingCash = false;
+      document.activeElement?.blur();
       saveCash(cash => { cash.push({ id: crypto.randomUUID(), name: name.value.trim(), platform: platform.value.trim(), amount: value, updatedAt: today() }); });
     }
   },
@@ -998,10 +1112,10 @@ function renderCash() {
   );
   const addButton = el('button', {
     type: 'button', class: 'btn small', hidden: state.addingCash,
-    onclick: () => { state.addingCash = true; renderCash(); $('cash').querySelector('.cash-add input')?.focus(); }
+    onclick: () => { state.addingCash = true; renderCash(true); $('cash').querySelector('.cash-add input')?.focus(); }
   }, '+ Lägg till konto');
 
-  $('cash').replaceChildren(
+  container.replaceChildren(
     rows.length ? el('div', { class: 'cash-list' }, rows) : el('p', { class: 'muted' }, 'Pengar på sparkonton och likvida medel räknas in i totalen.'),
     form, addButton
   );
@@ -1015,14 +1129,89 @@ function instrumentCurrency(id) {
   return state.data.instruments[id]?.currency || 'SEK';
 }
 
+function emptyHoldings() {
+  return el('div', { class: 'empty-state' },
+    el('p', {}, 'Du har inga innehav inlagda ännu.'),
+    el('button', { type: 'button', class: 'btn primary', onclick: () => openTxDialog() }, '+ Lägg till ditt första innehav')
+  );
+}
+
+// The overview's short list: funds and shares apart, the largest first
+function renderOverviewHoldings(groups, totalValue) {
+  const container = $('overview-holdings');
+  if (isTyping(container)) return;
+  if (!state.data.transactions.length) {
+    container.replaceChildren(emptyHoldings());
+    return;
+  }
+  const open = groups.filter(g => g.qty > 0).sort((a, b) => b.value - a.value);
+  const section = (key, title, noun, rows) => {
+    if (!rows.length) return null;
+    const value = rows.reduce((acc, g) => acc + g.value, 0);
+    const change = rows.reduce((acc, g) => acc + g.dayChange, 0);
+    const dates = [...new Set(rows.flatMap(g => g.positions.map(p => p.priceDate)).filter(Boolean))];
+    const shown = state.showAll[key] ? rows : rows.slice(0, OVERVIEW_ROWS);
+    return el('section', { 'aria-label': title },
+      el('div', { class: 'group-head' },
+        el('h2', {}, title, ' ', el('span', { class: 'muted num' }, kr(value))),
+        el('span', { class: 'muted' }, el('strong', { class: `num ${dirClass(change)}` }, signedKr(change)), `, ${dates.length === 1 ? `kurs ${dayName(dates[0])}` : 'senaste dagen'}`)
+      ),
+      el('div', { class: 'table-wrap' }, el('table', { class: 'overview-table' },
+        el('thead', {}, el('tr', {}, el('th', {}, 'Innehav'), el('th', {}, 'Senaste dagen'), el('th', { class: 'col-opt' }, 'Vinst'), el('th', {}, 'Värde'))),
+        el('tbody', {}, shown.flatMap(g => overviewRows(g, totalValue)))
+      )),
+      rows.length > OVERVIEW_ROWS ? moreButton(key, `Visa alla ${rows.length} ${noun}`) : null
+    );
+  };
+  const funds = open.filter(g => isFundLike(g.key));
+  const shares = open.filter(g => !isFundLike(g.key));
+  const hasEtf = shares.some(g => state.data.instruments[g.key]?.kind === 'etf');
+  container.replaceChildren(...[
+    section('funds', 'Fonder', 'fonder', funds),
+    section('stocks', hasEtf ? 'Aktier och ETF:er' : 'Aktier', hasEtf ? 'aktier och ETF:er' : 'aktier', shares)
+  ].filter(Boolean));
+  if (!open.length) container.replaceChildren(el('p', { class: 'muted' }, 'Inga öppna innehav.'));
+}
+
+// Attributes that make a table row open and close the holding's details
+function expandable(id, className) {
+  const isOpen = state.expanded.has(id);
+  return {
+    class: `${className}${isOpen ? ' open' : ''}`,
+    tabindex: 0,
+    'aria-expanded': String(isOpen),
+    onclick: () => toggleExpanded(id),
+    onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpanded(id); } }
+  };
+}
+
+// Same width as in style.css, where the overview's profit column is hidden
+const narrow = matchMedia('(max-width: 680px)');
+
+function overviewRows(g, totalValue) {
+  const id = g.key;
+  const instrument = state.data.instruments[id] || {};
+  const platforms = [...new Set(g.positions.filter(p => p.qty > 0).map(p => p.platform))];
+  const row = el('tr', expandable(id, 'holding'),
+    el('td', {},
+      el('span', { class: 'name' }, instrument.name || id),
+      el('span', { class: 'cell-sub muted' }, `${platforms.join(', ')} · ${share(totalValue > 0 ? g.value / totalValue : null)}`,
+        g.stale ? el('span', { class: 'warn-dot', title: 'Kurs saknas, räknas till anskaffningsvärdet' }, ' · kurs saknas') : null),
+      el('span', { class: 'cell-sub muted narrow-only' }, 'vinst ', el('span', { class: dirClass(g.profit) }, signedKr(g.profit)))
+    ),
+    el('td', { class: `num ${dirClass(g.dayChange)}` }, pct(g.dayPct), el('span', { class: 'cell-sub muted' }, signedKr(g.dayChange))),
+    el('td', { class: `num col-opt ${dirClass(g.profit)}` }, signedKr(g.profit), el('span', { class: 'cell-sub muted' }, pct(g.profitPct))),
+    el('td', { class: 'num strong' }, kr(g.value))
+  );
+  return state.expanded.has(id) ? [row, detailRow(g, instrument, instrumentCurrency(id), narrow.matches ? 3 : 4)] : [row];
+}
+
 function renderHoldings(groups, totalValue) {
   const container = $('holdings');
+  if (isTyping(container)) return;
   if (!state.data.transactions.length) {
     $('closed-toggle').hidden = true;
-    container.replaceChildren(el('div', { class: 'empty-state' },
-      el('p', {}, 'Du har inga innehav inlagda ännu.'),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => openTxDialog() }, '+ Lägg till ditt första innehav')
-    ));
+    container.replaceChildren(emptyHoldings());
     return;
   }
   const open = groups.filter(g => g.qty > 0).sort(compareHoldings);
@@ -1095,13 +1284,7 @@ function holdingRows(g, totalValue) {
   const dayPct = q && isNum(q.prevClose) && q.prevClose > 0 ? q.price / q.prevClose - 1 : null;
   const platforms = [...new Set(g.positions.filter(p => p.qty > 0 || closed).map(p => p.platform))];
 
-  const row = el('tr', {
-    class: `holding${isOpen ? ' open' : ''}${closed ? ' closed-pos' : ''}`,
-    tabindex: 0,
-    'aria-expanded': String(isOpen),
-    onclick: () => toggleExpanded(id),
-    onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpanded(id); } }
-  },
+  const row = el('tr', expandable(id, `holding${closed ? ' closed-pos' : ''}`),
     el('td', {},
       el('span', { class: 'name' }, el('span', { class: 'chev', 'aria-hidden': 'true' }, '›'), el('span', {}, instrument.name || id)),
       el('span', { class: 'sub' },
@@ -1134,7 +1317,7 @@ function toggleExpanded(id) {
   render();
 }
 
-function detailRow(g, instrument, currency) {
+function detailRow(g, instrument, currency, columns = 7) {
   const id = g.key;
   const q = g.positions[0].quote;
   const heldPlatforms = g.positions.filter(p => p.qty > 0);
@@ -1175,7 +1358,7 @@ function detailRow(g, instrument, currency) {
     transactionTable(txs, false)
   );
 
-  return el('tr', { class: 'detail' }, el('td', { colspan: 7 },
+  return el('tr', { class: 'detail' }, el('td', { colspan: columns },
     el('div', { class: 'detail-grid' }, actions, quoteInfo ? el('p', { class: 'hint' }, quoteInfo.trim()) : null, platformTable, txTable)
   ));
 }
@@ -1309,15 +1492,17 @@ function countryName(code, fallback) {
 }
 
 function setView(view) {
-  state.view = view === 'analysis' ? 'analysis' : 'overview';
+  state.view = VIEWS.includes(view) ? view : 'overview';
   savePref('view', state.view);
-  document.querySelectorAll('#view-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
-  $('view-overview').hidden = state.view !== 'overview';
-  $('view-analysis').hidden = state.view !== 'analysis';
+  document.querySelectorAll('#nav [data-view]').forEach(b => {
+    if (b.dataset.view === state.view) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  VIEWS.forEach(v => { $(`view-${v}`).hidden = v !== state.view; });
   if (state.view === 'analysis') {
     renderAnalysis();
     ensureDetails();
-  } else {
+  } else if (state.view === 'overview') {
     renderChart(); // the graph can't measure itself while hidden
   }
 }
@@ -1786,7 +1971,35 @@ function renderRangeControls() {
     'aria-pressed': String(r.key === state.range),
     onclick: () => { state.range = r.key; savePref('range', r.key); renderRangeControls(); loadChart(); }
   }, r.label)));
-  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+  const isReturn = state.mode === 'return';
+  $('mode').textContent = isReturn ? 'Visa värde i kronor' : 'Visa avkastning i procent';
+  $('bench-label').hidden = !isReturn;
+  $('bench').replaceChildren(...[...BENCHMARKS, { key: 'none', label: 'Inget index' }].map(b => el('option', { value: b.key, title: b.note || null }, b.label)));
+  $('bench').value = benchmark()?.key || 'none';
+}
+
+const benchmark = () => BENCHMARKS.find(b => b.key === state.bench) || null;
+
+// The benchmark's change since the first point, on the graph's dates. Null until its prices are
+// there: they are fetched when first needed, and the graph is drawn again.
+function benchmarkSeries(points, period) {
+  const bench = benchmark();
+  if (!bench || points.length < 2) return null;
+  const h = freshHistory(period);
+  if (!h) return null;
+  if (!(bench.id in h.series)) {
+    ensureHistory(period, [bench.id], []).then(fetched => { if (fetched) renderChart(); }, () => {});
+    return null;
+  }
+  const prices = dated(h.series[bench.id]);
+  if (prices.length < 2) return null;
+  const at = stepper(prices);
+  let base = null;
+  return points.map(p => {
+    const close = at(p.date) ?? prices[0][1];
+    base ??= close;
+    return close / base - 1;
+  });
 }
 
 function setMode(mode) {
@@ -1818,16 +2031,16 @@ function renderChart() {
   // Hidden behind the analysis tab it has no size; setView draws it when it's shown again
   if (!container.clientWidth) return;
   const isReturn = state.mode === 'return';
-  $('chart-title').textContent = isReturn ? 'Avkastning' : 'Portföljvärde';
-  const series = isReturn
-    ? [{ key: 'gain', label: 'Avkastning på alla innehav, även sålda', color: 'var(--series-1)' }]
-    : [{ key: 'value', label: 'Värde', color: 'var(--series-1)' }, { key: 'invested', label: 'Anskaffningsvärde + kontanter', color: 'var(--series-2)' }];
-  $('legend').replaceChildren(...series.map(s => el('span', {}, el('i', { style: `background:${s.color}` }), s.label)));
-
-  const portfolio = buildChartSeries();
-  renderRangeChange(portfolio);
-  // The return line starts at 0 and adds up each day's gain, with buys, sells and cash left out
+  const range = chartRange();
+  const portfolio = buildSeries(range);
+  // The return line starts at 0 and chains each day's gain, with buys, sells and cash left out
   const points = isReturn ? returnSeries(portfolio) : portfolio;
+  const bench = isReturn ? benchmarkSeries(points, range.period) : null;
+  bench?.forEach((v, i) => { points[i].bench = v; });
+  const series = isReturn
+    ? [{ key: 'pct', label: 'Din portfölj', color: 'var(--series-1)' }, ...(bench ? [{ key: 'bench', label: benchmark().label, color: 'var(--series-2)', dashed: true }] : [])]
+    : [{ key: 'value', label: 'Värde', color: 'var(--series-1)' }, { key: 'invested', label: 'Anskaffningsvärde + kontanter', color: 'var(--series-2)', dashed: true }];
+  renderLegend(points, series);
   const hint = $('chart-hint');
   hint.hidden = true;
   container.replaceChildren();
@@ -1836,20 +2049,22 @@ function renderChart() {
   const width = container.clientWidth;
   const height = container.clientHeight;
   if (points.length < 2) {
-    const message = !state.data.transactions.length ? 'Lägg till innehav för att se grafen.' : 'Grafen fylls på allt eftersom.';
+    const loading = !isComplete(state.history[range.period], historyNeeds());
+    const message = !state.data.transactions.length ? 'Lägg till innehav för att se grafen.' : loading ? 'Hämtar kurser…' : 'Grafen fylls på allt eftersom.';
     const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': message });
     const text = svgEl('text', { x: width / 2, y: height / 2, 'text-anchor': 'middle', class: 'empty' });
     text.textContent = message;
     svg.append(text);
     container.append(svg);
-    if (state.data.transactions.length) {
+    if (state.data.transactions.length && !loading) {
       hint.textContent = `Grafen börjar vid din första affär (${formatDate(firstTradeDate() || today())}).`;
       hint.hidden = false;
     }
     return;
   }
 
-  const pad = { top: 10, right: 10, bottom: 26, left: 48 };
+  const pad = { top: 18, right: 0, bottom: 26, left: 0 };
+  const labelSpace = 52; // the values stand to the right of the lines
   const values = points.flatMap(p => series.map(s => p[s.key])).filter(isNum);
   if (isReturn) values.push(0);
   const ticks = niceTicks(Math.min(...values), Math.max(...values), 4);
@@ -1857,7 +2072,7 @@ function renderChart() {
   const y1 = ticks.at(-1);
   const t0 = parseDate(points[0].date).getTime();
   const t1 = parseDate(points.at(-1).date).getTime();
-  const plotW = width - pad.left - pad.right;
+  const plotW = width - pad.left - pad.right - labelSpace;
   const plotH = height - pad.top - pad.bottom;
   const xs = points.map(p => pad.left + ((parseDate(p.date).getTime() - t0) / (t1 - t0 || 1)) * plotW);
   const y = v => pad.top + (1 - (v - y0) / (y1 - y0 || 1)) * plotH;
@@ -1868,8 +2083,8 @@ function renderChart() {
   for (const tick of ticks) {
     const ty = Math.round(y(tick)) + 0.5;
     if (tick !== y0) grid.append(svgEl('line', { x1: pad.left, x2: width - pad.right, y1: ty, y2: ty }));
-    const label = svgEl('text', { x: pad.left - 8, y: ty + 4, 'text-anchor': 'end', class: 'tick' });
-    label.textContent = compact(tick);
+    const label = svgEl('text', { x: width, y: ty - 5, 'text-anchor': 'end', class: 'tick' });
+    label.textContent = isReturn ? `${fmt(tick * 100, 0, 1)} %` : compact(tick);
     svg.append(label);
   }
   svg.append(grid);
@@ -1908,11 +2123,11 @@ function renderChart() {
   svg.append(svgEl('path', {
     d: `${mainPath}L${xs.at(-1).toFixed(1)},${floor}L${xs[0].toFixed(1)},${floor}Z`,
     fill: 'var(--series-1)',
-    'fill-opacity': 0.1
+    'fill-opacity': 0.08
   }));
   // Draw the reference line first, so the main line sits on top
   for (const s of [...series].reverse()) {
-    svg.append(svgEl('path', { class: 'line', d: s.key === main ? mainPath : linePath(s.key), stroke: s.color }));
+    svg.append(svgEl('path', { class: `line${s.dashed ? ' dashed' : ''}`, d: s.key === main ? mainPath : linePath(s.key), stroke: s.color }));
   }
 
   // Hover / keyboard layer
@@ -1939,7 +2154,7 @@ function renderChart() {
       dots[i].setAttribute('visibility', 'visible');
     });
     const rows = isReturn
-      ? [el('div', { class: 'tt-row' }, el('i', { style: `background:${series[0].color}` }), el('strong', { class: dirClass(p.gain) }, signedKr(p.gain)), el('span', { class: dirClass(p.gain) }, pct(p.pct)))]
+      ? series.map(s => el('div', { class: 'tt-row' }, el('i', { style: `background:${s.color}` }), el('strong', {}, pct(p[s.key])), el('span', {}, s.key === 'pct' ? `${s.label}, ${signedKr(p.gain)}` : s.label)))
       : series.map(s => el('div', { class: 'tt-row' }, el('i', { style: `background:${s.color}` }), el('strong', {}, kr(p[s.key])), el('span', {}, s.key === 'value' ? 'Värde' : s.label)));
     if (!isReturn) {
       const gain = p.value - p.invested;
@@ -1974,20 +2189,21 @@ function renderChart() {
   });
 }
 
-// What the chosen period gave, in kronor and percent, above the graph
-function renderRangeChange(points) {
-  const r = periodReturn(points);
-  const box = $('range-change');
-  if (!r) {
-    box.replaceChildren();
+// The lines' names with what the chosen period gave, above the graph
+function renderLegend(points, series) {
+  const last = points.length > 1 ? points.at(-1) : null;
+  const key = s => el('i', { class: s.dashed ? 'dashed' : '', style: `--line:${s.color}` });
+  if (state.mode !== 'return') {
+    $('legend').replaceChildren(...series.map(s => el('span', {}, key(s), s.label, last ? el('strong', { class: 'num' }, kr(last[s.key])) : null)));
     return;
   }
-  const range = RANGES.find(x => x.key === state.range);
-  box.replaceChildren(
-    el('strong', { class: dirClass(r.gain) }, `${dirGlyph(r.gain)}${signedKr(r.gain)}`),
-    el('strong', { class: dirClass(r.gain) }, pct(r.pct)),
-    el('span', { class: 'muted' }, `${range?.label || ''} · sedan ${formatDate(r.from)} · köp, sälj och kontanter räknas bort`)
-  );
+  // From the rounded percentages, so the difference adds up with what is shown
+  const diff = last && isNum(last.bench) ? round(last.pct * 100, 1) - round(last.bench * 100, 1) : null;
+  $('legend').replaceChildren(...series.map(s => el('span', { title: s.key === 'bench' ? benchmark().note : 'Alla innehav, även sålda. Köp, sälj och kontanter räknas bort.' },
+    key(s), s.label,
+    last ? el('strong', { class: `num ${s.key === 'pct' ? dirClass(last.pct * 100) : ''}` }, pct(last[s.key])) : null,
+    last && s.key === 'pct' ? el('span', { class: `num ${dirClass(last.gain)}` }, signedKr(last.gain)) : null
+  )), ...(diff == null ? [] : [el('span', { class: 'muted' }, Math.abs(diff) < 0.05 ? 'lika som index' : `${fmt(Math.abs(diff), 1)} procentenheter ${diff > 0 ? 'bättre' : 'sämre'}`)]));
 }
 
 function renderChartTable(points, series) {
@@ -1999,7 +2215,7 @@ function renderChartTable(points, series) {
   const step = Math.max(1, Math.ceil(points.length / 24));
   const rows = points.filter((_, i) => i % step === 0 || i === points.length - 1);
   const columns = state.mode === 'return'
-    ? [{ label: 'Avkastning', cell: p => signedKr(p.gain) }, { label: '%', cell: p => pct(p.pct) }]
+    ? [...series.map(s => ({ label: s.label, cell: p => pct(p[s.key]) })), { label: 'I kronor', cell: p => signedKr(p.gain) }]
     : series.map(s => ({ label: s.key === 'value' ? 'Värde' : s.label, cell: p => kr(p[s.key]) }));
   $('chart-table').replaceChildren(el('div', { class: 'table-wrap' }, el('table', {},
     el('thead', {}, el('tr', {}, el('th', {}, 'Datum'), ...columns.map(c => el('th', {}, c.label)))),
@@ -2007,78 +2223,14 @@ function renderChartTable(points, series) {
   )));
 }
 
-// --- Funds' latest day and the top 10 ---
-
-// An instrument's own move between two prices, in kronor (so currency moves count)
-const priceChange = (from, to) => (isNum(from) && isNum(to) && from > 0 ? to / from - 1 : null);
-
-// Today's move of a price from Avanza: price against the previous close, both in kronor
-function quoteChange(q) {
-  const fx = q && state.fx[q.currency];
-  if (!q || !isNum(q.price) || !fx) return null;
-  return priceChange((q.prevClose ?? q.price) * (fx.prevClose ?? fx.rate), q.price * fx.rate);
-}
-
-function renderFundsDay(groups) {
-  const funds = groups
-    .filter(g => g.qty > 0 && state.data.instruments[g.key]?.kind === 'fund')
-    .map(g => {
-      const p = g.positions.find(x => x.quote) || g.positions[0];
-      const base = g.positions.reduce((sum, x) => sum + x.dayBase, 0);
-      return { id: g.key, change: quoteChange(p.quote), kr: g.dayChange, base, date: p.priceDate };
-    })
-    .sort((a, b) => (b.change ?? -Infinity) - (a.change ?? -Infinity));
-  const container = $('funds-day');
-  if (!funds.length) {
-    container.replaceChildren(el('p', { class: 'muted' }, 'Du äger inga fonder just nu.'));
-    return;
-  }
-  // Funds get one price a day; say which day, once if they share it
-  const dates = [...new Set(funds.map(f => f.date).filter(Boolean))];
-  // All funds together: their change in kronor over what they were worth before it
-  const totalKr = funds.reduce((sum, f) => sum + f.kr, 0);
-  const totalBase = funds.reduce((sum, f) => sum + f.base, 0);
-  const totalPct = totalBase > 0 ? totalKr / totalBase : null;
-  container.replaceChildren(
-    el('p', { class: 'list-note' }, dates.length === 1 ? `Kurs från ${shortDate(dates[0])}` : 'Fonder får en kurs per dag'),
-    el('ol', { class: 'rank-list' }, funds.map(f => el('li', { class: 'rank-row' },
-      el('span', { class: 'rank-name' }, instrumentName(f.id),
-        dates.length > 1 && f.date ? el('span', { class: 'sub' }, shortDate(f.date)) : null),
-      el('strong', { class: `num ${dirClass(f.change * 100)}` }, pct(f.change)),
-      el('span', { class: `num rank-kr ${dirClass(f.kr)}` }, signedKr(f.kr))
-    ))),
-    el('div', { class: 'rank-row rank-total' },
-      el('span', { class: 'rank-name' }, 'Totalt',
-        dates.length > 1 ? el('span', { class: 'sub' }, 'kurser från olika dagar') : null),
-      el('strong', { class: `num ${dirClass((totalPct ?? 0) * 100)}` }, pct(totalPct)),
-      el('strong', { class: `num ${dirClass(totalKr)}` }, signedKr(totalKr))
-    )
-  );
-}
-
-const TOP_RANGES = [
-  { key: '1d', label: '1 dag' },
-  { key: '1w', label: '1 v', days: 7, period: 'one_month' },
-  { key: '1m', label: '1 mån', months: 1, period: 'one_month' },
-  { key: 'ytd', label: 'I år', period: 'this_year' },
-  { key: '1y', label: '1 år', months: 12, period: 'one_year' },
-  { key: 'all', label: 'Sedan start' }
-];
-
-function topRangeInfo(range) {
-  const todayStr = today();
-  if (range.days) return { start: shiftDays(todayStr, range.days), period: range.period };
-  if (range.months) return { start: shiftMonths(todayStr, range.months), period: range.period };
-  if (range.key === 'ytd') return { start: `${todayStr.slice(0, 4)}-01-01`, period: 'this_year' };
-  return sinceStartInfo();
-}
+// --- Top 10, for the same period as the graph ---
 
 // Loaded prices that reach back before `start`, so there is a price from the start date itself;
 // the range's own period if nothing longer is loaded
 function topHistory(start, period) {
   const needs = historyNeeds();
   const longer = Object.keys(state.history)
-    .filter(p => p !== 'infinity' && periodStart(p) && periodStart(p) < start && hasHistory(p, needs))
+    .filter(p => reachesBefore(p, start) && hasHistory(p, needs))
     .sort((a, b) => periodStart(b).localeCompare(periodStart(a)));
   if (longer.length) return state.history[longer[0]];
   return hasHistory(period, needs) ? state.history[period] : null;
@@ -2122,32 +2274,16 @@ function gainSince(id, start, startPrice) {
 
 // One row per instrument you owned at some point in the range, sold ones included, with your
 // gain in kronor and in percent of the money it was made on
-function topRows(range) {
+function topRows() {
   const held = new Set(state.valued.filter(p => p.qty > 0).map(p => p.instrumentId));
   const row = (id, r) => (r && r.base > 0 ? { id, gain: r.gain, change: r.gain / r.base, held: held.has(id) } : null);
-  if (range.key === '1d') {
-    // Today's change of each position against what it was worth at the previous close plus
-    // what was bought today, the same as "Idag"
-    return chartInstruments().map(id => {
-      const positions = state.valued.filter(p => p.instrumentId === id);
-      return row(id, {
-        gain: positions.reduce((sum, p) => sum + p.dayChange, 0),
-        base: positions.reduce((sum, p) => sum + p.dayBase, 0)
-      });
-    }).filter(Boolean);
-  }
-  const { start, period } = topRangeInfo(range);
+  const { start, period } = rangeInfo();
   const h = topHistory(start, period);
   if (!h) return null;
   return chartInstruments().map(id => row(id, gainSince(id, start, priceAt(id, h, start)))).filter(Boolean);
 }
 
 function renderTopControls() {
-  $('top-range').replaceChildren(...TOP_RANGES.map(r => el('button', {
-    type: 'button',
-    'aria-pressed': String(r.key === state.topRange),
-    onclick: () => { state.topRange = r.key; savePref('topRange', r.key); renderTopControls(); renderTop(); }
-  }, r.label)));
   document.querySelectorAll('#top-sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.topSort)));
   $('top-no-funds').checked = state.topNoFunds;
 }
@@ -2158,11 +2294,12 @@ function renderTop() {
     container.replaceChildren(el('p', { class: 'muted' }, 'Inga affärer ännu.'));
     return;
   }
-  const range = TOP_RANGES.find(r => r.key === state.topRange) || TOP_RANGES[2];
-  const rows = topRows(range);
+  const range = RANGES.find(r => r.key === state.range) || RANGES.find(r => r.key === '1y');
+  $('top-title').replaceChildren('Topp 10 ', el('span', { class: 'muted' }, range.key === 'all' ? 'sedan start' : range.label.toLowerCase()));
+  const rows = topRows();
   if (!rows) {
     container.replaceChildren(el('p', { class: 'muted' }, 'Hämtar kurser…'));
-    const { period } = topRangeInfo(range);
+    const { period } = rangeInfo();
     const needs = historyNeeds();
     ensureHistory(period, needs.ids, needs.currencies).then(renderTop, () => {});
     return;
@@ -2175,11 +2312,12 @@ function renderTop() {
     container.replaceChildren(el('p', { class: 'muted' }, 'Inga kurser för perioden.'));
     return;
   }
-  const { start } = range.key === '1d' ? {} : topRangeInfo(range);
+  const { start } = rangeInfo();
   container.replaceChildren(
     el('p', { class: 'list-note' }, [
-      'Din avkastning, med dina köp och sälj',
-      start ? `sedan ${formatDate(start)}` : 'senaste dagen',
+      'Samma period som grafen',
+      `sedan ${formatDate(start)}`,
+      'din avkastning, med dina köp och sälj',
       'även sålda innehav',
       state.topNoFunds ? 'utan fonder' : null
     ].filter(Boolean).join(' · ')),
@@ -2567,7 +2705,13 @@ async function importJson(file) {
 function wireEvents() {
   $('new-tx').addEventListener('click', () => openTxDialog());
   $('refresh').addEventListener('click', () => { state.details = {}; refreshQuotes(); state.history = {}; loadChart(); });
-  document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('mode').addEventListener('click', () => setMode(state.mode === 'return' ? 'actual' : 'return'));
+  $('bench').addEventListener('change', e => { state.bench = e.target.value; savePref('bench', state.bench); renderChart(); });
+  $('theme').addEventListener('click', toggleTheme);
+  systemDark.addEventListener('change', renderTheme);
+  renderTheme();
+  narrow.addEventListener('change', () => { if (state.total) render(); });
+  $('cash-edit').addEventListener('click', () => { state.editingCash = !state.editingCash; state.addingCash = false; renderCash(true); });
   $('top-no-funds').addEventListener('change', e => {
     state.topNoFunds = e.target.checked;
     savePref('topNoFunds', e.target.checked ? '1' : '0');
@@ -2579,12 +2723,11 @@ function wireEvents() {
     renderTopControls();
     renderTop();
   }));
-  document.querySelectorAll('#view-tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  document.querySelectorAll('#nav [data-view]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); scrollTo(0, 0); }));
   document.querySelectorAll('#list-tabs button').forEach(b => b.addEventListener('click', () => {
     state.tab = b.dataset.tab;
     document.querySelectorAll('#list-tabs button').forEach(t => t.setAttribute('aria-selected', String(t === b)));
     $('holdings').hidden = state.tab !== 'holdings';
-    $('transactions').hidden = state.tab !== 'transactions';
     $('results').hidden = state.tab !== 'results';
     $('closed-toggle').style.visibility = state.tab === 'holdings' ? '' : 'hidden';
   }));
