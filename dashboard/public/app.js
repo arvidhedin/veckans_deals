@@ -192,6 +192,7 @@ const state = {
   fx: { SEK: { rate: 1, prevClose: 1 } },
   quoteErrors: {},
   quotesAt: 0,
+  montroseSyncedAt: null, // when trades and balances were last fetched from Montrose
   history: {}, // period -> { series: { id: [[ts, close]] }, fx: { USD: [[ts, rate]] }, at }
   total: null,
   range: pref('range', '1y'),
@@ -844,6 +845,10 @@ function renderStatus() {
   if (state.quotesAt) parts.push(`Kurser ${formatTime(state.quotesAt)}`);
   const failed = Object.keys(state.quoteErrors).length;
   if (failed) parts.push(`${failed} kunde inte hämtas`);
+  if (state.montroseSyncedAt) {
+    const date = new Date(state.montroseSyncedAt).toLocaleDateString('sv-SE');
+    parts.push(`Montrose ${date === today() ? '' : `${dayName(date)} `}${formatTime(state.montroseSyncedAt)}`);
+  }
   $('status').textContent = parts.join(' · ');
   $('whoami').textContent = state.email ? `Inloggad som ${state.email}` : '';
 }
@@ -2778,10 +2783,11 @@ async function init() {
   renderTopControls();
   setView(state.view);
   try {
-    const { data, version, email } = await api('/api/portfolio');
+    const { data, version, email, montroseSyncedAt } = await api('/api/portfolio');
     state.data = normalize(data);
     state.version = version;
     state.email = email || '';
+    state.montroseSyncedAt = montroseSyncedAt || null;
   } catch (err) {
     $('status').textContent = '';
     if (err.status !== 401) showBanner(err.message, 'Försök igen', () => location.reload());

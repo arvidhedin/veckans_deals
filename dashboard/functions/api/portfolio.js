@@ -1,12 +1,15 @@
-// GET /api/portfolio  -> { data, version }
+// GET /api/portfolio  -> { data, version, email, montroseSyncedAt }
 // PUT /api/portfolio  { baseVersion, data } -> { version }
 //
 // The whole portfolio (instruments + transactions) is one JSON document in the KV namespace
 // bound as PORTFOLIO. `version` guards against overwriting changes made on another device:
 // a save based on an old version gets 409 and the page reloads before trying again.
+// `montroseSyncedAt` is when the Montrose sync last ran without problems, also when it found
+// nothing new. The sync script writes it to its own key, so it never bumps the version.
 import { json } from '../../lib/http.js';
 
 const KEY = 'portfolio';
+const SYNC_KEY = 'montrose-sync';
 const MAX_BYTES = 1024 * 1024;
 const BACKUP_DAYS = 60;
 
@@ -26,8 +29,11 @@ function isValid(data) {
 
 export async function onRequestGet({ env, data: requestData }) {
   if (!env.PORTFOLIO) return json({ error: 'KV-namnrymden PORTFOLIO är inte kopplad till projektet.' }, 500);
-  const { version, data } = await load(env);
-  return json({ version, data, email: requestData.email });
+  const [{ version, data }, sync] = await Promise.all([
+    load(env),
+    env.PORTFOLIO.get(SYNC_KEY, 'json').catch(() => null)
+  ]);
+  return json({ version, data, email: requestData.email, montroseSyncedAt: sync?.at || null });
 }
 
 export async function onRequestPut({ request, env }) {
