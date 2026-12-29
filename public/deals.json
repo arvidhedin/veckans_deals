@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-28T12:12:38.535203+00:00",
-  "updated_at_readable": "2026-12-28 12:12 UTC",
-  "total_offers": 1141,
+  "updated_at": "2026-12-29T04:46:03.223262+00:00",
+  "updated_at_readable": "2026-12-29 04:46 UTC",
+  "total_offers": 1153,
   "store_counts": {
     "ICA Nära Råbyvägen": 34,
-    "ICA Supermarket Torgkassen": 55,
+    "ICA Supermarket Torgkassen": 54,
     "ICA Nära Rosendal": 53,
-    "ICA Supermarket Väst": 53,
+    "ICA Supermarket Väst": 51,
     "ICA Vretgränd": 38,
     "ICA Supermarket City": 8,
     "ICA Supermarket Luthagens Livs": 56,
     "ICA Folkes Livs": 46,
     "ICA Nära Hörnan": 49,
     "Willys": 134,
-    "Hemköp (Svava)": 72,
-    "Hemköp (Rosendal)": 69,
+    "Hemköp (Svava)": 75,
+    "Hemköp (Rosendal)": 72,
     "Coop (Centralhuset)": 5,
     "Coop (Liljegatan)": 22,
     "Coop (Ekeby)": 22,
-    "Lidl": 425
+    "Lidl": 434
   },
   "category_counts": {
     "Bröd & Bageri": 57,
     "Fisk & Skaldjur": 61,
-    "Snacks & Godis": 106,
-    "Mejeri & Ägg": 133,
-    "Frukt & Grönt": 130,
+    "Snacks & Godis": 107,
+    "Mejeri & Ägg": 135,
+    "Frukt & Grönt": 138,
     "Frys & Färdigmat": 98,
-    "Dryck": 90,
-    "Skafferi": 97,
+    "Dryck": 89,
+    "Skafferi": 96,
     "Chark & Pålägg": 38,
     "Hushåll & Hygien": 88,
-    "Kött & Fågel": 84,
+    "Kött & Fågel": 85,
     "Övrigt": 154,
-    "Energidryck": 5
+    "Energidryck": 7
   },
   "offers": [
     {
@@ -172,28 +172,6 @@
       "price_per_kg": 60.0,
       "price_per_kg_max": 60.0,
       "origin": "Sydafrika, Zimbabwe"
-    },
-    {
-      "store": "ICA Supermarket Väst",
-      "product": "Jasminris",
-      "brand": "Regal Thai",
-      "price": "69,90/st",
-      "discount": "Ord.pris 169,40 kr",
-      "description": "5 kg",
-      "image_url": "https://assets.icanet.se/q_auto,f_auto/c_lpad,h_200,w_200,e_sharpen:70/7340000300308.jpg",
-      "category": "Skafferi",
-      "restriction": "",
-      "original_price": "169,40 kr",
-      "discount_percentage": 59,
-      "eans": [
-        {
-          "ean": "7340000300308",
-          "name": "Jasminris"
-        }
-      ],
-      "origin": "",
-      "price_per_kg": 13.98,
-      "price_per_kg_max": 13.98
     },
     {
       "store": "ICA Vretgränd",
@@ -433,26 +411,6 @@
       "price_per_kg_max": 72.22
     },
     {
-      "store": "ICA Supermarket Väst",
-      "product": "ICA Julmust Sockerfri",
-      "brand": "ICA",
-      "price": "6,90 +pant",
-      "discount": "Ord.pris 14,90 kr",
-      "description": "1,5 l",
-      "image_url": "https://assets.icanet.se/q_auto,f_auto/c_lpad,h_200,w_200,e_sharpen:70/7318690701712.jpg",
-      "category": "Dryck",
-      "restriction": "",
-      "original_price": "14,90 kr",
-      "discount_percentage": 54,
-      "eans": [
-        {
-          "ean": "7318690701712",
-          "name": "Julmust S.fri"
-        }
-      ],
-      "origin": ""
-    },
-    {
       "store": "ICA Folkes Livs",
       "product": "Mandelmassa",
       "brand": "ICA",
@@ -537,9 +495,43 @@
     },
     {
       "store": "Lidl",
+      "product": "ALESTO Cashewnötter",
+      "brand": "ALESTO",
+      "price": "54:-",
+      "discount": "Lidl Plus",
+      "description": "500 g",
+      "image_url": "https://www.lidl.se/assets/gcp453b95452e694773a7ea24e31d7acd5c.png",
+      "category": "Snacks & Godis",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 53,
+      "product_url": "https://www.lidl.se/p/alesto-cashewnotter/p11002438",
+      "origin": "",
+      "price_per_kg": 109.8,
+      "price_per_kg_max": 109.8
+    },
+    {
+      "store": "Lidl",
+      "product": "ALESTO Cashewnötter rostade & saltade",
+      "brand": "ALESTO",
+      "price": "54:-",
+      "discount": "Lidl Plus",
+      "description": "500 g",
+      "image_url": "https://www.lidl.se/assets/gcp35406c97af6b4f02a10f46d043ddf504.png",
+      "category": "Snacks & Godis",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 53,
+      "product_url": "https://www.lidl.se/p/alesto-cashewnotter-rostade-saltade/p11024580",
+      "origin": "",
+      "price_per_kg": 109.8,
+      "price_per_kg_max": 109.8
+    },
+    {
+      "store": "Lidl",
       "product": "ALESTO Hasselnötter",
       "brand": "ALESTO",
-      "price": "54,90/st",
+      "price": "54:-",
       "discount": "Lidl Plus",
       "description": "500 g",
       "image_url": "https://www.lidl.se/assets/gcp2d6724516a2245f7ad23184e35d7c68d.png",
@@ -670,28 +662,6 @@
       "price_per_kg": 169.5,
       "price_per_kg_max": 169.5,
       "origin": ""
-    },
-    {
-      "store": "ICA Supermarket Torgkassen",
-      "product": "Rå julkorv",
-      "brand": "ICA. Ursprung Sverige",
-      "price": "19,90/st",
-      "discount": "Ord.pris 39,90 kr",
-      "description": "400 g",
-      "image_url": "https://assets.icanet.se/q_auto,f_auto/c_lpad,h_200,w_200,e_sharpen:70/7318690170709.jpg",
-      "category": "Chark & Pålägg",
-      "restriction": "",
-      "original_price": "39,90 kr",
-      "discount_percentage": 50,
-      "eans": [
-        {
-          "ean": "7318690170709",
-          "name": "Julkorv Rå"
-        }
-      ],
-      "origin": "Sverige",
-      "price_per_kg": 49.75,
-      "price_per_kg_max": 49.75
     },
     {
       "store": "ICA Nära Hörnan",
@@ -2057,6 +2027,21 @@
     },
     {
       "store": "Hemköp (Svava)",
+      "product": "Energidryck",
+      "brand": "Red Bull",
+      "price": "10,00",
+      "discount": "",
+      "description": "25cl",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/09002490291228_C1N1_s01",
+      "category": "Energidryck",
+      "restriction": "",
+      "original_price": "16,98 kr",
+      "discount_percentage": 41,
+      "product_code": "101851976_ST",
+      "origin": "Tyskland"
+    },
+    {
+      "store": "Hemköp (Svava)",
       "product": "Tex Mex chips",
       "brand": "Santa Maria",
       "price": "10,00",
@@ -2088,6 +2073,21 @@
       "price_per_kg": 31.25,
       "price_per_kg_max": 50.0,
       "origin": "Storbritannien"
+    },
+    {
+      "store": "Hemköp (Rosendal)",
+      "product": "Energidryck",
+      "brand": "Red Bull",
+      "price": "10,00",
+      "discount": "",
+      "description": "25cl",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/09002490291228_C1N1_s01",
+      "category": "Energidryck",
+      "restriction": "",
+      "original_price": "16,98 kr",
+      "discount_percentage": 41,
+      "product_code": "101851976_ST",
+      "origin": "Tyskland"
     },
     {
       "store": "ICA Nära Rosendal",
@@ -2749,6 +2749,23 @@
     },
     {
       "store": "Lidl",
+      "product": "MATRIKET Potatis",
+      "brand": "MATRIKET",
+      "price": "29,90/st",
+      "discount": "",
+      "description": "5 kg",
+      "image_url": "https://www.lidl.se/assets/gcpc55fcecbbbe4491296994b35bd800471.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "49,90 kr",
+      "discount_percentage": 40,
+      "product_url": "https://www.lidl.se/p/matriket-potatis/p11029621",
+      "origin": "Sverige",
+      "price_per_kg": 5.98,
+      "price_per_kg_max": 5.98
+    },
+    {
+      "store": "Lidl",
       "product": "Spetskål",
       "brand": "QUALITÉ SUISSE",
       "price": "14,90/kg",
@@ -2778,6 +2795,21 @@
       "discount_percentage": 40,
       "product_url": "https://www.lidl.se/p/gurka/p11151055",
       "origin": "Spanien"
+    },
+    {
+      "store": "Lidl",
+      "product": "Salladslök",
+      "brand": "",
+      "price": "8,90/st",
+      "discount": "",
+      "description": "/knippe",
+      "image_url": "https://www.lidl.se/assets/gcpf8503409ff1f4217b6b64ef779b22da7.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "14,90 kr",
+      "discount_percentage": 40,
+      "product_url": "https://www.lidl.se/p/salladslok/p11151058",
+      "origin": "Italien"
     },
     {
       "store": "Lidl",
@@ -2812,6 +2844,40 @@
       "origin": "Spanien",
       "price_per_kg": 29.8,
       "price_per_kg_max": 29.8
+    },
+    {
+      "store": "Lidl",
+      "product": "Rödbetor",
+      "brand": "MATRIKET",
+      "price": "8,90/kg",
+      "discount": "",
+      "description": "1 kg",
+      "image_url": "https://www.lidl.se/assets/gcp58091f41a1a2429d9ac80029ccf9e226.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "14,90 kr/kg",
+      "discount_percentage": 40,
+      "product_url": "https://www.lidl.se/p/rodbetor/p11214428",
+      "origin": "Sverige",
+      "price_per_kg": 8.9,
+      "price_per_kg_max": 8.9
+    },
+    {
+      "store": "Lidl",
+      "product": "Stjälkselleri",
+      "brand": "",
+      "price": "11,90/st",
+      "discount": "",
+      "description": "500 g",
+      "image_url": "https://www.lidl.se/assets/gcp77524707c55f46ec8c24fcb229441ec6.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "19,90 kr",
+      "discount_percentage": 40,
+      "product_url": "https://www.lidl.se/p/stjalkselleri/p66000086",
+      "origin": "Spanien",
+      "price_per_kg": 23.8,
+      "price_per_kg_max": 23.8
     },
     {
       "store": "Lidl",
@@ -5058,6 +5124,40 @@
       "origin": "Frankrike"
     },
     {
+      "store": "Lidl",
+      "product": "Gul lök",
+      "brand": "QUALITÉ SUISSE",
+      "price": "6,90/kg",
+      "discount": "",
+      "description": "",
+      "image_url": "https://www.lidl.se/assets/gcpaf4966ff74e14fdba64805121b6b7c9e.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "10,90 kr/kg",
+      "discount_percentage": 36,
+      "product_url": "https://www.lidl.se/p/gul-lok/p11029564",
+      "origin": "Sverige",
+      "price_per_kg": 6.9,
+      "price_per_kg_max": 6.9
+    },
+    {
+      "store": "Lidl",
+      "product": "Dadlar Mazafati",
+      "brand": "",
+      "price": "29,90/st",
+      "discount": "Lidl Plus",
+      "description": "600 g",
+      "image_url": "https://www.lidl.se/assets/gcpcde907f01c164e099e8db89a2e6bf270.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 36,
+      "product_url": "https://www.lidl.se/p/dadlar-mazafati/p11214525",
+      "origin": "",
+      "price_per_kg": 49.83,
+      "price_per_kg_max": 49.83
+    },
+    {
       "store": "ICA Nära Råbyvägen",
       "product": "Nötmix",
       "brand": "OLW",
@@ -5726,6 +5826,23 @@
       "discount_percentage": 35,
       "product_url": "https://www.lidl.se/p/granatapple/p11029955",
       "origin": "Spanien"
+    },
+    {
+      "store": "Lidl",
+      "product": "Citroner",
+      "brand": "",
+      "price": "12,90/st",
+      "discount": "",
+      "description": "500 g",
+      "image_url": "https://www.lidl.se/assets/gcpe54566e8f8624683b93914113c04b43f.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "19,90 kr",
+      "discount_percentage": 35,
+      "product_url": "https://www.lidl.se/p/citroner/p11150799",
+      "origin": "Spanien",
+      "price_per_kg": 25.8,
+      "price_per_kg_max": 25.8
     },
     {
       "store": "Lidl",
@@ -7107,23 +7224,6 @@
     },
     {
       "store": "Lidl",
-      "product": "ALESTO Cashewnötter",
-      "brand": "ALESTO",
-      "price": "54,90/st",
-      "discount": "Lidl Plus",
-      "description": "500 g",
-      "image_url": "https://www.lidl.se/assets/gcp453b95452e694773a7ea24e31d7acd5c.png",
-      "category": "Snacks & Godis",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "",
-      "discount_percentage": 33,
-      "product_url": "https://www.lidl.se/p/alesto-cashewnotter/p11002438",
-      "origin": "",
-      "price_per_kg": 109.8,
-      "price_per_kg_max": 109.8
-    },
-    {
-      "store": "Lidl",
       "product": "Avokado",
       "brand": "",
       "price": "19,90/st",
@@ -8479,7 +8579,7 @@
     },
     {
       "store": "Lidl",
-      "product": "OCEAN SEA Surimi sticks, MSC-märkt",
+      "product": "OCEAN SEA Surimi sticks",
       "brand": "OCEAN SEA",
       "price": "12,90/st",
       "discount": "Lidl Plus",
@@ -8489,7 +8589,7 @@
       "restriction": "I butik 04/01 - 10/01",
       "original_price": "",
       "discount_percentage": 31,
-      "product_url": "https://www.lidl.se/p/ocean-sea-surimi-sticks-msc-markt/p11003137",
+      "product_url": "https://www.lidl.se/p/ocean-sea-surimi-sticks/p11003137",
       "origin": "",
       "price_per_kg": 51.6,
       "price_per_kg_max": 51.6
@@ -9361,6 +9461,23 @@
       "origin": "Italien"
     },
     {
+      "store": "Hemköp (Svava)",
+      "product": "Parmigiano Reggiano",
+      "brand": "Garant",
+      "price": "35,00",
+      "discount": "Klubbpris",
+      "description": "150g",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083488511_C1N1_s02",
+      "category": "Mejeri & Ägg",
+      "restriction": "",
+      "original_price": "49,95 kr",
+      "discount_percentage": 30,
+      "product_code": "101328356_ST",
+      "price_per_kg": 233.33,
+      "price_per_kg_max": 233.33,
+      "origin": "Italien"
+    },
+    {
       "store": "Hemköp (Rosendal)",
       "product": "Pizza",
       "brand": "Tony's",
@@ -9393,6 +9510,23 @@
       "price_per_kg": 31.25,
       "price_per_kg_max": 31.25,
       "origin": "Sverige"
+    },
+    {
+      "store": "Hemköp (Rosendal)",
+      "product": "Parmigiano Reggiano",
+      "brand": "Garant",
+      "price": "35,00",
+      "discount": "Klubbpris",
+      "description": "150g",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083488511_C1N1_s02",
+      "category": "Mejeri & Ägg",
+      "restriction": "",
+      "original_price": "49,95 kr",
+      "discount_percentage": 30,
+      "product_code": "101328356_ST",
+      "price_per_kg": 233.33,
+      "price_per_kg_max": 233.33,
+      "origin": "Italien"
     },
     {
       "store": "Lidl",
@@ -9838,7 +9972,7 @@
       "product_code": "101599697_ST",
       "price_per_kg": 198.0,
       "price_per_kg_max": 660.0,
-      "origin": "Sverige"
+      "origin": "Italien, Tyskland"
     },
     {
       "store": "Willys",
@@ -13040,6 +13174,23 @@
     },
     {
       "store": "Lidl",
+      "product": "Vitlök",
+      "brand": "",
+      "price": "14,90/st",
+      "discount": "",
+      "description": "250 g",
+      "image_url": "https://www.lidl.se/assets/gcp5b320885b2cb40519f693c7eec9dfa3e.png",
+      "category": "Frukt & Grönt",
+      "restriction": "I butik 07/01 - 10/01",
+      "original_price": "19,90 kr",
+      "discount_percentage": 25,
+      "product_url": "https://www.lidl.se/p/vitlok/p66000059",
+      "origin": "Spanien",
+      "price_per_kg": 59.6,
+      "price_per_kg_max": 59.6
+    },
+    {
+      "store": "Lidl",
       "product": "Dill",
       "brand": "",
       "price": "14,90/st",
@@ -14065,6 +14216,23 @@
       "price_per_kg_max": 49.9
     },
     {
+      "store": "Lidl",
+      "product": "Müslibar",
+      "brand": "",
+      "price": "24:-",
+      "discount": "",
+      "description": "40–50 g/förp.",
+      "image_url": "https://www.lidl.se/assets/gcp3d8886b40b924d37acf7d5fa3561b0cc.png",
+      "category": "Snacks & Godis",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "31,60 kr",
+      "discount_percentage": 24,
+      "product_url": "https://www.lidl.se/p/muslibar/p11219556",
+      "origin": "",
+      "price_per_kg": 150.0,
+      "price_per_kg_max": 150.0
+    },
+    {
       "store": "ICA Nära Råbyvägen",
       "product": "Mogen avokado 3-pack",
       "brand": "ICA. Spanien/Chile/Marocko",
@@ -14648,6 +14816,21 @@
       "origin": ""
     },
     {
+      "store": "Willys",
+      "product": "Brudorkidé",
+      "brand": "BLOMMOR",
+      "price": "99,00/st",
+      "discount": "",
+      "description": "Styck",
+      "image_url": "https://res.cloudinary.com/willys-eu/image/upload/w_198,h_198,c_fill,f_auto,q_auto/v1/promotionImagesWillys/27312815341598",
+      "category": "Övrigt",
+      "restriction": "",
+      "original_price": "129,00 kr",
+      "discount_percentage": 23,
+      "product_code": "101283010_ST",
+      "origin": ""
+    },
+    {
       "store": "Lidl",
       "product": "Kycklinglårfilé",
       "brand": "",
@@ -14705,7 +14888,7 @@
       "price": "22,90/st",
       "discount": "",
       "description": "100 g",
-      "image_url": "https://www.lidl.se/assets/gcp6be3d7caac774a1c9ca85637affd956c.png",
+      "image_url": "https://www.lidl.se/assets/gcp9a5b64a197e44dcfad9402d35c3b8c2f.png",
       "category": "Hushåll & Hygien",
       "restriction": "I butik 04/01 - 10/01",
       "original_price": "29,90 kr",
@@ -16103,6 +16286,23 @@
     },
     {
       "store": "Hemköp (Svava)",
+      "product": "Fuet Tradicional",
+      "brand": "Garant",
+      "price": "30,00",
+      "discount": "Klubbpris",
+      "description": "170g",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083404610_C1N1_s02",
+      "category": "Chark & Pålägg",
+      "restriction": "",
+      "original_price": "37,80 kr",
+      "discount_percentage": 21,
+      "product_code": "101197439_ST",
+      "price_per_kg": 176.47,
+      "price_per_kg_max": 176.47,
+      "origin": "Spanien"
+    },
+    {
+      "store": "Hemköp (Svava)",
       "product": "Cider",
       "brand": "Herrljunga",
       "price": "2 för 30,00",
@@ -16178,6 +16378,23 @@
       "original_price": "18,88 kr",
       "discount_percentage": 21,
       "product_code": "101860407_ST",
+      "origin": "Sverige"
+    },
+    {
+      "store": "Hemköp (Rosendal)",
+      "product": "Svensk entrecôte",
+      "brand": "Scan",
+      "price": "299 kr/kg",
+      "discount": "",
+      "description": "ca 920g",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02320258600004_C1N1_s07",
+      "category": "Kött & Fågel",
+      "restriction": "",
+      "original_price": "379,00 kr/kg",
+      "discount_percentage": 21,
+      "product_code": "100243880_KG",
+      "price_per_kg": 299.0,
+      "price_per_kg_max": 299.0,
       "origin": "Sverige"
     },
     {
@@ -17633,6 +17850,23 @@
     },
     {
       "store": "Hemköp (Rosendal)",
+      "product": "Handskalade räkor",
+      "brand": "Engelsviken",
+      "price": "79,95",
+      "discount": "Klubbpris",
+      "description": "450/200g",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05707810103192_C1N1_s11",
+      "category": "Fisk & Skaldjur",
+      "restriction": "",
+      "original_price": "99,00 kr",
+      "discount_percentage": 19,
+      "product_code": "101612072_ST",
+      "price_per_kg": 399.75,
+      "price_per_kg_max": 399.75,
+      "origin": ""
+    },
+    {
+      "store": "Hemköp (Rosendal)",
       "product": "Gordal oliver",
       "brand": "Garant",
       "price": "25,00",
@@ -18814,64 +19048,64 @@
     },
     {
       "store": "Coop (Liljegatan)",
-      "product": "Ekologiskt juicekoncentrat",
-      "brand": "Änglamark",
+      "product": "Städservetter",
+      "brand": "Coop",
       "price": "2 för 35:-",
       "discount": "",
-      "description": "250 ml. Välj mellan citron och lime.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1624285838/196130.png",
-      "category": "Skafferi",
+      "description": "20-48 st. Välj mellan olika sorter.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1727932156/cloud/391426.png",
+      "category": "Hushåll & Hygien",
       "restriction": "",
-      "original_price": "20,77 kr",
+      "original_price": "20,95-21,95 kr",
       "discount_percentage": 16,
       "eans": [
         {
-          "ean": "7340011315759",
-          "name": "Citronjuice Eko"
+          "ean": "7300156581365",
+          "name": "Städservetter Äpple"
         },
         {
-          "ean": "7340191102187",
-          "name": "Limejuice Eko"
+          "ean": "7340191168336",
+          "name": "Städservetter Universal Citron"
+        },
+        {
+          "ean": "7340191168350",
+          "name": "Städservetter Golv"
+        },
+        {
+          "ean": "7340191168343",
+          "name": "Städservetter Badrum"
+        },
+        {
+          "ean": "7340191168022",
+          "name": "Städservetter Universal"
+        },
+        {
+          "ean": "7340191168039",
+          "name": "Städservetter Fönster & Speglar"
         }
       ],
       "origin": ""
     },
     {
       "store": "Coop (Liljegatan)",
-      "product": "Städservetter",
-      "brand": "Coop",
+      "product": "Ekologiskt juicekoncentrat",
+      "brand": "Änglamark",
       "price": "2 för 35:-",
       "discount": "",
-      "description": "20-48 st. Välj mellan olika sorter.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1727932156/cloud/391426.png",
-      "category": "Hushåll & Hygien",
+      "description": "250 ml. Välj mellan citron och lime.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1624285838/196130.png",
+      "category": "Skafferi",
       "restriction": "",
-      "original_price": "20,95-21,95 kr",
+      "original_price": "20,77 kr",
       "discount_percentage": 16,
       "eans": [
         {
-          "ean": "7300156581365",
-          "name": "Städservetter Äpple"
+          "ean": "7340011315759",
+          "name": "Citronjuice Eko"
         },
         {
-          "ean": "7340191168336",
-          "name": "Städservetter Universal Citron"
-        },
-        {
-          "ean": "7340191168350",
-          "name": "Städservetter Golv"
-        },
-        {
-          "ean": "7340191168343",
-          "name": "Städservetter Badrum"
-        },
-        {
-          "ean": "7340191168022",
-          "name": "Städservetter Universal"
-        },
-        {
-          "ean": "7340191168039",
-          "name": "Städservetter Fönster & Speglar"
+          "ean": "7340191102187",
+          "name": "Limejuice Eko"
         }
       ],
       "origin": ""
@@ -18939,23 +19173,6 @@
         }
       ],
       "origin": ""
-    },
-    {
-      "store": "Lidl",
-      "product": "ALESTO Cashewnötter rostade & saltade",
-      "brand": "ALESTO",
-      "price": "54,90/st",
-      "discount": "Lidl Plus",
-      "description": "500 g",
-      "image_url": "https://www.lidl.se/assets/gcp35406c97af6b4f02a10f46d043ddf504.png",
-      "category": "Snacks & Godis",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "",
-      "discount_percentage": 16,
-      "product_url": "https://www.lidl.se/p/alesto-cashewnotter-rostade-saltade/p11024580",
-      "origin": "",
-      "price_per_kg": 109.8,
-      "price_per_kg_max": 109.8
     },
     {
       "store": "Lidl",
@@ -19371,58 +19588,6 @@
     },
     {
       "store": "Coop (Ekeby)",
-      "product": "Kylda såser",
-      "brand": "Lohmanders",
-      "price": "2 för 39:-",
-      "discount": "Medlemspris",
-      "description": "230 ml. Välj mellan olika sorter.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1633443767/cloud/235743.png",
-      "category": "Skafferi",
-      "restriction": "",
-      "original_price": "22,95 kr",
-      "discount_percentage": 15,
-      "eans": [
-        {
-          "ean": "7313160004744",
-          "name": "Bearnaise Original"
-        },
-        {
-          "ean": "7313160005185",
-          "name": "Bearnaise Bbq"
-        },
-        {
-          "ean": "7313160019410",
-          "name": "Bearnaise Ramslök"
-        },
-        {
-          "ean": "7313160004751",
-          "name": "Bearnaise Hot Chili"
-        },
-        {
-          "ean": "7313160004805",
-          "name": "Aioli Original"
-        },
-        {
-          "ean": "7313160005987",
-          "name": "Sås Dill & citron"
-        },
-        {
-          "ean": "7313160006779",
-          "name": "Remouladsås"
-        },
-        {
-          "ean": "7313160004768",
-          "name": "Bearnaise Vitlök"
-        },
-        {
-          "ean": "7313160007301",
-          "name": "Sås Vitlök & örter"
-        }
-      ],
-      "origin": ""
-    },
-    {
-      "store": "Coop (Ekeby)",
       "product": "Tex-mex",
       "brand": "Santa Maria",
       "price": "9 för 99:-",
@@ -19494,6 +19659,58 @@
       "origin": "",
       "price_per_kg": 34.38,
       "price_per_kg_max": 59.46
+    },
+    {
+      "store": "Coop (Ekeby)",
+      "product": "Kylda såser",
+      "brand": "Lohmanders",
+      "price": "2 för 39:-",
+      "discount": "Medlemspris",
+      "description": "230 ml. Välj mellan olika sorter.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1633443767/cloud/235743.png",
+      "category": "Skafferi",
+      "restriction": "",
+      "original_price": "22,95 kr",
+      "discount_percentage": 15,
+      "eans": [
+        {
+          "ean": "7313160004744",
+          "name": "Bearnaise Original"
+        },
+        {
+          "ean": "7313160005185",
+          "name": "Bearnaise Bbq"
+        },
+        {
+          "ean": "7313160019410",
+          "name": "Bearnaise Ramslök"
+        },
+        {
+          "ean": "7313160004751",
+          "name": "Bearnaise Hot Chili"
+        },
+        {
+          "ean": "7313160004805",
+          "name": "Aioli Original"
+        },
+        {
+          "ean": "7313160005987",
+          "name": "Sås Dill & citron"
+        },
+        {
+          "ean": "7313160006779",
+          "name": "Remouladsås"
+        },
+        {
+          "ean": "7313160004768",
+          "name": "Bearnaise Vitlök"
+        },
+        {
+          "ean": "7313160007301",
+          "name": "Sås Vitlök & örter"
+        }
+      ],
+      "origin": ""
     },
     {
       "store": "Coop (Ekeby)",
@@ -20728,40 +20945,6 @@
     },
     {
       "store": "Lidl",
-      "product": "ARLA Port Salut skivad ost",
-      "brand": "ARLA",
-      "price": "74,90/st",
-      "discount": "",
-      "description": "750 g",
-      "image_url": "https://www.lidl.se/assets/gcp850a7fec3fa947808c0d025ae077f3d2.png",
-      "category": "Mejeri & Ägg",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "84,90 kr",
-      "discount_percentage": 11,
-      "product_url": "https://www.lidl.se/p/arla-port-salut-skivad-ost/p11216290",
-      "origin": "",
-      "price_per_kg": 99.87,
-      "price_per_kg_max": 99.87
-    },
-    {
-      "store": "Lidl",
-      "product": "Rökt gourmetskinka",
-      "brand": "",
-      "price": "24,90/st",
-      "discount": "",
-      "description": "200 g",
-      "image_url": "https://www.lidl.se/assets/gcp1a820825da6043acab2c73b91cb9bdea.png",
-      "category": "Chark & Pålägg",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "28,25 kr",
-      "discount_percentage": 11,
-      "product_url": "https://www.lidl.se/p/rokt-gourmetskinka/p11217280",
-      "origin": "Sverige",
-      "price_per_kg": 124.5,
-      "price_per_kg_max": 124.5
-    },
-    {
-      "store": "Lidl",
       "product": "Pizza Kebab",
       "brand": "",
       "price": "29,90/st",
@@ -20960,23 +21143,6 @@
       "origin": "",
       "price_per_kg": 23.33,
       "price_per_kg_max": 23.33
-    },
-    {
-      "store": "Lidl",
-      "product": "ARLA Gräddis skivad ost",
-      "brand": "ARLA",
-      "price": "74,90/st",
-      "discount": "",
-      "description": "750 g",
-      "image_url": "https://www.lidl.se/assets/gcpabfb4d5150204eca98e2fcf0229e9722.png",
-      "category": "Mejeri & Ägg",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "83,47 kr",
-      "discount_percentage": 10,
-      "product_url": "https://www.lidl.se/p/arla-graddis-skivad-ost/p11215756",
-      "origin": "",
-      "price_per_kg": 99.87,
-      "price_per_kg_max": 99.87
     },
     {
       "store": "Lidl",
@@ -21214,23 +21380,6 @@
       "origin": "",
       "price_per_kg": 100.0,
       "price_per_kg_max": 100.0
-    },
-    {
-      "store": "Lidl",
-      "product": "MATRIKET Salsicciafärs",
-      "brand": "MATRIKET",
-      "price": "39,90/st",
-      "discount": "",
-      "description": "500 g",
-      "image_url": "https://www.lidl.se/assets/gcpa68107f0d405478f9a51bd63d6dbf740.png",
-      "category": "Kött & Fågel",
-      "restriction": "I butik 04/01 - 10/01",
-      "original_price": "44,15 kr",
-      "discount_percentage": 9,
-      "product_url": "https://www.lidl.se/p/matriket-salsicciafars/p11221051",
-      "origin": "Sverige",
-      "price_per_kg": 79.8,
-      "price_per_kg_max": 79.8
     },
     {
       "store": "Willys",
@@ -21699,21 +21848,6 @@
     },
     {
       "store": "Willys",
-      "product": "Brudorkidé",
-      "brand": "BLOMMOR",
-      "price": "99,00/st",
-      "discount": "",
-      "description": "Styck",
-      "image_url": "https://res.cloudinary.com/willys-eu/image/upload/w_198,h_198,c_fill,f_auto,q_auto/v1/promotionImagesWillys/27312815341598",
-      "category": "Övrigt",
-      "restriction": "",
-      "original_price": "39,90 kr",
-      "discount_percentage": 0,
-      "product_code": "101283010_ST",
-      "origin": ""
-    },
-    {
-      "store": "Willys",
       "product": "Levain",
       "brand": "SÖDERVIDINGE",
       "price": "32,90/st",
@@ -21744,23 +21878,6 @@
       "product_code": "101912089_KG",
       "price_per_kg": 379.0,
       "price_per_kg_max": 379.0,
-      "origin": ""
-    },
-    {
-      "store": "Hemköp (Rosendal)",
-      "product": "Handskalade räkor",
-      "brand": "Engelsviken",
-      "price": "79,95",
-      "discount": "Klubbpris",
-      "description": "450/200g",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05707810103192_C1N1_s11",
-      "category": "Fisk & Skaldjur",
-      "restriction": "",
-      "original_price": "",
-      "discount_percentage": 0,
-      "product_code": "101612072_ST",
-      "price_per_kg": 399.75,
-      "price_per_kg_max": 399.75,
       "origin": ""
     },
     {
@@ -21817,29 +21934,27 @@
     },
     {
       "store": "Coop (Liljegatan)",
-      "product": "Gröna druvor",
-      "brand": "Sydafrika/Coop",
-      "price": "35:-",
+      "product": "Ätmogen avokado 3-pack",
+      "brand": "Chile/Peru/Coop",
+      "price": "25:-",
       "discount": "",
-      "description": "500 g. Klass 1. Kärnfria.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1681905024/cloud/279408.png",
+      "description": "Klass 1.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1709129068/cloud/331258.png",
       "category": "Frukt & Grönt",
       "restriction": "",
       "original_price": "",
       "discount_percentage": 0,
       "eans": [
         {
-          "ean": "23602",
-          "name": "Druvor Gröna"
+          "ean": "22040",
+          "name": "Avokado Ätmogen 3-pack"
         },
         {
-          "ean": "4014071601222",
-          "name": "Druvor Gröna"
+          "ean": "37320",
+          "name": "Avokado Ätmogen 3-pack"
         }
       ],
-      "origin": "Sydafrika",
-      "price_per_kg": 70.0,
-      "price_per_kg_max": 70.0
+      "origin": "Chile, Peru"
     },
     {
       "store": "Coop (Liljegatan)",
@@ -21863,27 +21978,29 @@
     },
     {
       "store": "Coop (Liljegatan)",
-      "product": "Ätmogen avokado 3-pack",
-      "brand": "Chile/Peru/Coop",
-      "price": "25:-",
+      "product": "Gröna druvor",
+      "brand": "Sydafrika/Coop",
+      "price": "35:-",
       "discount": "",
-      "description": "Klass 1.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1709129068/cloud/331258.png",
+      "description": "500 g. Klass 1. Kärnfria.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1681905024/cloud/279408.png",
       "category": "Frukt & Grönt",
       "restriction": "",
       "original_price": "",
       "discount_percentage": 0,
       "eans": [
         {
-          "ean": "22040",
-          "name": "Avokado Ätmogen 3-pack"
+          "ean": "23602",
+          "name": "Druvor Gröna"
         },
         {
-          "ean": "37320",
-          "name": "Avokado Ätmogen 3-pack"
+          "ean": "4014071601222",
+          "name": "Druvor Gröna"
         }
       ],
-      "origin": "Chile, Peru"
+      "origin": "Sydafrika",
+      "price_per_kg": 70.0,
+      "price_per_kg_max": 70.0
     },
     {
       "store": "Coop (Liljegatan)",
@@ -21951,29 +22068,23 @@
     },
     {
       "store": "Coop (Ekeby)",
-      "product": "Gröna druvor",
-      "brand": "Sydafrika/Coop",
-      "price": "35:-",
+      "product": "Nyårsbukett",
+      "brand": ".",
+      "price": "169:-",
       "discount": "",
-      "description": "500 g. Klass 1. Kärnfria.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1681905024/cloud/279408.png",
-      "category": "Frukt & Grönt",
+      "description": "Vas ingår ej.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1791877649/cloud/763435.png",
+      "category": "Övrigt",
       "restriction": "",
       "original_price": "",
       "discount_percentage": 0,
       "eans": [
         {
-          "ean": "23602",
-          "name": "Druvor Gröna"
-        },
-        {
-          "ean": "4014071601222",
-          "name": "Druvor Gröna"
+          "ean": "7340003832844",
+          "name": "Bukett Nordic Signat"
         }
       ],
-      "origin": "Sydafrika",
-      "price_per_kg": 70.0,
-      "price_per_kg_max": 70.0
+      "origin": ""
     },
     {
       "store": "Coop (Ekeby)",
@@ -22015,23 +22126,29 @@
     },
     {
       "store": "Coop (Ekeby)",
-      "product": "Nyårsbukett",
-      "brand": ".",
-      "price": "169:-",
+      "product": "Gröna druvor",
+      "brand": "Sydafrika/Coop",
+      "price": "35:-",
       "discount": "",
-      "description": "Vas ingår ej.",
-      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1791877649/cloud/763435.png",
-      "category": "Övrigt",
+      "description": "500 g. Klass 1. Kärnfria.",
+      "image_url": "https://res.cloudinary.com/coopsverige/image/upload/v1681905024/cloud/279408.png",
+      "category": "Frukt & Grönt",
       "restriction": "",
       "original_price": "",
       "discount_percentage": 0,
       "eans": [
         {
-          "ean": "7340003832844",
-          "name": "Bukett Nordic Signat"
+          "ean": "23602",
+          "name": "Druvor Gröna"
+        },
+        {
+          "ean": "4014071601222",
+          "name": "Druvor Gröna"
         }
       ],
-      "origin": ""
+      "origin": "Sydafrika",
+      "price_per_kg": 70.0,
+      "price_per_kg_max": 70.0
     },
     {
       "store": "Coop (Ekeby)",
@@ -22128,13 +22245,15 @@
       "price": "40:-",
       "discount": "Lidl Plus",
       "description": "1 kg/ förp.",
-      "image_url": "https://www.lidl.se/assets/gcpf71e724fe9b147ce8fb2feeb6d432bf0.png",
+      "image_url": "https://www.lidl.se/assets/gcpaa0aca207a7d4344882c9e52eb09d3bf.png",
       "category": "Skafferi",
       "restriction": "I butik 04/01 - 10/01",
       "original_price": "",
       "discount_percentage": 0,
       "product_url": "https://www.lidl.se/p/golden-sun-jasminris/p11001695",
-      "origin": ""
+      "origin": "",
+      "price_per_kg": 20.0,
+      "price_per_kg_max": 20.0
     },
     {
       "store": "Lidl",
@@ -24708,6 +24827,23 @@
     },
     {
       "store": "Lidl",
+      "product": "ARLA Gräddis skivad ost",
+      "brand": "ARLA",
+      "price": "74,90/st",
+      "discount": "",
+      "description": "750 g",
+      "image_url": "https://www.lidl.se/assets/gcpabfb4d5150204eca98e2fcf0229e9722.png",
+      "category": "Mejeri & Ägg",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 0,
+      "product_url": "https://www.lidl.se/p/arla-graddis-skivad-ost/p11215756",
+      "origin": "",
+      "price_per_kg": 99.87,
+      "price_per_kg_max": 99.87
+    },
+    {
+      "store": "Lidl",
       "product": "TRIUMPH Ananassplit",
       "brand": "TRIUMPH",
       "price": "29,90/st",
@@ -24803,6 +24939,23 @@
       "origin": "Sverige",
       "price_per_kg": 34.78,
       "price_per_kg_max": 34.78
+    },
+    {
+      "store": "Lidl",
+      "product": "ARLA Port Salut skivad ost",
+      "brand": "ARLA",
+      "price": "74,90/st",
+      "discount": "",
+      "description": "750 g",
+      "image_url": "https://www.lidl.se/assets/gcp850a7fec3fa947808c0d025ae077f3d2.png",
+      "category": "Mejeri & Ägg",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 0,
+      "product_url": "https://www.lidl.se/p/arla-port-salut-skivad-ost/p11216290",
+      "origin": "",
+      "price_per_kg": 99.87,
+      "price_per_kg_max": 99.87
     },
     {
       "store": "Lidl",
@@ -24905,6 +25058,23 @@
       "origin": "",
       "price_per_kg": 38.71,
       "price_per_kg_max": 38.71
+    },
+    {
+      "store": "Lidl",
+      "product": "Rökt gourmetskinka",
+      "brand": "",
+      "price": "24,90/st",
+      "discount": "",
+      "description": "200 g",
+      "image_url": "https://www.lidl.se/assets/gcp1a820825da6043acab2c73b91cb9bdea.png",
+      "category": "Chark & Pålägg",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 0,
+      "product_url": "https://www.lidl.se/p/rokt-gourmetskinka/p11217280",
+      "origin": "Sverige",
+      "price_per_kg": 124.5,
+      "price_per_kg_max": 124.5
     },
     {
       "store": "Lidl",
@@ -25524,6 +25694,23 @@
     },
     {
       "store": "Lidl",
+      "product": "MATRIKET Salsicciafärs",
+      "brand": "MATRIKET",
+      "price": "39,90/st",
+      "discount": "",
+      "description": "500 g",
+      "image_url": "https://www.lidl.se/assets/gcpa68107f0d405478f9a51bd63d6dbf740.png",
+      "category": "Kött & Fågel",
+      "restriction": "I butik 04/01 - 10/01",
+      "original_price": "",
+      "discount_percentage": 0,
+      "product_url": "https://www.lidl.se/p/matriket-salsicciafars/p11221051",
+      "origin": "Sverige",
+      "price_per_kg": 79.8,
+      "price_per_kg_max": 79.8
+    },
+    {
+      "store": "Lidl",
       "product": "MATRIKET Chorizofärs",
       "brand": "MATRIKET",
       "price": "39,90/st",
@@ -25545,7 +25732,7 @@
       "brand": "",
       "price": "259:-/kg",
       "discount": "Lidl Plus",
-      "description": "Ca 1 kg",
+      "description": "Ca 1.7 kg",
       "image_url": "https://www.lidl.se/assets/gcp059cc801853544c3a2fece82d88b056a.png",
       "category": "Kött & Fågel",
       "restriction": "I butik 28/12 - 03/01",
@@ -26324,7 +26511,7 @@
       "brand": "",
       "price": "29,90/st",
       "discount": "",
-      "description": "180 g",
+      "description": "2x90 g",
       "image_url": "https://www.lidl.se/assets/gcp71eea06d85ee464b922aa9512d546443.png",
       "category": "Kött & Fågel",
       "restriction": "I butik 04/01 - 10/01",
@@ -27720,21 +27907,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Asiatisk Färs",
-      "brand": "Köttkultur",
-      "price": "55,90 kr",
-      "description": "350g | Jmf: 159,71 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07392055251296_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Salsicciafärs",
       "brand": "Garant",
       "price": "35,90 kr",
       "description": "400g | Jmf: 89,75 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043031566_C1L1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Asiatisk Färs",
+      "brand": "Köttkultur",
+      "price": "55,90 kr",
+      "description": "350g | Jmf: 159,71 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07392055251296_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -27920,26 +28107,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Oxfilé Fryst 1,4+ Brasilien",
-      "brand": "Northtrade",
-      "price": "359,00 kr",
-      "description": "ca: 1.6kg | Jmf: 359,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02373718400003_C1L0_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Oxfilè",
-      "brand": "Garant Eko",
-      "price": "639,00 kr",
-      "description": "ca: 400g | Jmf: 639,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02359780800002_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Oxfilé Garanterat Mör Fryst Brasilien",
       "brand": "Naturkött",
       "price": "359,00 kr",
@@ -27950,11 +28117,31 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Oxfilé Fryst 1,4+ Brasilien",
+      "brand": "Northtrade",
+      "price": "359,00 kr",
+      "description": "ca: 1.6kg | Jmf: 359,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02373718400003_C1L0_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Oxfilé Halv Sverige",
       "brand": "Dalsjöfors",
       "price": "509,00 kr",
       "description": "ca: 1kg | Jmf: 509,00 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02330129200004_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Oxfilè",
+      "brand": "Garant Eko",
+      "price": "639,00 kr",
+      "description": "ca: 400g | Jmf: 639,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02359780800002_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -28300,21 +28487,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Julskinka Deliskivor",
-      "brand": "Garant",
-      "price": "18,90 kr",
-      "description": "110g | Jmf: 171,82 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083468544_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Skinka Flatrökt",
       "brand": "Garant",
       "price": "18,90 kr",
       "description": "120g | Jmf: 157,50 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043022878_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Julskinka Deliskivor",
+      "brand": "Garant",
+      "price": "18,90 kr",
+      "description": "110g | Jmf: 171,82 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083468544_C1N1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -28410,21 +28597,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Rökt Skinka Skivad",
-      "brand": "Prime Patrol",
-      "price": "14,90 kr",
-      "description": "100g | Jmf: 149,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083486630_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Kokta Skinka Skivad Mor Matildas",
       "brand": "Jakobsdals",
       "price": "27,90 kr",
       "description": "100g | Jmf: 279,00 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07391196071404_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Rökt Skinka Skivad",
+      "brand": "Prime Patrol",
+      "price": "14,90 kr",
+      "description": "100g | Jmf: 149,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083486630_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -29830,21 +30017,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Kebabsås Röd Het",
-      "brand": "Garant",
-      "price": "23,90 kr",
-      "description": "250ml | Jmf: 95,60 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043000951_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Vit Kebabsås Topping",
       "brand": "Rydbergs",
       "price": "26,50 kr",
       "description": "250ml | Jmf: 106,00 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07313161408503_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Kebabsås Vitlök",
+      "brand": "Biggans",
+      "price": "34,90 kr",
+      "description": "480g | Jmf: 72,71 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350008952027_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -30830,6 +31017,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Tonfisk Vatten",
+      "brand": "Abba",
+      "price": "28,29 kr",
+      "description": "200/150g | Jmf: 188,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311171007013_C1C1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Tonfisk i Olja",
       "brand": "Abba",
       "price": "28,29 kr",
@@ -31075,16 +31272,6 @@
       "price": "13,50 kr",
       "description": "60g | Jmf: 225,00 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04008429134777_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Tonfisk Mousse Gourmet Gold Kattmat Våt",
-      "brand": "Gourmet",
-      "price": "8,50 kr",
-      "description": "85g | Jmf: 100,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07042110081848_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -31820,21 +32007,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Mellanmjölk 1,5%",
-      "brand": "Garant",
-      "price": "11,90 kr",
-      "description": "1l | Jmf: 11,90 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083427299_C1L1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Mjölk Längre Hållbarhet 3%",
       "brand": "Garant",
       "price": "17,50 kr",
       "description": "1,5l | Jmf: 11,67 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083443886_C1L1_s05",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Mellanmjölk 1,5%",
+      "brand": "Garant",
+      "price": "11,90 kr",
+      "description": "1l | Jmf: 11,90 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083427299_C1L1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -31920,16 +32107,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Mellanmjölk Färsk 1,5%",
-      "brand": "Falköpings",
-      "price": "11,90 kr",
-      "description": "1l | Jmf: 11,90 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07393061001462_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Mellanmjölk Färsk Ekologisk 1,5%",
       "brand": "Falköpings",
       "price": "14,90 kr",
@@ -31970,6 +32147,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Mjölk Längre Hållbarhet  Ekologisk 3%",
+      "brand": "Garant Eko",
+      "price": "19,90 kr",
+      "description": "1,5l | Jmf: 13,27 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083457609_C1L1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Lantmjölk Eko 3,8-4,5%",
       "brand": "Arla Ko",
       "price": "16,90 kr",
@@ -31980,11 +32167,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Mjölk Längre Hållbarhet  Ekologisk 3%",
+      "product": "Mjölk Ekologisk 3%",
       "brand": "Garant Eko",
-      "price": "19,90 kr",
-      "description": "1,5l | Jmf: 13,27 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083457609_C1L1_s03",
+      "price": "14,90 kr",
+      "description": "1l | Jmf: 14,90 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311041070406_C1L1_s06",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -32015,16 +32202,6 @@
       "price": "17,50 kr",
       "description": "1l | Jmf: 17,50 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07331102001040_C1R1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Mjölk Ekologisk 3%",
-      "brand": "Garant Eko",
-      "price": "14,90 kr",
-      "description": "1l | Jmf: 14,90 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311041070406_C1L1_s06",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -32095,6 +32272,16 @@
       "price": "15,90 kr",
       "description": "1l | Jmf: 15,90 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350056796000_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Getmjölk 1,7%",
+      "brand": "Olympus",
+      "price": "32,90 kr",
+      "description": "1l | Jmf: 32,90 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05202178083570_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -32280,21 +32467,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Matcha Strawberry Havredryck 2,8%",
-      "brand": "Oatly",
-      "price": "27,90 kr",
-      "description": "1l | Jmf: 27,90 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07394376624094_C1R1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Fiber Havredryck 0,8%",
       "brand": "Oatly",
       "price": "22,90 kr",
       "description": "1l | Jmf: 22,90 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07394376624889_C1R1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Matcha Strawberry Havredryck 2,8%",
+      "brand": "Oatly",
+      "price": "27,90 kr",
+      "description": "1l | Jmf: 27,90 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07394376624094_C1R1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -32950,21 +33137,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Persika Citron Vanilj Filmjölk 3,5%",
-      "brand": "Verum",
-      "price": "23,50 kr",
-      "description": "1kg | Jmf: 23,50 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310861013211_C1R1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Jordgubb Filmjölk 2,7%",
       "brand": "Falköpings",
       "price": "19,90 kr",
       "description": "1kg | Jmf: 19,90 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07393061019320_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Persika Citron Vanilj Filmjölk 3,5%",
+      "brand": "Verum",
+      "price": "23,50 kr",
+      "description": "1kg | Jmf: 23,50 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310861013211_C1R1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -33330,21 +33517,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vaniljyoghurt Kanelbulle 2,2%",
-      "brand": "Valio",
-      "price": "23,50 kr",
-      "description": "1kg | Jmf: 23,50 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/06408432003486_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Sommarbär Klassisk Vanilj 2,1%",
       "brand": "Valio",
       "price": "23,50 kr",
       "description": "1kg | Jmf: 23,50 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/06408432088971_C1N1_s05",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Vaniljyoghurt Kanelbulle 2,2%",
+      "brand": "Valio",
+      "price": "23,50 kr",
+      "description": "1kg | Jmf: 23,50 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/06408432003486_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -33430,21 +33617,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Fläder Vanilj Kvarg 0,3%",
-      "brand": "Wapnö",
-      "price": "24,90 kr",
-      "description": "500g | Jmf: 49,80 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07331102360109_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Naturell Kvarg 0,3%",
       "brand": "Wapnö",
       "price": "23,50 kr",
       "description": "500g | Jmf: 47,00 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07331102034086_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Fläder Vanilj Kvarg 0,3%",
+      "brand": "Wapnö",
+      "price": "24,90 kr",
+      "description": "500g | Jmf: 49,80 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07331102360109_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -34180,16 +34367,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Ägg 10p Frigående Inomhus Large",
-      "brand": "Garant",
-      "price": "28,50 kr",
-      "description": "10p | Jmf: 2,85 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043014316_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Ägg 12p Frigående Inomhus Medium/large",
       "brand": "Håkantorps Ägg",
       "price": "37,90 kr",
@@ -34280,6 +34457,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Diskunderlägg Grå 41x46cm",
+      "brand": "Smart Microfib",
+      "price": "65,90 kr",
+      "description": "st | Jmf: 65,90 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07394145116119_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Gouda 28%",
       "brand": "Eldorado",
       "price": "69,90 kr",
@@ -34335,16 +34522,6 @@
       "price": "83,90 kr",
       "description": "670g | Jmf: 125,22 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07393720092732_C1R1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Julost Edamer 23%",
-      "brand": "Bonalpi",
-      "price": "99,90 kr",
-      "description": "ca: 850g | Jmf: 99,90 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02338010200003_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -34470,6 +34647,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Gouda Holland 31%",
+      "brand": "Wernerssons",
+      "price": "59,90 kr",
+      "description": "ca: 750g | Jmf: 59,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02351229500009_C1R1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Havarti Mellanlagrad",
       "brand": "Wernerssons",
       "price": "129,00 kr",
@@ -34490,11 +34677,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Gouda Holland 31%",
-      "brand": "Wernerssons",
-      "price": "59,90 kr",
-      "description": "ca: 750g | Jmf: 59,90 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02351229500009_C1R1_s02",
+      "product": "Maasdamer Mild 27%",
+      "brand": "Garant",
+      "price": "99,90 kr",
+      "description": "ca: 670g | Jmf: 99,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02359779100007_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -34505,16 +34692,6 @@
       "price": "125,00 kr",
       "description": "ca: 830g | Jmf: 125,00 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02351373700003_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Maasdamer Mild 27%",
-      "brand": "Garant",
-      "price": "99,90 kr",
-      "description": "ca: 670g | Jmf: 99,90 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02359779100007_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -34575,6 +34752,16 @@
       "price": "94,90 kr",
       "description": "ca: 1.2kg | Jmf: 94,90 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02340379500007_C1L1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Port Salut Familjefavoriter 26%",
+      "brand": "Arla",
+      "price": "94,90 kr",
+      "description": "ca: 750g | Jmf: 94,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/02340380200002_C1L1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -35590,6 +35777,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Hamburgerost",
+      "brand": "Country Cow",
+      "price": "18,50 kr",
+      "description": "200g | Jmf: 92,50 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04002468212434_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Yoghurt & Feta Röra 21%",
       "brand": "Garant",
       "price": "34,90 kr",
@@ -36100,21 +36297,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Paprika Lök Färskost 24%",
-      "brand": "Tine",
-      "price": "17,90 kr",
-      "description": "125g | Jmf: 143,20 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07038010072031_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Ricotta Mild Färskost 9%",
       "brand": "Garant",
       "price": "17,90 kr",
       "description": "250g | Jmf: 71,60 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083480294_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Paprika Lök Färskost 24%",
+      "brand": "Tine",
+      "price": "17,90 kr",
+      "description": "125g | Jmf: 143,20 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07038010072031_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -36720,21 +36917,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Mörkrost Extra Dark Roast Whole Coffee Beans",
-      "brand": "Löfbergs",
-      "price": "82,50 kr",
-      "description": "400g | Jmf: 206,25 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310050012858_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Medium Roast Hela Bönor",
       "brand": "Löfbergs",
       "price": "85,90 kr",
       "description": "400g | Jmf: 214,75 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310050012278_C1L1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Mörkrost Extra Dark Roast Whole Coffee Beans",
+      "brand": "Löfbergs",
+      "price": "82,50 kr",
+      "description": "400g | Jmf: 206,25 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310050012858_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -36820,16 +37017,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Buongiorno Lungo Kaffekapslar",
-      "brand": "Zoégas",
-      "price": "36,81 kr",
-      "description": "10p | Jmf: 3,68 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08445291154063_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Intenzo Hela Bönor",
       "brand": "Zoégas",
       "price": "149,00 kr",
@@ -36845,6 +37032,16 @@
       "price": "149,00 kr",
       "description": "800g | Jmf: 186,25 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310731103387_C1R1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Buongiorno Lungo Kaffekapslar",
+      "brand": "Zoégas",
+      "price": "36,81 kr",
+      "description": "10p | Jmf: 3,68 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08445291154063_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -38390,21 +38587,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Jasminris",
-      "brand": "Ben's Original",
-      "price": "58,90 kr",
-      "description": "1kg | Jmf: 58,90 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05410673006363_C1C1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Basmati Quick N' Easy/2 Port",
       "brand": "Zeinas",
       "price": "19,90 kr",
       "description": "250g | Jmf: 79,60 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350113940285_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Jasminris",
+      "brand": "Ben's Original",
+      "price": "58,90 kr",
+      "description": "1kg | Jmf: 58,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05410673006363_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -38740,16 +38937,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vetemjöl",
-      "brand": "Kungsörnen",
-      "price": "23,56 kr",
-      "description": "1,5kg | Jmf: 15,71 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130009143_C1R1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Grahamsmjöl",
       "brand": "Kungsörnen",
       "price": "19,77 kr",
@@ -38840,21 +39027,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Havrekli",
-      "brand": "Kungsörnen",
-      "price": "13,72 kr",
-      "description": "300g | Jmf: 45,73 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130767036_C1R1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Durumvetemjöl",
       "brand": "Kungsörnen",
       "price": "28,29 kr",
       "description": "1kg | Jmf: 28,29 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130011191_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Havrekli",
+      "brand": "Kungsörnen",
+      "price": "13,72 kr",
+      "description": "300g | Jmf: 45,73 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130767036_C1R1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -38925,6 +39112,16 @@
       "price": "28,29 kr",
       "description": "1kg | Jmf: 28,29 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08014601036100_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Brun Redning",
+      "brand": "Maizena",
+      "price": "13,90 kr",
+      "description": "250g | Jmf: 55,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08718114751962_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -39180,16 +39377,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Honung",
-      "brand": "Gårdshonung",
-      "price": "58,90 kr",
-      "description": "650g | Jmf: 90,62 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350071870464_C1C1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Honung Fast",
       "brand": "Eldorado",
       "price": "34,90 kr",
@@ -39260,6 +39447,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Use Like Sugar",
+      "brand": "Nick´s",
+      "price": "59,52 kr",
+      "description": "300g | Jmf: 198,40 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350104400156_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Gelésocker Multi Dessertsocker",
       "brand": "Dansukker",
       "price": "17,88 kr",
@@ -39295,16 +39492,6 @@
       "price": "19,90 kr",
       "description": "1,5kg | Jmf: 13,27 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130321085_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Fiberhavregryn",
-      "brand": "Garant",
-      "price": "21,50 kr",
-      "description": "1,5kg | Jmf: 14,33 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083480638_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -39780,21 +39967,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Jordnötssmör Kakao Granola Nötsmörsbakad",
-      "brand": "Paulúns",
-      "price": "48,90 kr",
-      "description": "430g | Jmf: 113,72 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240407815_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Naturell Granola",
       "brand": "Axa",
       "price": "37,76 kr",
       "description": "500g | Jmf: 75,52 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310130013287_C1R1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Jordnötssmör Kakao Granola Nötsmörsbakad",
+      "brand": "Paulúns",
+      "price": "48,90 kr",
+      "description": "430g | Jmf: 113,72 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240407815_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -39840,21 +40027,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Blåbär Citron Granola",
-      "brand": "Paulúns",
-      "price": "47,90 kr",
-      "description": "450g | Jmf: 106,44 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240407969_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Chunky Protein Dark Chocolate Granola",
       "brand": "Biosalma",
       "price": "46,90 kr",
       "description": "400g | Jmf: 117,25 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350014910981_C1R1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Blåbär Citron Granola",
+      "brand": "Paulúns",
+      "price": "47,90 kr",
+      "description": "450g | Jmf: 106,44 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240407969_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -40020,21 +40207,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Majsolja",
-      "brand": "Eldorado",
-      "price": "32,90 kr",
-      "description": "1l | Jmf: 32,90 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083491290_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Raps&olivolja Extra Vergine Extra Jungfru",
       "brand": "Zeta",
       "price": "41,54 kr",
       "description": "500ml | Jmf: 83,08 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350002404478_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Majsolja",
+      "brand": "Eldorado",
+      "price": "32,90 kr",
+      "description": "1l | Jmf: 32,90 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083491290_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -40100,21 +40287,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Rapsolja Kallpressad",
-      "brand": "Garant",
-      "price": "86,90 kr",
-      "description": "2l | Jmf: 43,45 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083478543_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Rapsolja",
       "brand": "Eldorado",
       "price": "46,90 kr",
       "description": "2l | Jmf: 23,45 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083434686_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Rapsolja Kallpressad",
+      "brand": "Garant",
+      "price": "86,90 kr",
+      "description": "2l | Jmf: 43,45 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083478543_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -40230,21 +40417,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Olivolja Classico Extra Virgin",
-      "brand": "Garant",
-      "price": "61,90 kr",
-      "description": "500ml | Jmf: 123,80 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083474194_C1L1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Olivolja",
       "brand": "Eldorado",
       "price": "64,90 kr",
       "description": "1l | Jmf: 64,90 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043029037_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Olivolja Classico Extra Virgin",
+      "brand": "Garant",
+      "price": "61,90 kr",
+      "description": "500ml | Jmf: 123,80 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083474194_C1L1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -40990,21 +41177,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Linsbolognese Italiensk",
-      "brand": "Zeta",
-      "price": "19,90 kr",
-      "description": "380g | Jmf: 52,37 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350027798163_C1R1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Cannellini Bönor Naturella",
       "brand": "Garant Eko",
       "price": "11,90 kr",
       "description": "380/230g | Jmf: 51,74 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083484759_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Linsbolognese Italiensk",
+      "brand": "Zeta",
+      "price": "19,90 kr",
+      "description": "380g | Jmf: 52,37 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350027798163_C1R1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -41410,11 +41597,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Ananas Bitar i Egen Juice",
+      "product": "Aprikoser Konserverad",
       "brand": "Eldorado",
-      "price": "24,90 kr",
-      "description": "567/340g | Jmf: 73,24 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083445101_C1C1_s03",
+      "price": "19,90 kr",
+      "description": "410/230g | Jmf: 86,52 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083446801_C1C1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -41450,6 +41637,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Ananas Bitar i Egen Juice",
+      "brand": "Eldorado",
+      "price": "24,90 kr",
+      "description": "567/340g | Jmf: 73,24 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083445101_C1C1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Kycklingpastej Original",
       "brand": "Argeta",
       "price": "12,50 kr",
@@ -41470,21 +41667,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Aprikoser Konserverad",
-      "brand": "Eldorado",
-      "price": "19,90 kr",
-      "description": "410/230g | Jmf: 86,52 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083446801_C1C1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Lunchkorv Kyckling",
       "brand": "El Maha",
       "price": "63,31 kr",
       "description": "850g | Jmf: 74,48 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05705251192607_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Majs Original Extra Crispy 3-pack",
+      "brand": "Green Giant",
+      "price": "28,90 kr",
+      "description": "480/420g | Jmf: 68,81 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/03254474019274_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -41500,11 +41697,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Morötter Små Hela",
+      "product": "Ananas Skivad i Egen Juice",
       "brand": "Eldorado",
-      "price": "13,90 kr",
-      "description": "400/265g | Jmf: 52,45 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311041010471_C1N1_s01",
+      "price": "27,90 kr",
+      "description": "567/340g | Jmf: 82,06 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083401541_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -41520,11 +41717,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Ananas Skivad i Egen Juice",
+      "product": "Morötter Små Hela",
       "brand": "Eldorado",
-      "price": "27,90 kr",
-      "description": "567/340g | Jmf: 82,06 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083401541_C1N1_s01",
+      "price": "13,90 kr",
+      "description": "400/265g | Jmf: 52,45 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311041010471_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -41540,26 +41737,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Gröna Bönor Hela",
-      "brand": "Eldorado",
-      "price": "13,90 kr",
-      "description": "400/220g | Jmf: 63,18 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311041010501_C1C1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Kycklingpastej Pikant",
-      "brand": "Argeta",
-      "price": "12,50 kr",
-      "description": "95g | Jmf: 131,58 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/03838471007443_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Fruktcocktail i Sockerlag",
       "brand": "Eldorado",
       "price": "33,90 kr",
@@ -41570,11 +41747,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Majs Original Extra Crispy 3-pack",
-      "brand": "Green Giant",
-      "price": "28,90 kr",
-      "description": "480/420g | Jmf: 68,81 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/03254474019274_C1C1_s01",
+      "product": "Kycklingpastej Pikant",
+      "brand": "Argeta",
+      "price": "12,50 kr",
+      "description": "95g | Jmf: 131,58 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/03838471007443_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -42100,21 +42277,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Tortilla Chips Cheese",
-      "brand": "Banderos",
-      "price": "19,90 kr",
-      "description": "500g | Jmf: 39,80 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07611612700795_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Taco Sauce Medium",
       "brand": "Banderos",
       "price": "9,90 kr",
       "description": "230g | Jmf: 43,04 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07611612700757_C1C1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Tortilla Chips Cheese",
+      "brand": "Banderos",
+      "price": "19,90 kr",
+      "description": "500g | Jmf: 39,80 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07611612700795_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -42560,21 +42737,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Casera Salsa",
-      "brand": "Clementejaques",
-      "price": "29,90 kr",
-      "description": "370g | Jmf: 80,81 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07501052473512_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Salsa Habanero Hot",
       "brand": "El Taco Truck",
       "price": "30,90 kr",
       "description": "200ml | Jmf: 154,50 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350115940061_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Casera Salsa",
+      "brand": "Clementejaques",
+      "price": "29,90 kr",
+      "description": "370g | Jmf: 80,81 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07501052473512_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -42770,21 +42947,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vörtbröd med Russin Hel",
-      "brand": "Östras Bröd",
-      "price": "29,90 kr",
-      "description": "700g | Jmf: 42,72 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07314320003164_C1L1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Baguette Vete 4-pack",
       "brand": "Eldorado",
       "price": "8,90 kr",
       "description": "300g | Jmf: 29,67 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083446870_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Vörtbröd med Russin Hel",
+      "brand": "Östras Bröd",
+      "price": "29,90 kr",
+      "description": "700g | Jmf: 42,72 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07314320003164_C1L1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -42830,16 +43007,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vörtbröd Utan Russin",
-      "brand": "Östras Bröd",
-      "price": "29,90 kr",
-      "description": "700g | Jmf: 42,72 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07314320003157_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Guldkorn",
       "brand": "Pågen",
       "price": "24,90 kr",
@@ -42850,11 +43017,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Tranbärsbröd Ljus",
+      "product": "Vörtbröd Utan Russin",
       "brand": "Östras Bröd",
       "price": "29,90 kr",
-      "description": "600g | Jmf: 49,83 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07314320003713_C1L1_s02",
+      "description": "700g | Jmf: 42,72 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07314320003157_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -42905,6 +43072,16 @@
       "price": "27,90 kr",
       "description": "570g | Jmf: 48,95 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043020218_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Skanörgrova",
+      "brand": "Pågen",
+      "price": "29,90 kr",
+      "description": "550g | Jmf: 54,36 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311070004380_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -43270,16 +43447,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Havreknäcke Fullkornsknäckebröd",
-      "brand": "Wasa",
-      "price": "21,50 kr",
-      "description": "300g | Jmf: 71,67 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400130288_C1R1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Delikatess Rågknäckebröd",
       "brand": "Wasa",
       "price": "17,50 kr",
@@ -43435,6 +43602,16 @@
       "price": "11,26 kr",
       "description": "200g | Jmf: 56,30 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312080004025_C1R1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Normalgräddat Knäckebröd",
+      "brand": "Leksands",
+      "price": "32,90 kr",
+      "description": "830g | Jmf: 39,64 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312082001015_C1L1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -43635,16 +43812,6 @@
       "price": "29,90 kr",
       "description": "4p | Jmf: 7,48 kr/st",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07330242260171_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Skanörgrova",
-      "brand": "Pågen",
-      "price": "29,90 kr",
-      "description": "550g | Jmf: 54,36 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311070004380_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -43860,21 +44027,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Cheese Paprika Sandwich 2-pack",
-      "brand": "Wasa",
-      "price": "7,90 kr",
-      "description": "37g | Jmf: 213,51 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400128315_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Cheese &chives Sandwich 2-pack",
       "brand": "Wasa",
       "price": "7,90 kr",
       "description": "37g | Jmf: 213,51 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400122689_C1N1_s04",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Cheese Paprika Sandwich 2-pack",
+      "brand": "Wasa",
+      "price": "7,90 kr",
+      "description": "37g | Jmf: 213,51 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400128315_C1N1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -43925,6 +44092,16 @@
       "price": "19,90 kr",
       "description": "43g",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07611612100489_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Wasabinötter",
+      "brand": "Exotic Snacks",
+      "price": "16,90 kr",
+      "description": "110g | Jmf: 153,64 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07391814003220_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -44080,16 +44257,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Hallonkransar",
-      "brand": "Eldorado",
-      "price": "36,90 kr",
-      "description": "600g | Jmf: 61,50 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043016396_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Shortbread Pure Butter",
       "brand": "Walkers",
       "price": "23,56 kr",
@@ -44100,11 +44267,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Minitwins Choco",
-      "brand": "Gullon",
-      "price": "9,36 kr",
-      "description": "100g | Jmf: 93,60 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08410376029147_C1L1_s01",
+      "product": "Hallonkransar",
+      "brand": "Eldorado",
+      "price": "36,90 kr",
+      "description": "600g | Jmf: 61,50 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043016396_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -44115,6 +44282,16 @@
       "price": "9,36 kr",
       "description": "100g | Jmf: 93,60 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08410376011203_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Minitwins Choco",
+      "brand": "Gullon",
+      "price": "9,36 kr",
+      "description": "100g | Jmf: 93,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08410376029147_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -44160,16 +44337,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Biscoff Cream Biscoff Sandwich",
-      "brand": "Lotus",
-      "price": "14,90 kr",
-      "description": "110g | Jmf: 135,45 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05410126226416_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Tartlets Choco",
       "brand": "Mcvities",
       "price": "12,20 kr",
@@ -44185,6 +44352,16 @@
       "price": "29,90 kr",
       "description": "180g | Jmf: 166,11 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622300750053_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Biscoff Cream Biscoff Sandwich",
+      "brand": "Lotus",
+      "price": "14,90 kr",
+      "description": "110g | Jmf: 135,45 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05410126226416_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -44810,11 +44987,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Granatäpple Stor",
+      "product": "Granatäpple",
       "brand": null,
       "price": "17,90 kr",
-      "description": "ca450g | Jmf: 39,78 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042018117_C1N1_s01",
+      "description": "289g | Jmf: 61,94 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042011705_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -45020,6 +45197,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Potatis Fast Eko Klass 2",
+      "brand": null,
+      "price": "37,90 kr",
+      "description": "2kg | Jmf: 18,95 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042010197_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Potatis Fast Klass 2",
       "brand": null,
       "price": "49,90 kr",
@@ -45035,16 +45222,6 @@
       "price": "14,90 kr",
       "description": "450g | Jmf: 33,11 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042010173_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Potatis Fast Eko Klass 2",
-      "brand": null,
-      "price": "37,90 kr",
-      "description": "2kg | Jmf: 18,95 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042010197_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -45415,16 +45592,6 @@
       "price": "18,83 kr",
       "description": "260/155g | Jmf: 121,48 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340083459252_C1C1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Kebabsås Vitlök",
-      "brand": "Biggans",
-      "price": "34,90 kr",
-      "description": "480g | Jmf: 72,71 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07350008952027_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -46450,6 +46617,26 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Paprika Sivri Klass 1",
+      "brand": null,
+      "price": "59,90 kr",
+      "description": "ca: 40g | Jmf: 59,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042013624_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Paprika Carli Klass 1",
+      "brand": null,
+      "price": "59,90 kr",
+      "description": "ca: 60g | Jmf: 59,90 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042013631_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Padronpaprika Klass 1",
       "brand": null,
       "price": "29,90 kr",
@@ -46630,16 +46817,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Tuc Paprika",
-      "brand": "Lu",
-      "price": "10,88 kr",
-      "description": "100g | Jmf: 108,80 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05410041066005_C1C1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Sallad Isberg Klass 1",
       "brand": null,
       "price": "29,90 kr",
@@ -46810,16 +46987,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Grönkål",
-      "brand": null,
-      "price": "27,90 kr",
-      "description": "400g | Jmf: 69,75 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042004479_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Mache Sallad Eko Klass 1",
       "brand": "Garant Eko",
       "price": "18,90 kr",
@@ -46935,6 +47102,16 @@
       "price": "19,90 kr",
       "description": "225g | Jmf: 88,44 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042007142_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Frisé & Maché Klass 1",
+      "brand": null,
+      "price": "29,90 kr",
+      "description": "250g | Jmf: 119,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042010500_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47080,16 +47257,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Citronmeliss Klass 1",
-      "brand": null,
-      "price": "13,90 kr",
-      "description": "15g",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311042015932_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Citronpeppar Burk",
       "brand": "Kockens",
       "price": "27,90 kr",
@@ -47225,6 +47392,16 @@
       "price": "26,90 kr",
       "description": "250g | Jmf: 107,60 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311171007204_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Citronsås För Ugnsbakad Lax 4 Port",
+      "brand": "Abba",
+      "price": "23,90 kr",
+      "description": "250g | Jmf: 95,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311171006221_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47420,21 +47597,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Original Pan Pizza Fryst",
-      "brand": "Billys",
-      "price": "13,50 kr",
-      "description": "170g | Jmf: 79,41 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310960713654_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Pizza Salame Ristorante Fryst",
       "brand": "Dr Oetker",
       "price": "30,90 kr",
       "description": "320g | Jmf: 96,56 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04001724038900_C1L1_s04",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Original Pan Pizza Fryst",
+      "brand": "Billys",
+      "price": "13,50 kr",
+      "description": "170g | Jmf: 79,41 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310960713654_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47620,11 +47797,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Hawaii Pizza Ristorante Fryst",
-      "brand": "Dr Oetker",
-      "price": "30,90 kr",
-      "description": "355g | Jmf: 87,04 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04001724039082_C1L1_s01",
+      "product": "Stenugnsbakad Kebab Fryst",
+      "brand": "Grandiosa",
+      "price": "33,90 kr",
+      "description": "350g | Jmf: 96,86 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240071849_C1L1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47640,11 +47817,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Stenugnsbakad Kebab Fryst",
-      "brand": "Grandiosa",
-      "price": "33,90 kr",
-      "description": "350g | Jmf: 96,86 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310240071849_C1L1_s03",
+      "product": "Hawaii Pizza Ristorante Fryst",
+      "brand": "Dr Oetker",
+      "price": "30,90 kr",
+      "description": "355g | Jmf: 87,04 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04001724039082_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47850,21 +48027,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Writing Icing Mini Kristyr",
-      "brand": "Dr Oetker",
-      "price": "28,90 kr",
-      "description": "4p | Jmf: 7,23 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073061572_C1C1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Vaniljsocker",
       "brand": "Dr Oetker",
       "price": "17,90 kr",
       "description": "160g | Jmf: 111,88 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073066492_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Gelatinblad",
+      "brand": "Dr Oetker",
+      "price": "11,90 kr",
+      "description": "12p | Jmf: 0,99 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073066478_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47885,16 +48062,6 @@
       "price": "18,90 kr",
       "description": "30ml | Jmf: 630,00 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073064641_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Gelatinblad",
-      "brand": "Dr Oetker",
-      "price": "11,90 kr",
-      "description": "12p | Jmf: 0,99 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073066478_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -47960,16 +48127,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vaniljkräm",
-      "brand": "Dr Oetker",
-      "price": "12,90 kr",
-      "description": "100g | Jmf: 129,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073023983_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Rainbow Mix Gel Concentrated",
       "brand": "Dr Oetker",
       "price": "13,90 kr",
@@ -47980,11 +48137,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Vaniljarom",
+      "product": "Vaniljkräm",
       "brand": "Dr Oetker",
-      "price": "18,90 kr",
-      "description": "30ml | Jmf: 630,00 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073064740_C1C1_s01",
+      "price": "12,90 kr",
+      "description": "100g | Jmf: 129,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073023983_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48000,11 +48157,31 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Vaniljarom",
+      "brand": "Dr Oetker",
+      "price": "18,90 kr",
+      "description": "30ml | Jmf: 630,00 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073064740_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Sweetheart Strösselmix",
       "brand": "Dr Oetker",
       "price": "39,90 kr",
       "description": "78g | Jmf: 511,54 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073061268_C1C1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Vaniljpulver",
+      "brand": "Dr Oetker",
+      "price": "26,90 kr",
+      "description": "5g | Jmf: 5 380,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05701073066669_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48080,21 +48257,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Crunchy Fries",
-      "brand": "Garant",
-      "price": "22,90 kr",
-      "description": "750g | Jmf: 30,53 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043009091_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Super Crunch Big Fries Frysta",
       "brand": "Aviko",
       "price": "19,90 kr",
       "description": "750g | Jmf: 26,53 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08710449500031_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Crunchy Fries",
+      "brand": "Garant",
+      "price": "22,90 kr",
+      "description": "750g | Jmf: 30,53 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043009091_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48500,21 +48677,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Cola&hallon Kalas Glasspinnar",
-      "brand": "Triumf Glass",
-      "price": "36,90 kr",
-      "description": "21 p | Jmf: 1,76 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312060200492_C1L1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Smultron Glass",
       "brand": "Triumf Glass",
       "price": "38,90 kr",
       "description": "1,75l | Jmf: 22,23 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312060502442_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Salt Karamell Flerpack Glass",
+      "brand": "Sia Glass",
+      "price": "42,90 kr",
+      "description": "5p | Jmf: 8,58 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312690800246_C1L1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48530,11 +48707,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Salt Karamell Flerpack Glass",
-      "brand": "Sia Glass",
-      "price": "42,90 kr",
-      "description": "5p | Jmf: 8,58 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312690800246_C1L1_s03",
+      "product": "Cola&hallon Kalas Glasspinnar",
+      "brand": "Triumf Glass",
+      "price": "36,90 kr",
+      "description": "21 p | Jmf: 1,76 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07312060200492_C1L1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48570,21 +48747,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Päronsplitt Flerpack Glass",
-      "brand": "Gb Glace",
-      "price": "39,90 kr",
-      "description": "10p | Jmf: 3,99 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327549364_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Nougat Gräddglass",
       "brand": "Gb Glace",
       "price": "13,50 kr",
       "description": "0,5l | Jmf: 27,00 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327462762_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Päronsplitt Flerpack Glass",
+      "brand": "Gb Glace",
+      "price": "39,90 kr",
+      "description": "10p | Jmf: 3,99 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327549364_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48600,21 +48777,31 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "88an Glass",
-      "brand": "Gb Glace",
-      "price": "46,90 kr",
-      "description": "6p | Jmf: 7,82 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08712100446306_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Vanilj med Jordgubbssås Gräddglass",
       "brand": "Gb Glace",
       "price": "13,50 kr",
       "description": "0,5l | Jmf: 27,00 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327462076_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Rocky Road Glass",
+      "brand": "Gb Favorites",
+      "price": "35,90 kr",
+      "description": "0,825l | Jmf: 43,51 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327623460_C3N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "88an Glass",
+      "brand": "Gb Glace",
+      "price": "46,90 kr",
+      "description": "6p | Jmf: 7,82 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08712100446306_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48660,41 +48847,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Rocky Road Glass",
-      "brand": "Gb Favorites",
-      "price": "35,90 kr",
-      "description": "0,825l | Jmf: 43,51 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327623460_C3N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Sandwich Glass",
-      "brand": "Gb Glace",
-      "price": "18,93 kr",
-      "description": "100ml | Jmf: 18,93 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310290002176_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Vanilj Gammaldags Gräddglass",
       "brand": "Gb Glace",
       "price": "41,50 kr",
       "description": "1800 ml | Jmf: 23,06 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327680425_C3N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Minecraft Glasstrut",
-      "brand": "Gb Glace",
-      "price": "26,50 kr",
-      "description": "115ml | Jmf: 26,50 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08721274829143_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48710,6 +48867,16 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Sandwich Glass",
+      "brand": "Gb Glace",
+      "price": "18,93 kr",
+      "description": "100ml | Jmf: 18,93 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310290002176_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Solero Glass",
       "brand": "Gb Favorites",
       "price": "35,90 kr",
@@ -48720,11 +48887,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "88:an Glass",
+      "product": "Minecraft Glasstrut",
       "brand": "Gb Glace",
-      "price": "18,93 kr",
-      "description": "95ml | Jmf: 18,93 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310290002268_C1N1_s03",
+      "price": "26,50 kr",
+      "description": "115ml | Jmf: 26,50 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08721274829143_C1C1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48740,11 +48907,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Tip Top Glasstrut",
+      "product": "88:an Glass",
       "brand": "Gb Glace",
-      "price": "30,29 kr",
-      "description": "150ml | Jmf: 30,29 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327384163_C1N1_s02",
+      "price": "18,93 kr",
+      "description": "95ml | Jmf: 18,93 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310290002268_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -48760,21 +48927,31 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Volcanix Glass",
-      "brand": "Gb Glace",
-      "price": "26,50 kr",
-      "description": "80ml | Jmf: 26,50 kr/st",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08721274810011_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Vanilla Glass",
       "brand": "Gb Favorites",
       "price": "29,90 kr",
       "description": "0,9l | Jmf: 33,22 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327637092_C3N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Tip Top Glasstrut",
+      "brand": "Gb Glace",
+      "price": "30,29 kr",
+      "description": "150ml | Jmf: 30,29 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08711327384163_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Volcanix Glass",
+      "brand": "Gb Glace",
+      "price": "26,50 kr",
+      "description": "80ml | Jmf: 26,50 kr/st",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08721274810011_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -49070,21 +49247,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Dr Pepper Zero Läsk Burk",
-      "brand": "Dr Pepper",
-      "price": "8,90 kr",
-      "description": "33cl | Jmf: 26,97 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310401062051_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Orange Fanta Läsk, Burk",
       "brand": "Fanta",
       "price": "41,90 kr",
       "description": "6x33cl | Jmf: 21,16 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112697605_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Dr Pepper Zero Läsk Burk",
+      "brand": "Dr Pepper",
+      "price": "8,90 kr",
+      "description": "33cl | Jmf: 26,97 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310401062051_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -49270,6 +49447,26 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Coca-cola Läsk Glas",
+      "brand": "Coca-cola",
+      "price": "14,50 kr",
+      "description": "33cl | Jmf: 43,94 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/00000054490703_C1N1_s07",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Coca-cola Zero Läsk Glas",
+      "brand": "Coca-cola Zero",
+      "price": "14,50 kr",
+      "description": "33cl | Jmf: 43,94 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/00000090375408_C1N1_s06",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Cuba Cola Zero Läsk Burk",
       "brand": "Cuba Cola",
       "price": "6,90 kr",
@@ -49305,26 +49502,6 @@
       "price": "19,40 kr",
       "description": "1,5l | Jmf: 12,93 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112689815_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Cuba Cola Zero Läsk Pet",
-      "brand": "Cuba Cola",
-      "price": "15,50 kr",
-      "description": "1,5l | Jmf: 10,33 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310401059761_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Cola Zero Läsk Pet",
-      "brand": "Premier",
-      "price": "12,90 kr",
-      "description": "1,5l | Jmf: 8,60 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07611612404594_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -49400,21 +49577,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Lime Max Pepsi Läsk Pet",
-      "brand": "Pepsi",
-      "price": "12,50 kr",
-      "description": "50cl | Jmf: 25,00 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310070009661_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Pepsi Original Läsk Burk",
       "brand": "Pepsi",
       "price": "44,90 kr",
       "description": "6p/33cl | Jmf: 22,68 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310072001274_C1L1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Lime Max Pepsi Läsk Pet",
+      "brand": "Pepsi",
+      "price": "12,50 kr",
+      "description": "50cl | Jmf: 25,00 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310070009661_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -49540,16 +49717,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Exotic Läsk Pet",
-      "brand": "Fanta",
-      "price": "19,40 kr",
-      "description": "1,5l | Jmf: 12,93 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112690019_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Lemon Zero Läsk Pet",
       "brand": "Fanta",
       "price": "19,40 kr",
@@ -49570,21 +49737,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Orange Fanta",
-      "brand": "Fanta",
-      "price": "14,90 kr",
-      "description": "50cl | Jmf: 29,80 kr/l",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112695663_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Exotic Zero Fanta Läsk, Burk",
       "brand": "Fanta Zero",
       "price": "9,50 kr",
       "description": "33cl | Jmf: 28,79 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112696257_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Orange Fanta",
+      "brand": "Fanta",
+      "price": "14,90 kr",
+      "description": "50cl | Jmf: 29,80 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/05000112695663_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -49885,6 +50052,16 @@
       "price": "5,50 kr",
       "description": "33cl | Jmf: 16,67 kr/l",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310401059181_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Päron Kolsyrat Vatten Pet",
+      "brand": "Loka",
+      "price": "5,50 kr",
+      "description": "33cl | Jmf: 16,67 kr/l",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310401059242_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50270,21 +50447,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Cream Cheese Chips",
-      "brand": "Olw",
-      "price": "25,90 kr",
-      "description": "275g | Jmf: 94,18 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005403561_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Lättsaltade Chips",
       "brand": "Svenska Lantch",
       "price": "21,50 kr",
       "description": "200g | Jmf: 107,50 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07392659002416_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Cream Cheese Chips",
+      "brand": "Olw",
+      "price": "25,90 kr",
+      "description": "275g | Jmf: 94,18 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005403561_C1N1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50360,16 +50537,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Sweet Chili Pepper Flavour Chips",
-      "brand": "Doritos",
-      "price": "26,90 kr",
-      "description": "170g | Jmf: 158,24 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08710398162045_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Saltade Chips",
       "brand": "Garant",
       "price": "21,90 kr",
@@ -50380,11 +50547,31 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Sweet Chili Pepper Flavour Chips",
+      "brand": "Doritos",
+      "price": "26,90 kr",
+      "description": "170g | Jmf: 158,24 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/08710398162045_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Smör& Havssalt Chips",
       "brand": "Olw",
       "price": "25,90 kr",
       "description": "275g | Jmf: 94,18 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005406012_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Sourcream Onion Chips",
+      "brand": "Estrella",
+      "price": "27,90 kr",
+      "description": "275g | Jmf: 101,46 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532106457_C1N1_s04",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50430,16 +50617,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Sourcream Onion Chips",
-      "brand": "Estrella",
-      "price": "27,90 kr",
-      "description": "275g | Jmf: 101,46 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532106457_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Saltade Rustika Chips",
       "brand": "Eldorado",
       "price": "16,90 kr",
@@ -50470,21 +50647,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Sourcream Onion Chips",
-      "brand": "Olw",
-      "price": "14,50 kr",
-      "description": "90g | Jmf: 161,11 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005407231_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Chips Salt & Vinäger",
       "brand": "Garant",
       "price": "21,90 kr",
       "description": "250g | Jmf: 87,60 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07311043008223_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Sourcream Onion Chips",
+      "brand": "Olw",
+      "price": "14,50 kr",
+      "description": "90g | Jmf: 161,11 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005407231_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50590,16 +50767,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Peppar Chips",
-      "brand": "Estrella",
-      "price": "27,90 kr",
-      "description": "275g | Jmf: 101,46 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532106648_C1N1_s04",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Paprika Havs Salt Chips",
       "brand": "Estrella",
       "price": "27,90 kr",
@@ -50620,16 +50787,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Linschips Sourcream/onion",
-      "brand": "Estrella",
-      "price": "16,20 kr",
-      "description": "90 g | Jmf: 180,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532115725_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Ranch Gräddfil Västkustchips",
       "brand": "Estrella",
       "price": "24,90 kr",
@@ -50640,21 +50797,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Julostchips",
+      "product": "Linschips Sourcream/onion",
       "brand": "Estrella",
-      "price": "18,90 kr",
-      "description": "160g | Jmf: 118,13 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532304693_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Färskost Svartpeppar Chips Västkust",
-      "brand": "Estrella",
-      "price": "24,90 kr",
-      "description": "180g | Jmf: 138,33 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532305836_C1N1_s01",
+      "price": "16,20 kr",
+      "description": "90 g | Jmf: 180,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532115725_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50670,31 +50817,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Sourcream & Onion Chips",
-      "brand": "Estrella",
-      "price": "18,90 kr",
-      "description": "160g | Jmf: 118,13 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532305942_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Smör &havssalt Västkustchips",
+      "product": "Färskost Svartpeppar Chips Västkust",
       "brand": "Estrella",
       "price": "24,90 kr",
       "description": "180g | Jmf: 138,33 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532304891_C1N1_s01",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532305836_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Linschips Ranch/onion",
+      "product": "Julostchips",
       "brand": "Estrella",
-      "price": "16,20 kr",
-      "description": "90g | Jmf: 180,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532115770_C1N1_s01",
+      "price": "18,90 kr",
+      "description": "160g | Jmf: 118,13 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532304693_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50710,11 +50847,31 @@
     },
     {
       "store": "Willys Ord.pris",
+      "product": "Smör &havssalt Västkustchips",
+      "brand": "Estrella",
+      "price": "24,90 kr",
+      "description": "180g | Jmf: 138,33 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532304891_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
       "product": "Salt&vinäger Chips",
       "brand": "Estrella",
       "price": "27,90 kr",
       "description": "275g | Jmf: 101,46 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532106662_C1N1_s05",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Sourcream & Onion Chips",
+      "brand": "Estrella",
+      "price": "18,90 kr",
+      "description": "160g | Jmf: 118,13 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532305942_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50785,6 +50942,26 @@
       "price": "15,90 kr",
       "description": "85g | Jmf: 187,06 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532114094_C1N1_s05",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Jordnötsringar Originalet",
+      "brand": "Estrella",
+      "price": "24,90 kr",
+      "description": "250g | Jmf: 99,60 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532113950_C1N1_s03",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Ostbågar Cheddar Extra Stora",
+      "brand": "Estrella",
+      "price": "27,90 kr",
+      "description": "210g | Jmf: 132,86 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532115329_C1N1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -50940,21 +51117,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Cheez Doodles",
-      "brand": "Olw",
-      "price": "6,90 kr",
-      "description": "35g | Jmf: 197,14 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400382205_C1N1_s02",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Cruncherz Cheez",
       "brand": "Olw",
       "price": "14,90 kr",
       "description": "75g | Jmf: 198,67 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07340005407354_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Cheez Doodles",
+      "brand": "Olw",
+      "price": "6,90 kr",
+      "description": "35g | Jmf: 197,14 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07300400382205_C1N1_s02",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -51120,16 +51297,6 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Wasabinötter",
-      "brand": "Exotic Snacks",
-      "price": "16,90 kr",
-      "description": "110g | Jmf: 153,64 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07391814003220_C1N1_s03",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Nötmix Klassisk",
       "brand": "Estrella",
       "price": "26,90 kr",
@@ -51150,21 +51317,21 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Krispig Nötmix",
-      "brand": "Gårdsnötter",
-      "price": "22,90 kr",
-      "description": "140g | Jmf: 163,57 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07391814009369_C1R1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
       "product": "Chili Nötmix Söt Salt med Sting",
       "brand": "Estrella",
       "price": "26,90 kr",
       "description": "175g | Jmf: 153,71 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07310532153116_C1N1_s01",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Krispig Nötmix",
+      "brand": "Gårdsnötter",
+      "price": "22,90 kr",
+      "description": "140g | Jmf: 163,57 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07391814009369_C1R1_s01",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -51520,11 +51687,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Gräddnougat Chokladkaka",
+      "product": "Tuc Salty Crackers Chokladkaka",
       "brand": "Marabou",
       "price": "16,90 kr",
-      "description": "100g | Jmf: 169,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622300346676_C1N1_s04",
+      "description": "87g | Jmf: 194,25 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622210294128_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -51540,11 +51707,11 @@
     },
     {
       "store": "Willys Ord.pris",
-      "product": "Tuc Salty Crackers Chokladkaka",
+      "product": "Fin 70% Kakao Premium Chokladkaka",
       "brand": "Marabou",
-      "price": "16,90 kr",
-      "description": "87g | Jmf: 194,25 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622210294128_C1N1_s03",
+      "price": "29,90 kr",
+      "description": "100g | Jmf: 299,00 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622400624520_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -51555,16 +51722,6 @@
       "price": "9,50 kr",
       "description": "43g | Jmf: 220,93 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/04008400935225_C1N1_s01",
-      "original_price": "",
-      "discount_percentage": 0
-    },
-    {
-      "store": "Willys Ord.pris",
-      "product": "Fin 70% Kakao Premium Chokladkaka",
-      "brand": "Marabou",
-      "price": "29,90 kr",
-      "description": "100g | Jmf: 299,00 kr/kg",
-      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622400624520_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
@@ -51675,6 +51832,16 @@
       "price": "9,90 kr",
       "description": "46g | Jmf: 215,22 kr/kg",
       "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622201047764_C1N1_s02",
+      "original_price": "",
+      "discount_percentage": 0
+    },
+    {
+      "store": "Willys Ord.pris",
+      "product": "Oreo",
+      "brand": "Marabou",
+      "price": "9,90 kr",
+      "description": "37g | Jmf: 267,57 kr/kg",
+      "image_url": "https://assets.axfood.se/image/upload/f_auto,t_200/07622210713216_C1N1_s03",
       "original_price": "",
       "discount_percentage": 0
     },
