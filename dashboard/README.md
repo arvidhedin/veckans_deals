@@ -106,7 +106,7 @@ kod till mejlen, och sedan en tom portfölj. Lägg in ditt första innehav med *
 - **Skatt (under Analys):** årets skatt och en prognos för nästa år: ISK-skatten (en fjärdedel av
   värdet vid varje kvartalsstart plus årets insättningar, minus det skattefria beloppet), 30 % på
   AF-vinster och det som redan är draget för ränta och KF. Underlaget ligger i KV-nyckeln `tax`,
-  som Montrose-synken fyller på. Räntan och det skattefria beloppet per år står i `TAX_RULES` i
+  som Montrose-synken fyller på. Prognosen räknar med `monthlyDeposit` kronor per månad därifrån. Räntan och det skattefria beloppet per år står i `TAX_RULES` i
   `public/app.js` och behöver ett nytt år efter varje 30 november.
 - **Säkerhetskopior:** KV sparar en kopia per dag (`backup:ÅÅÅÅ-MM-DD`, 60 dagar). Du kan också
   exportera/importera allt som JSON längst ner på sidan.

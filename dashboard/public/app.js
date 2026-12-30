@@ -193,7 +193,7 @@ const state = {
   quoteErrors: {},
   quotesAt: 0,
   montroseSyncedAt: null, // when trades and balances were last fetched from Montrose
-  tax: null, // { events, quarters, outside } from the sync script, see taxYear
+  tax: null, // { events, quarters, outside, monthlyDeposit } from the sync script, see taxYear
   history: {}, // period -> { series: { id: [[ts, close]] }, fx: { USD: [[ts, rate]] }, at }
   total: null,
   range: pref('range', '1y'),
@@ -1742,7 +1742,8 @@ function iskValueNow() {
 }
 
 // The base is a quarter of: the value at the start of each quarter plus the year's deposits.
-// Quarters that haven't started count as worth what the ISK accounts are worth now.
+// Quarters that haven't started count as worth what the ISK accounts are worth now, plus
+// `monthlyDeposit` for every month in between. The months left of the year add it as deposits.
 function taxYear(year) {
   const knownRules = Object.keys(TAX_RULES).map(Number);
   const rulesYear = TAX_RULES[year] ? year : Math.max(...knownRules);
@@ -1750,12 +1751,18 @@ function taxYear(year) {
   const events = (state.tax.events || []).filter(e => e.date.startsWith(String(year)));
   const sum = kind => events.filter(e => e.kind === kind).reduce((acc, e) => acc + e.amount, 0);
   const now = iskValueNow();
+  const monthly = state.tax.monthlyDeposit || 0;
+  const [thisYear, thisMonth] = today().split('-').map(Number);
+  // Whole months after this one and before `month` of `year`
+  const monthsUntil = month => Math.max(0, (year - thisYear) * 12 + month - thisMonth - 1);
   const quarters = ['01', '04', '07', '10'].map(month => {
     const date = `${year}-${month}-01`;
     const known = state.tax.quarters?.[date]?.value;
-    return { date, value: isNum(known) ? known : now, estimated: !isNum(known) };
+    return { date, value: isNum(known) ? known : now + monthly * monthsUntil(Number(month)), estimated: !isNum(known) };
   });
-  const deposits = sum('deposit');
+  const monthsLeft = Math.min(12, monthsUntil(13));
+  const planned = monthly * monthsLeft;
+  const deposits = sum('deposit') + planned;
   const base = (quarters.reduce((acc, q) => acc + q.value, 0) + deposits) / 4;
   const isk = Math.max(0, base - free) * rate * CAPITAL_TAX;
   const gains = sum('gain');
@@ -1763,7 +1770,7 @@ function taxYear(year) {
   const interestTax = sum('interestTax');
   const kfTax = sum('kfTax');
   return {
-    year, rate, free, rulesYear, quarters, deposits, base, isk, gains, af, interestTax, kfTax,
+    year, rate, free, rulesYear, quarters, deposits, planned, monthly, monthsLeft, base, isk, gains, af, interestTax, kfTax,
     toPay: isk + af,
     withheld: interestTax + kfTax
   };
@@ -1783,8 +1790,8 @@ function taxColumn(t) {
     ),
     el('h3', { class: 'mini-head' }, 'Så räknas ISK-underlaget'),
     el('ul', { class: 'lines' },
-      t.quarters.map(q => line(`Värde ${formatDate(q.date, { day: 'numeric', month: 'short' })}`, kr(q.value), q.estimated ? 'antas vara som i dag' : null)),
-      line('Insättningar under året', kr(t.deposits)),
+      t.quarters.map(q => line(`Värde ${formatDate(q.date, { day: 'numeric', month: 'short' })}`, kr(q.value), q.estimated ? (t.monthly ? 'dagens värde plus sparande' : 'antas vara som i dag') : null)),
+      line('Insättningar under året', kr(t.deposits), t.planned ? `varav ${kr(t.planned)} antas: ${kr(t.monthly)} i ${t.monthsLeft} mån` : null),
       line('Underlag', kr(t.base), 'summan delad med fyra')
     ),
     t.rulesYear !== t.year ? el('p', { class: 'note' }, `Räknat med ${t.rulesYear} års regler, eftersom ${t.year} års inte är inlagda.`) : null
@@ -1800,7 +1807,7 @@ function taxCard() {
   const years = [last - 1, last].filter(y => y >= 2026);
   return analysisCard('Skatt', [
     el('div', { class: 'split' }, years.map(y => taxColumn(taxYear(y)))),
-    el('p', { class: 'note' }, 'En uppskattning. Insättningar på Montrose räknas in automatiskt. Insättningar, AF-affärer och dragen skatt på Avanza kommer från din senaste CSV-export. Flyttar mellan egna ISK räknas inte som insättning. Ränteavdrag och andra inkomster av kapital är inte med.')
+    el('p', { class: 'note' }, 'En uppskattning. Insättningar på Montrose räknas in automatiskt. Insättningar, AF-affärer och dragen skatt på Avanza kommer från din senaste CSV-export. Flyttar mellan egna ISK räknas inte som insättning. Prognosen räknar inte med någon kursutveckling. Ränteavdrag och andra inkomster av kapital är inte med.')
   ], { wide: true });
 }
 
