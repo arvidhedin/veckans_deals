@@ -193,6 +193,7 @@ const state = {
   quoteErrors: {},
   quotesAt: 0,
   montroseSyncedAt: null, // when trades and balances were last fetched from Montrose
+  tax: null, // { events, quarters, outside } from the sync script, see taxYear
   history: {}, // period -> { series: { id: [[ts, close]] }, fx: { USD: [[ts, rate]] }, at }
   total: null,
   range: pref('range', '1y'),
@@ -1718,6 +1719,91 @@ function dividendsCard() {
   ), { wide: true, controls: years.length > 1 ? yearControls : null });
 }
 
+// --- Tax: what the accounts cost in tax, per income year ---
+
+// ISK and KF: the base times `rate` (the government bond rate on 30 November the year before,
+// plus one percentage point) is taxed at 30 %. The first `free` kronor of the base are exempt.
+const TAX_RULES = {
+  2026: { rate: 0.0355, free: 300000 },
+  2027: { rate: 0.0388, free: 300000 }
+};
+const CAPITAL_TAX = 0.3;
+
+// What is on ISK accounts now: every holding except those in state.tax.outside (the KF), plus
+// the cash whose name says ISK
+function iskValueNow() {
+  const outside = Object.entries(state.tax.outside || {}).reduce((acc, [id, qty]) => {
+    const q = quoteFor(id);
+    const rate = q && state.fx[q.currency]?.rate;
+    return acc + (isNum(q?.price) && isNum(rate) ? qty * q.price * rate : 0);
+  }, 0);
+  const cash = state.data.cash.filter(c => /\bisk\b/i.test(c.name) && isNum(c.amount)).reduce((acc, c) => acc + c.amount, 0);
+  return state.valued.reduce((acc, p) => acc + (p.qty > 0 ? p.value : 0), 0) - outside + cash;
+}
+
+// The base is a quarter of: the value at the start of each quarter plus the year's deposits.
+// Quarters that haven't started count as worth what the ISK accounts are worth now.
+function taxYear(year) {
+  const knownRules = Object.keys(TAX_RULES).map(Number);
+  const rulesYear = TAX_RULES[year] ? year : Math.max(...knownRules);
+  const { rate, free } = TAX_RULES[rulesYear];
+  const events = (state.tax.events || []).filter(e => e.date.startsWith(String(year)));
+  const sum = kind => events.filter(e => e.kind === kind).reduce((acc, e) => acc + e.amount, 0);
+  const now = iskValueNow();
+  const quarters = ['01', '04', '07', '10'].map(month => {
+    const date = `${year}-${month}-01`;
+    const known = state.tax.quarters?.[date]?.value;
+    return { date, value: isNum(known) ? known : now, estimated: !isNum(known) };
+  });
+  const deposits = sum('deposit');
+  const base = (quarters.reduce((acc, q) => acc + q.value, 0) + deposits) / 4;
+  const isk = Math.max(0, base - free) * rate * CAPITAL_TAX;
+  const gains = sum('gain');
+  const af = Math.max(0, gains) * CAPITAL_TAX;
+  const interestTax = sum('interestTax');
+  const kfTax = sum('kfTax');
+  return {
+    year, rate, free, rulesYear, quarters, deposits, base, isk, gains, af, interestTax, kfTax,
+    toPay: isk + af,
+    withheld: interestTax + kfTax
+  };
+}
+
+function taxColumn(t) {
+  const line = (label, value, sub) => el('li', {}, el('span', {}, label, sub ? el('span', { class: 'sub' }, sub) : null), el('span', { class: 'num' }, value));
+  const estimated = t.quarters.filter(q => q.estimated).length;
+  return el('div', {},
+    el('h3', { class: 'mini-head' }, `${estimated ? 'Prognos ' : ''}${t.year} · betalas via deklarationen ${t.year + 1}`),
+    el('div', { class: 'stats' }, el('div', {}, el('span', { class: 'kpi-label' }, 'Kvar att betala'), el('strong', {}, kr(t.toPay)))),
+    el('ul', { class: 'lines' },
+      line('ISK', kr(t.isk), `${fmt(t.rate * CAPITAL_TAX * 100, 3)} % på det som överstiger ${kr(t.free)}`),
+      line('AF', kr(t.af), t.gains < 0 ? `förlust ${kr(-t.gains)}` : `30 % på vinsten ${kr(t.gains)}`),
+      line('Redan dragen skatt', kr(t.withheld), `ränta ${kr(t.interestTax)} · KF ${kr(t.kfTax)}`),
+      line(el('strong', {}, 'Total skatt'), el('strong', {}, kr(t.toPay + t.withheld)))
+    ),
+    el('h3', { class: 'mini-head' }, 'Så räknas ISK-underlaget'),
+    el('ul', { class: 'lines' },
+      t.quarters.map(q => line(`Värde ${formatDate(q.date, { day: 'numeric', month: 'short' })}`, kr(q.value), q.estimated ? 'antas vara som i dag' : null)),
+      line('Insättningar under året', kr(t.deposits)),
+      line('Underlag', kr(t.base), 'summan delad med fyra')
+    ),
+    t.rulesYear !== t.year ? el('p', { class: 'note' }, `Räknat med ${t.rulesYear} års regler, eftersom ${t.year} års inte är inlagda.`) : null
+  );
+}
+
+function taxCard() {
+  if (!state.tax) return null;
+  const date = today();
+  const thisYear = Number(date.slice(0, 4));
+  // Next year's rate is set on 30 November, so its forecast is shown from December
+  const last = date.slice(5, 7) === '12' ? thisYear + 1 : thisYear;
+  const years = [last - 1, last].filter(y => y >= 2026);
+  return analysisCard('Skatt', [
+    el('div', { class: 'split' }, years.map(y => taxColumn(taxYear(y)))),
+    el('p', { class: 'note' }, 'En uppskattning. Insättningar på Montrose räknas in automatiskt. Insättningar, AF-affärer och dragen skatt på Avanza kommer från din senaste CSV-export. Flyttar mellan egna ISK räknas inte som insättning. Ränteavdrag och andra inkomster av kapital är inte med.')
+  ], { wide: true });
+}
+
 function unknownNote(unknown, what) {
   if (!unknown.length) return null;
   const value = unknown.reduce((acc, h) => acc + h.value, 0);
@@ -1916,6 +2002,7 @@ function renderAnalysis() {
   container.replaceChildren(...[loading].filter(Boolean),
     kpis,
     el('div', { class: 'analysis-grid analysis' },
+      taxCard(),
       analysisCard('Tillgångsslag', [
         barList(classes.rows, invested + cash),
         el('p', { class: 'note' }, `Totalt ${kr(invested + cash)}. Ett eget innehav som följer en fond räknas som fond.`)
@@ -2783,11 +2870,12 @@ async function init() {
   renderTopControls();
   setView(state.view);
   try {
-    const { data, version, email, montroseSyncedAt } = await api('/api/portfolio');
+    const { data, version, email, montroseSyncedAt, tax } = await api('/api/portfolio');
     state.data = normalize(data);
     state.version = version;
     state.email = email || '';
     state.montroseSyncedAt = montroseSyncedAt || null;
+    state.tax = tax || null;
   } catch (err) {
     $('status').textContent = '';
     if (err.status !== 401) showBanner(err.message, 'Försök igen', () => location.reload());
